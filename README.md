@@ -37,7 +37,7 @@ No tiene dependencias, así que el paquete es solo esto: `bin/`, `lib/`, el revi
 ```bash
 npm pack                                                                 # deck-content-factory-0.1.0.tgz
 npx -y --package=./deck-content-factory-0.1.0.tgz deck-content-factory review <charla>
-npx -y github:<owner>/deck-content-factory review <charla>               # cuando tenga remoto
+npx -y github:andonisan/deck-content-factory review <charla>
 npx -y deck-content-factory review <charla>                              # cuando esté publicado
 ```
 
@@ -50,7 +50,7 @@ npx -y deck-content-factory review <charla>                              # cuand
 El repo es a la vez el plugin (`.claude-plugin/plugin.json`) y su marketplace (`.claude-plugin/marketplace.json`):
 
 ```bash
-claude plugin marketplace add <ruta o owner/repo de deck-content-factory>
+claude plugin marketplace add andonisan/deck-content-factory
 claude plugin install deck-content-factory@deck-content-factory
 ```
 
