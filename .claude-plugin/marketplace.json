@@ -1,0 +1,12 @@
+{
+  "name": "deck-content-factory",
+  "owner": { "name": "Andoni Santamaria" },
+  "description": "Las charlas con guion, deck y review en rondas.",
+  "plugins": [
+    {
+      "name": "deck-content-factory",
+      "source": "./",
+      "description": "Review de charlas en rondas: el deck con un panel para puntuar y anotar cada slide, y la ronda vuelve al agente en JSON."
+    }
+  ]
+}

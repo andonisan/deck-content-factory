@@ -1,0 +1,5 @@
+{
+  "name": "deck-content-factory",
+  "description": "Review de charlas en rondas: el deck con un panel para puntuar y anotar cada slide, y la ronda vuelve al agente en JSON.",
+  "version": "0.1.1"
+}

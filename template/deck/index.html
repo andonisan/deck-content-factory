@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Título de la charla</title>
+<style>
+/* Plantilla mínima de deck con motor.js. El texto sale de guion-slides.md; aquí va el diseño.
+   Cada slide es una section de clase s con su data-ov; lo que aparece con un clic lleva su data-at. */
+@font-face{font-family:Outfit;font-weight:400;src:url(assets/outfit-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-weight:900;src:url(assets/outfit-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:Mono;font-weight:400;src:url(assets/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+:root{--fondo:#0a0b10;--tinta:#f4f6fb;--gris:#97a0b8;--azul:#3d8bff;--f:Outfit,system-ui,sans-serif;--mono:Mono,ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--fondo);overflow:hidden}
+#escena{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;font-family:var(--f);color:var(--tinta);overflow:hidden}
+.s{position:absolute;inset:0;padding:140px 160px;visibility:hidden;opacity:0;transition:opacity .4s ease}
+.s.on{visibility:visible;opacity:1}
+[data-at]{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+[data-at].visto,.s[data-at]{opacity:1;transform:none}
+h1{font-size:150px;line-height:.95;font-weight:900;letter-spacing:-.03em;margin:0}
+h2{font-size:96px;line-height:1;font-weight:900;letter-spacing:-.02em;margin:0 0 60px}
+h1 b,h2 b{color:var(--azul)}
+p{font-size:44px;line-height:1.35;color:var(--gris);max-width:1400px;margin:0}
+.etiqueta{font:400 26px var(--mono);color:var(--azul);letter-spacing:.12em;text-transform:uppercase;margin-bottom:40px}
+#hud{position:absolute;right:70px;bottom:44px;font:400 24px var(--mono);color:var(--gris);display:flex;gap:28px}
+#hud b{color:var(--tinta)}
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:#070b16;color:var(--tinta);padding:20px 28px;font:18px/1.5 var(--f);display:none;border-top:4px solid var(--azul);z-index:40}
+#notas.on{display:block}
+</style>
+</head>
+<body>
+<div id="escena">
+
+<section class="s" data-ov="portada">
+  <div class="etiqueta">Evento · fecha</div>
+  <h1>Título de la <b>charla</b>.</h1>
+</section>
+
+<section class="s" data-ov="idea">
+  <h2>Una idea por slide.</h2>
+  <p data-at="1">Y su remate, que aparece con un clic.</p>
+</section>
+
+<section class="s" data-ov="gracias">
+  <h1>Gracias.</h1>
+</section>
+
+  <div id="hud"><span>slide <b data-hud="slide"></b></span><b data-hud="tiempo"></b></div>
+</div>
+<aside id="notas"></aside>
+
+<script>
+/*GUION:inicio — lo escribe scripts/sync-deck.mjs desde guion-slides.md. No editar a mano.*/
+const CHAPTERS = [{"long":"Apertura","min":0,"short":"Apertura"},{"long":"La idea","min":5,"short":"La idea"},{"long":"Cierre","min":1,"short":"Cierre"}];
+const STEPS = [{"ov":"portada","at":0,"t":"Portada","n":"<p>Portada. Esperar a que la sala se siente.</p>","ch":-1},{"ov":"idea","at":0,"t":"Una idea","n":"<p>Lo que dices al entrar en la slide. <b>[clic]</b></p>","ch":1},{"ov":"idea","at":1,"t":"Una idea · El remate","n":"<p>Lo que dices en el segundo paso.</p>","ch":1},{"ov":"gracias","at":0,"t":"Gracias","n":"<p>Gracias. Preguntas.</p>","ch":2}];
+/*GUION:fin*/
+</script>
+<script src="motor.js"></script>
+</body>
+</html>
