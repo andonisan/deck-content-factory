@@ -9,9 +9,6 @@
 //   factory check <charla>                         falla si el deck y el guion no coinciden
 //   factory steps <charla>                         las slides y los pasos que ve el review
 //   factory new <carpeta> [--name "Nombre"]        una charla nueva desde template/
-//   factory protege <sitio> [--out <carpeta>] [--password-env VAR] [--cifra json,cast,md]
-//                                                  cifra un sitio estático ya construido para publicarlo
-//                                                  con contraseña; la lee de $DECK_PASSWORD (o de VAR)
 //
 // Cada charla dice lo suyo en talk.json (todo opcional):
 //   { "name": "…", "deck": "deck/index.html", "sync": "scripts/sync-deck.mjs",
@@ -23,14 +20,13 @@ import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadSteps } from '../lib/steps.mjs';
-import { protege, CIFRADOS } from '../lib/protege.mjs';
 
 const HOME = join(dirname(fileURLToPath(import.meta.url)), '..');
 const [cmd, target, ...rest] = process.argv.slice(2);
 
 const fail = (msg) => { console.error('✗ ' + msg); process.exit(1); };
 const usage = () => {
-  console.error(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 19).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+  console.error(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 16).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
   process.exit(2);
 };
 if (!cmd || !target) usage();
@@ -70,24 +66,6 @@ switch (cmd) {
     const name = rest.includes('--name') ? rest[rest.indexOf('--name') + 1] : basename(talk);
     writeFileSync(join(talk, 'talk.json'), JSON.stringify({ name, hashBase: 1, jump: 'hash' }, null, 2) + '\n');
     console.log(`✓ ${name} en ${talk}.\n  Escribe el guion en guion-slides.md, el diseño en deck/index.html y luego:\n  factory sync ${target}\n  factory review ${target}`);
-    break;
-  }
-  case 'protege': {
-    // La contraseña solo se lee del entorno: nunca de un argumento (se vería en ps y en el historial).
-    const opt = (n) => (rest.includes(n) ? rest[rest.indexOf(n) + 1] : undefined);
-    const variable = opt('--password-env') ?? 'DECK_PASSWORD';
-    const password = process.env[variable];
-    if (!password) fail(`falta la contraseña: define ${variable} en el entorno (en GitHub Actions, como secret).`);
-    const out = resolve(opt('--out') ?? target);
-    const cifra = (opt('--cifra') ?? CIFRADOS.join(',')).split(',').map((e) => e.trim()).filter(Boolean);
-    try {
-      const r = await protege(talk, { password, out, cifrados: cifra });
-      const resto = Object.entries(r.sinCifrar).map(([x, n]) => `${n} .${x}`).join(', ');
-      console.log(`✓ ${out}: ${r.paginas} páginas y ${r.cifrados} ficheros (${cifra.map((e) => '.' + e).join(' ')}) cifrados.`);
-      if (resto) console.log(`  Sin cifrar, tal cual: ${resto}.`);
-    } catch (e) {
-      fail(e.message);
-    }
     break;
   }
   default:

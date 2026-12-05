@@ -11,8 +11,6 @@ Lo común de las charlas: guion, deck, sync y review en rondas. El detalle está
 | El servidor y la ronda | `review/server.mjs` |
 | Cómo se leen los pasos de un deck | `lib/steps.mjs` |
 | La orden `factory` | `bin/factory.mjs` |
-| Publicar un sitio con contraseña | `lib/protege.mjs`; en «Publicar con contraseña» del README |
-| Los tests | `test/`, con `npm test` |
 | Una charla nueva | `template/` |
 | La skill del plugin | `skills/deck-review/SKILL.md` |
 | Ejemplos locales | `examples/`, fuera de git: copias de charlas privadas |
@@ -30,6 +28,5 @@ Lo común de las charlas: guion, deck, sync y review en rondas. El detalle está
 - **El texto vive en el guion**, nunca en las notas del deck: el sync las reescribe.
 - **Las rondas no se borran ni se reescriben.** Son el registro de lo que se pidió.
 - **El servidor solo escucha en 127.0.0.1** y no acepta escrituras de otro origen.
-- **La contraseña de `factory protege` solo sale del entorno.** Nunca de un argumento, nunca a un fichero ni a la salida; y el README no promete más de lo que hace: esconde lo publicado, no el repo de origen.
 - **La interfaz del panel, en inglés**; lo que se escribe, en el idioma de la charla. El código lleva los comentarios en castellano, como los repos de las charlas.
 - **Los ejemplos son copias y no se suben.** `examples/` está en `.gitignore` porque son charlas privadas. Si cambia la charla de verdad, se vuelve a copiar; no se edita el ejemplo como si fuera la charla.
