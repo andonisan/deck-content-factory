@@ -83,9 +83,10 @@ svg.defs{position:absolute;width:0;height:0}
 [data-ov=pregunta]{grid-template-columns:900px 1fr}
 .pregunta .boc{left:60px;right:60px;top:56px;font:400 98px/1 var(--tit);padding:44px 40px;letter-spacing:.02em;--cola:250px}
 .voces{display:grid;grid-template-rows:1fr 1fr 1fr;gap:26px;position:relative;min-height:0}
-.voces .v .boc{left:230px;top:50%;transform:translateY(-58%);font-size:46px;--cola:30px;white-space:nowrap}
+.voces .v .boc{left:226px;top:50%;transform:translateY(-58%);font-size:42px;--cola:30px;white-space:nowrap}
 .voces .v .boc::after{left:-22px;bottom:auto;top:calc(50% - 21px);border-width:0 0 5px 5px}
-.voces .cartela{right:-14px;bottom:-34px;transform:rotate(-2deg);font-size:36px}
+.voces .cartela{right:-12px;bottom:14px;transform:rotate(-1.5deg);font-size:34px}
+.voces .v:nth-of-type(3) .boc{transform:translateY(-95%)}
 
 /* 3 · Antes y después: dos tiras del mismo día */
 [data-ov=cambio]{grid-template-rows:1fr 1fr;gap:54px;padding-top:74px}
@@ -96,10 +97,9 @@ svg.defs{position:absolute;width:0;height:0}
 
 /* 4 · La cifra: una onomatopeya gigante */
 [data-ov=cifra]{grid-template-columns:1fr}
-.cifra .boc{left:330px;top:70px;width:560px;font-size:52px;padding:34px 40px;--cola:50px}
-.cifra .boc::after{bottom:auto;left:-23px;top:150px;border-width:0 0 5px 5px}
-.pum{position:absolute;right:40px;top:30px;width:1000px;height:780px}
-.pum b{position:absolute;inset:0;display:grid;place-items:center;font:400 430px/1 var(--tit);color:var(--rojo);-webkit-text-stroke:26px var(--tinta);paint-order:stroke fill;transform:rotate(-7deg);text-shadow:16px 16px 0 var(--tinta);letter-spacing:.02em;transition:opacity .3s .2s}
+.cifra .boc{left:56px;top:50px;width:800px;font-size:54px;padding:34px 40px;--cola:190px}
+.pum{position:absolute;right:30px;top:40px;width:930px;height:740px}
+.pum b{position:absolute;inset:0;display:grid;place-items:center;font:400 372px/1 var(--tit);color:var(--rojo);-webkit-text-stroke:24px var(--tinta);paint-order:stroke fill;transform:rotate(-7deg);text-shadow:16px 16px 0 var(--tinta);letter-spacing:.02em;transition:opacity .3s .2s}
 .cifra .pie{right:120px;bottom:44px;font-size:44px;transform:rotate(1.5deg);padding:16px 30px}
 
 /* 5 · El bucle: una tira de cuatro viñetas */
@@ -118,14 +118,14 @@ svg.defs{position:absolute;width:0;height:0}
 
 /* 6 · Código: la página de guion y la viñeta nocturna */
 [data-ov=codigo]{grid-template-columns:1fr 1fr}
-.codigo .v{padding:128px 44px 40px}
+.v.codigo{padding:128px 44px 40px}
 .codigo .cartela{left:-14px;top:26px;font:400 54px/1 var(--tit);letter-spacing:.03em;transform:rotate(-1.5deg)}
-pre{font:400 31px/1.5 var(--mono);margin:0;white-space:pre-wrap;text-transform:none}
+pre{font:400 31px/1.5 var(--mono);font-variant-ligatures:none;margin:0;white-space:pre-wrap;text-transform:none}
 .folio{background:var(--blanco);border:5px solid var(--tinta);padding:38px 36px 44px;transform:rotate(-1.2deg);box-shadow:12px 12px 0 var(--tinta);margin-top:26px}
 .folio .a{color:#b3202d}.folio .c{color:#5d584d}
 .term{color:var(--papel);margin-top:22px}
 .term .c{color:#b9b3a4}.term .ok{color:#7be08a}.term .ko{color:#ff8d92}
-.codigo .ono{right:36px;bottom:60px;font-size:104px}
+.codigo .ono{right:44px;bottom:70px;font-size:112px;-webkit-text-stroke-color:var(--papel);text-shadow:none}
 
 /* 7 · La frase: un bocadillo enorme */
 .frase .boc{left:150px;right:150px;top:150px;height:600px;border-width:9px;border-radius:50%;display:grid;place-items:center;padding:0 110px;font:400 172px/0.95 var(--tit);letter-spacing:.02em}
@@ -153,8 +153,8 @@ pre{font:400 31px/1.5 var(--mono);margin:0;white-space:pre-wrap;text-transform:n
 .cierre3 .boc{font-size:32px;padding:14px 26px}
 .cierre3 code{font:400 30px var(--mono);text-transform:none}
 .fin{overflow:hidden}
-.fin h1{position:absolute;left:70px;top:50%;margin:0;font:400 300px/0.8 var(--tit);color:var(--amarillo);-webkit-text-stroke:22px var(--tinta);paint-order:stroke fill;transform:translateY(-52%) rotate(-3deg);text-shadow:12px 12px 0 var(--tinta);letter-spacing:.02em}
-.fin .boc{right:300px;top:60px;font:400 80px/1 var(--tit);padding:30px 50px;--cola:70px}
+.fin h1{position:absolute;left:70px;right:auto;top:50%;text-align:left;margin:0;font:400 300px/0.8 var(--tit);color:var(--amarillo);-webkit-text-stroke:22px var(--tinta);paint-order:stroke fill;transform:translateY(-52%) rotate(-3deg);text-shadow:12px 12px 0 var(--tinta);letter-spacing:.02em}
+.fin .boc{right:130px;top:56px;font:400 80px/1 var(--tit);padding:30px 50px;--cola:70px}
 .fin .cartela{right:36px;bottom:30px;font:400 60px/1 var(--tit);letter-spacing:.06em}
 
 /* El folio de la página y las notas */
@@ -211,7 +211,7 @@ pre{font:400 31px/1.5 var(--mono);margin:0;white-space:pre-wrap;text-transform:n
 
 <section class="s" data-ov="portada">
   <div class="v cubierta">
-    <div class="cartela num">N.º 1<small>9 páginas</small></div>
+    <div class="cartela num">Núm. 1<small>9 páginas</small></div>
     <h1>¡El guion<br>manda!</h1>
     <svg class="pj" style="left:120px;bottom:60px;transform:rotate(-7deg)" width="200" height="260"><use href="#guion"/></svg>
     <div class="boc b1">¡Yo lo escribo!</div>
@@ -249,7 +249,7 @@ pre{font:400 31px/1.5 var(--mono);margin:0;white-space:pre-wrap;text-transform:n
     </div>
     <div class="v puntos susto">
       <svg class="pj" style="left:60px;top:34px;transform:rotate(-9deg)" width="150" height="195"><use href="#guion-viejo"/></svg>
-      <div class="ono" style="right:34px;top:74px;font-size:96px">¡Cric, cric!</div>
+      <div class="ono" style="right:26px;top:96px;font-size:78px">¡Cric, cric!</div>
       <div class="cartela blanca">La nota se queda vieja</div>
     </div>
   </div>
@@ -274,7 +274,7 @@ pre{font:400 31px/1.5 var(--mono);margin:0;white-space:pre-wrap;text-transform:n
 
 <section class="s" data-ov="cifra">
   <div class="v puntos cielo cifra">
-    <svg class="pj" style="left:50px;top:150px" width="250" height="208"><use href="#deck-duda"/></svg>
+    <svg class="pj" style="left:110px;bottom:60px" width="470" height="392"><use href="#deck-duda"/></svg>
     <div class="boc">¿Cuántos sitios tocas para cambiar una frase?</div>
     <div class="pum" data-at="1">
       <svg class="estallido" data-puntas="18" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
@@ -292,8 +292,8 @@ pre{font:400 31px/1.5 var(--mono);margin:0;white-space:pre-wrap;text-transform:n
   <div class="cuatro">
     <div class="v puntos sol"><span class="n">1</span><h3>Escribir</h3><p>El guion, en Markdown</p><div class="ono b">¡Tac, tac!</div><svg class="pj" style="transform:rotate(6deg)" width="100" height="130"><use href="#guion"/></svg></div>
     <div class="v puntos cielo" data-at="1"><span class="n">2</span><h3>Sincronizar</h3><p>El guion pasa a las notas de cada deck</p><div class="ono">¡Fiuuu!</div><svg class="pj" width="150" height="125"><use href="#deck"/></svg></div>
-    <div class="v puntos" data-at="2"><span class="n">3</span><h3>Revisar</h3><p>Puntuar, tachar, cambiar y comentar sobre la slide</p><div class="ono r">¡Ras!</div></div>
-    <div class="v puntos sol" data-at="3"><span class="n">4</span><h3>La ronda</h3><p>Lo anotado sale junto, y se aplica</p><div class="cartela blanca sigue">Continuará… en la viñeta 1</div></div>
+    <div class="v puntos" data-at="2"><span class="n">3</span><h3>Revisar</h3><p>Puntuar, tachar, cambiar y comentar sobre la slide</p><div class="ono r">¡Ras!</div><svg class="pj" style="transform:rotate(5deg)" width="110" height="143" viewBox="0 0 200 260"><use href="#guion"/><path d="M36 172l128-12M40 200l120-14" stroke="#e63946" stroke-width="11" stroke-linecap="round"/></svg></div>
+    <div class="v puntos sol" data-at="3"><span class="n">4</span><h3>La ronda</h3><p>Lo anotado sale junto, y se aplica</p><svg class="pj" style="left:36px;bottom:150px;right:auto;transform:rotate(-6deg)" width="100" height="130"><use href="#guion"/></svg><svg class="pj" style="bottom:150px;right:36px" width="160" height="133"><use href="#deck"/></svg><div class="cartela blanca sigue">Continuará… en la viñeta 1</div></div>
   </div>
 </section>
 
@@ -345,7 +345,7 @@ Lo que dices en el segundo paso.</pre>
   <div class="cierre3">
     <div class="v puntos cielo"><div class="cartela blanca">El texto, en un sitio</div><svg class="pj" style="left:50%;margin-left:-85px;bottom:26px;transform:rotate(-4deg)" width="170" height="221"><use href="#guion"/></svg></div>
     <div class="v puntos sol"><div class="cartela blanca">El dibujo, en otro</div><svg class="pj" style="left:50%;margin-left:-135px;bottom:30px" width="270" height="225"><use href="#deck"/></svg></div>
-    <div class="v puntos"><div class="cartela blanca" style="font-size:50px">Una orden comprueba que cuentan lo mismo</div><svg class="pj" style="left:40px;bottom:26px;transform:rotate(-5deg)" width="105" height="137"><use href="#guion"/></svg><div class="boc cola-no" style="left:170px;bottom:60px;border-radius:14px"><code>$ factory check</code></div><svg class="pj" style="right:30px;bottom:30px" width="150" height="125"><use href="#deck"/></svg></div>
+    <div class="v puntos"><div class="cartela blanca" style="font-size:50px">Una orden comprueba que cuentan lo mismo</div><svg class="pj" style="left:120px;bottom:112px;transform:rotate(-5deg)" width="90" height="117"><use href="#guion"/></svg><div class="boc cola-no" style="left:118px;right:118px;bottom:22px;border-radius:14px"><code>$ factory check</code></div><svg class="pj" style="right:120px;bottom:112px" width="150" height="125"><use href="#deck"/></svg></div>
   </div>
   <div class="v fin cubierta" data-at="1">
     <h1>¡Gracias!</h1>

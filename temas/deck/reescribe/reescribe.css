@@ -82,15 +82,17 @@ p,h1,h2,h3,ul,ol,pre{margin:0;padding:0}
 .hoja{position:absolute;left:130px;top:84px;width:1660px;height:900px}
 .hoja>.cara{inset:0}
 .hoja>.papel{transition:transform .8s cubic-bezier(.6,0,.2,1)}
-.s[data-at="1"] .hoja.pasa>.papel{transform:none}
+.hoja.pasa>.papel{transition:transform .8s cubic-bezier(.6,0,.2,1),opacity .1s linear .85s}
+.s[data-at="1"] .hoja.pasa>.papel{transform:none;opacity:0}
 
 /* ---------- portada ---------- */
-[data-ov="portada"] .papel{left:120px;top:96px;width:1010px;height:880px;--giro:-1.8deg;padding:120px 90px 0 110px}
+[data-ov="portada"] .papel{left:120px;top:96px;width:1010px;height:880px;--giro:-1.8deg;padding:200px 90px 0 110px}
 [data-ov="portada"] h1{font:700 164px/1.12 var(--maq);letter-spacing:-.02em}
 [data-ov="portada"] .tachado svg{left:-14px;right:-14px;top:0;width:calc(100% + 28px);height:100%;stroke-width:12}
-[data-ov="portada"] .encima{position:absolute;left:228px;top:-140px;font-size:200px;transform:rotate(-6deg)}
-[data-ov="portada"] h1 .sitio{display:block;margin-top:150px}
-[data-ov="portada"] .papel p{margin-top:70px;font-size:50px;line-height:1.3}
+[data-ov="portada"] .encima{position:absolute;left:150px;top:-168px;font-size:200px;transform:rotate(-6deg)}
+[data-ov="portada"] h1 .sitio{display:block;margin-top:24px}
+[data-ov="portada"] .sello{right:auto;left:110px;top:auto;bottom:70px;transform:rotate(-5deg)}
+[data-ov="portada"] .papel p{margin-top:56px;font-size:50px;line-height:1.3}
 [data-ov="portada"] .term{left:1000px;top:350px;width:810px;height:520px}
 [data-ov="portada"] .term .cuerpo{font-size:38px;padding:40px 44px}
 [data-ov="portada"] .term .grande{font-size:58px;line-height:1.35;margin-top:14px}
@@ -100,9 +102,9 @@ p,h1,h2,h3,ul,ol,pre{margin:0;padding:0}
 [data-ov="pregunta"] h2{font:700 116px/1.14 var(--maq);letter-spacing:-.02em}
 [data-ov="pregunta"] .campo{margin-top:110px;font-size:56px;color:var(--plomo);display:flex;align-items:flex-end;gap:26px}
 [data-ov="pregunta"] .campo i{flex:1;border-bottom:4px dotted var(--plomo);height:1em;margin-bottom:10px}
-[data-ov="pregunta"] .term .cuerpo{font-size:44px;padding:44px 64px}
-[data-ov="pregunta"] .sitio{font-size:64px;line-height:1.42;color:var(--ambar);padding-left:1.2em}
-[data-ov="pregunta"] .fin{margin-top:26px}
+[data-ov="pregunta"] .term .cuerpo{font-size:52px;padding:56px 72px}
+[data-ov="pregunta"] .sitio{font-size:92px;line-height:1.4;color:var(--ambar);padding-left:1.2em}
+[data-ov="pregunta"] .fin{margin-top:40px}
 
 /* ---------- cambio: la hoja y la terminal, lado a lado, con las mismas tres líneas ---------- */
 [data-ov="cambio"] .hueco{position:absolute;top:226px;width:800px;height:760px;border:3px dashed rgba(236,238,230,.22);border-radius:10px}
@@ -122,18 +124,18 @@ p,h1,h2,h3,ul,ol,pre{margin:0;padding:0}
 [data-ov="cambio"] .cerco svg{left:-22px;top:-12px;width:calc(100% + 44px);height:calc(100% + 24px);stroke-width:5}
 
 /* ---------- cifra ---------- */
-[data-ov="cifra"] .papel{padding:120px 0 0 130px}
+[data-ov="cifra"] .papel{padding:84px 0 0 130px}
 [data-ov="cifra"] h2{font:700 76px/1.2 var(--maq);letter-spacing:-.01em}
-[data-ov="cifra"] .tres{position:absolute;left:470px;top:330px;font:700 520px/1 var(--maq);height:440px;line-height:440px}
-[data-ov="cifra"] .tres svg{position:absolute;left:-50px;top:0;width:calc(100% + 100px);height:100%;stroke-width:22}
-[data-ov="cifra"] .uno{position:absolute;left:900px;top:150px;font-size:700px;line-height:1;--r:-4deg}
-[data-ov="cifra"] .cual{position:absolute;left:1130px;top:380px;font-size:150px;--r:-6deg}
-[data-ov="cifra"] .tira{left:330px;right:-50px;bottom:70px;height:124px;display:flex;align-items:center;padding:0 44px;font-size:42px;top:auto}
+[data-ov="cifra"] .tres{position:absolute;left:500px;top:300px;font:700 470px/1 var(--maq);height:400px;line-height:400px}
+[data-ov="cifra"] .tres svg{position:absolute;left:-50px;top:0;width:calc(100% + 100px);height:100%;stroke-width:7}
+[data-ov="cifra"] .uno{position:absolute;left:940px;top:190px;font-size:580px;line-height:1;--r:-4deg}
+[data-ov="cifra"] .cual{position:absolute;left:1230px;top:400px;font-size:150px;--r:-6deg}
+[data-ov="cifra"] .tira{left:330px;right:-50px;bottom:44px;height:116px;display:flex;align-items:center;padding:0 44px;font-size:42px;top:auto}
 
 /* ---------- bucle: cuatro líneas de una lista; la que ya está hecha pasa a la pantalla ---------- */
 [data-ov="bucle"] .papel{padding:80px 0 0 130px;--giro:-.5deg}
 [data-ov="bucle"] h2{font:700 70px/1 var(--maq);letter-spacing:-.01em}
-[data-ov="bucle"] ol{list-style:none;margin-top:44px;width:1240px}
+[data-ov="bucle"] ol{list-style:none;margin-top:44px;width:1170px}
 [data-ov="bucle"] li{position:relative;height:160px;margin-bottom:12px;padding:0 0 0 120px;display:flex;flex-direction:column;justify-content:center}
 [data-ov="bucle"] li::before{content:"";position:absolute;inset:0 0 0 -30px;background:var(--pantalla);border-radius:12px;box-shadow:0 12px 30px rgba(8,12,20,.35);
   clip-path:inset(0 100% 0 0 round 12px);transition:clip-path .7s cubic-bezier(.6,0,.2,1)}
@@ -155,18 +157,18 @@ p,h1,h2,h3,ul,ol,pre{margin:0;padding:0}
 .s[data-at="2"] .f2 .caja path,.s[data-at="3"] .f2 .caja path,.s[data-at="3"] .f3 .caja path{stroke-dashoffset:0}
 [data-ov="bucle"] li[data-at]{transform:translateX(-30px)}
 [data-ov="bucle"] li[data-at].visto{transform:none}
-[data-ov="bucle"] .vuelta{position:absolute;left:1360px;top:238px;width:260px;height:640px}
+[data-ov="bucle"] .vuelta{position:absolute;left:1290px;top:238px;width:360px;height:640px}
 [data-ov="bucle"] .vuelta svg{left:0;top:0;width:150px;height:640px;stroke-width:7}
-[data-ov="bucle"] .vuelta .mano{position:absolute;left:96px;top:250px;font-size:66px;line-height:1.05;white-space:normal;width:200px;transform:rotate(-4deg)}
+[data-ov="bucle"] .vuelta .mano{position:absolute;left:150px;top:230px;font-size:64px;line-height:1.05;white-space:normal;width:200px;transform:rotate(-4deg)}
 
 /* ---------- codigo ---------- */
-[data-ov="codigo"] .papel{left:110px;top:190px;width:1080px;height:810px;--giro:-.9deg;padding:76px 0 0 110px}
-[data-ov="codigo"] pre{font:400 38px/1.55 var(--maq);white-space:pre}
+[data-ov="codigo"] .papel{left:110px;top:200px;width:1080px;height:770px;--giro:-.9deg;padding:110px 0 0 110px}
+[data-ov="codigo"] pre{font:400 43px/1.62 var(--maq);white-space:pre}
 [data-ov="codigo"] pre b{font-weight:700}
 [data-ov="codigo"] pre .c{color:var(--plomo)}
-[data-ov="codigo"] pre .mano{font-size:54px;line-height:1;display:inline-block;transform:rotate(-2deg);vertical-align:-4px}
-[data-ov="codigo"] .term{left:1010px;top:300px;width:810px;height:640px}
-[data-ov="codigo"] .term .cuerpo{font-size:36px;padding:34px 40px}
+[data-ov="codigo"] pre .mano{font-size:60px;line-height:1;display:inline-block;transform:rotate(-2deg);vertical-align:-4px}
+[data-ov="codigo"] .term{left:1010px;top:350px;width:810px;height:560px}
+[data-ov="codigo"] .term .cuerpo{font-size:38px;padding:36px 40px}
 [data-ov="codigo"] .term .sep{height:.8em}
 
 /* ---------- frase: una nota a mano en el margen ---------- */
@@ -197,7 +199,7 @@ p,h1,h2,h3,ul,ol,pre{margin:0;padding:0}
 [data-ov="cierre"] .term.otro .cuerpo{font-size:80px;line-height:1.25;padding:50px 56px}
 [data-ov="cierre"] .term.otro .cuerpo .ln[data-at]{font-size:52px;margin-top:44px;color:var(--ambar)}
 [data-ov="cierre"] .tira{left:250px;top:800px;width:1420px;height:130px;display:flex;align-items:center;padding:0 48px;font-size:44px}
-[data-ov="cierre"] .gracias{position:absolute;left:150px;top:400px;font-size:290px;--r:-5deg}
+[data-ov="cierre"] .gracias{position:absolute;left:104px;top:400px;font-size:226px;--r:-5deg}
 
 /* el número de página, en la mesa */
 #hud{position:absolute;right:64px;bottom:30px;font:400 28px var(--maq);color:#aeb8c7}
