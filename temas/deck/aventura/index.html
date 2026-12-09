@@ -26,7 +26,7 @@ p{margin:0}
 .barra{background:var(--papel);color:var(--noche);font:700 38px/60px var(--titulo);padding:0 28px;letter-spacing:.04em}
 .vista{position:relative;overflow:hidden;border-bottom:4px solid var(--papel)}
 .vista>svg{width:100%;height:100%}
-.texto{padding:26px 48px 0;font:400 46px/1.06 var(--tubo)}
+.texto{padding:24px 48px 0;font:400 50px/1.04 var(--tubo)}
 .texto b{font-weight:400;color:var(--cian)}
 .inv{display:flex;align-items:center;gap:20px;padding:0 48px;border-top:4px solid var(--marco);font:400 38px/1 var(--tubo);color:var(--papel)}
 .inv span{border:4px solid var(--cian);color:var(--cian);padding:6px 18px 8px}
@@ -65,6 +65,7 @@ body[data-ov="portada"] #hud{display:none}
 
 /* 3 · cambio: la misma sala antes y después */
 .s[data-ov="cambio"][data-at="2"] .antes{opacity:0}
+.s[data-ov="cambio"][data-at="2"] .nada{display:none}
 .s[data-ov="cambio"] .antes,.s[data-ov="cambio"] .despues{transition:opacity .01s linear .9s}
 
 /* 4 · cifra: el marcador */
@@ -76,11 +77,11 @@ body[data-ov="portada"] #hud{display:none}
 .marcador .uno{color:var(--ambar);text-shadow:14px 14px 0 var(--magenta)}
 .marcador small{display:block;font:400 44px/1 var(--tubo);color:var(--papel);text-shadow:none;margin-top:36px;letter-spacing:.08em}
 .marcador .antes small{color:#a9a2e0}
-.antorcha{position:absolute;bottom:0;width:144px;height:384px}
+.vista>svg.antorcha{position:absolute;bottom:0;width:144px;height:384px}
 
 /* 5 · bucle: cuatro órdenes seguidas */
 .s[data-ov="bucle"]{--alto:400px}
-.s[data-ov="bucle"] .turno{display:grid;grid-template-columns:400px 1fr;margin-top:8px}
+.s[data-ov="bucle"] .turno{display:grid;grid-template-columns:420px 1fr;margin-top:20px;font-size:54px}
 .s[data-ov="bucle"] .vista text{font:700 17px var(--titulo)}
 
 /* 6 · código: el manual del juego */
@@ -90,16 +91,16 @@ body[data-ov="portada"] #hud{display:none}
   clip-path:polygon(16px 0,calc(100% - 16px) 0,calc(100% - 16px) 32px,100% 32px,100% calc(100% - 32px),calc(100% - 16px) calc(100% - 32px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 32px),0 calc(100% - 32px),0 32px,16px 32px)}
 .manual::before,.manual::after{content:"";position:absolute;left:0;right:0;height:32px;background:#cfc292}
 .manual::before{top:0}.manual::after{bottom:0}
-.manual h3{margin:0 0 30px;font:700 44px/1 var(--titulo);color:var(--marco)}
-.manual pre{margin:0;font:400 33px/1.5 var(--mono);white-space:pre-wrap}
+.manual h3{margin:0 0 44px;font:700 50px/1 var(--titulo);color:var(--marco)}
+.manual pre{margin:0;font:400 37px/1.62 var(--mono);white-space:pre-wrap;font-variant-ligatures:none}
 .manual pre .a{color:#b01f63}.manual pre .c{color:#5a52a8}
 .doble .texto{padding:8px 0 0}
 .ok{color:var(--verde)}.mal{color:var(--magenta)}
 .r+.o{margin-top:22px}
 
 /* 7 · frase: lo que dice un personaje */
-.s[data-ov="frase"]{--alto:590px}
-.bocadillo{position:absolute;left:600px;top:70px;width:1150px;--c:var(--papel);color:var(--noche);font:700 118px/1.02 var(--titulo);padding:40px 52px 56px}
+.s[data-ov="frase"]{--alto:640px}
+.bocadillo{position:absolute;left:680px;top:90px;width:1090px;--c:var(--papel);color:var(--noche);font:700 118px/1.02 var(--titulo);padding:40px 52px 56px}
 .bocadillo::before{content:"";position:absolute;left:-40px;bottom:96px;width:32px;height:32px;background:var(--papel);box-shadow:-32px 32px 0 var(--papel)}
 
 /* 8 · vivo: una ventana a otro mundo */
@@ -122,13 +123,13 @@ body[data-ov="portada"] #hud{display:none}
 .final h2{margin:0;font:700 104px/1 var(--titulo);color:var(--ambar);text-shadow:7px 7px 0 var(--magenta)}
 .final>p{font:400 48px/1 var(--tubo);margin-top:26px}
 .final>p b{font-weight:400;color:var(--cian)}
-.botin{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:38px}
-.botin div{border:4px solid var(--cian);padding:26px 30px 28px;display:grid;grid-template-columns:132px 1fr;column-gap:28px;align-items:center}
-.botin svg{width:132px;height:132px;grid-row:1/3}
-.botin b{font:700 54px/1 var(--titulo);color:var(--papel);align-self:end}
-.botin span{font:400 42px/1.02 var(--tubo);color:var(--cian);align-self:start;margin-top:8px}
+.botin{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:44px}
+.botin div{border:4px solid var(--cian);padding:30px 28px 34px;text-align:center;min-height:400px}
+.botin svg{width:168px;height:168px;margin:0 auto 22px}
+.botin b{display:block;font:700 62px/1 var(--titulo);color:var(--papel)}
+.botin span{display:block;font:400 48px/1 var(--tubo);color:var(--cian);margin-top:12px}
 .gracias{position:absolute;left:64px;right:64px;bottom:40px;display:flex;align-items:flex-end;justify-content:space-between}
-.gracias h1{margin:0;font:700 230px/.82 var(--titulo);color:var(--papel);text-shadow:10px 10px 0 var(--marco)}
+.gracias h1{margin:0;font:700 200px/.82 var(--titulo);color:var(--papel);text-shadow:10px 10px 0 var(--marco)}
 .gracias p{font:400 60px/1 var(--tubo);color:var(--ambar);padding-bottom:10px}
 
 #notas{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:#07061a;color:var(--papel);padding:20px 28px;font:400 19px/1.5 var(--mono);display:none;border-top:4px solid var(--ambar);z-index:40}
@@ -163,7 +164,7 @@ body[data-ov="portada"] #hud{display:none}
   <svg viewBox="0 0 231 126" preserveAspectRatio="none" aria-hidden="true">
     <rect width="231" height="126" fill="#0f0c29"/>
     <rect y="40" width="231" height="20" fill="#16123a"/><rect y="60" width="231" height="20" fill="#1d1850"/><rect y="80" width="231" height="46" fill="#2a2466"/>
-    <rect width="231" height="90" fill="url(#estrellas)"/>
+    <rect width="231" height="60" fill="url(#estrellas)"/>
     <path d="M190 12h14v2h4v2h2v4h2v14h-2v4h-2v2h-4v2h-14v-2h-4v-2h-2v-4h-2v-14h2v-4h2v-2h4z" fill="#f3ecd0"/>
     <path d="M194 18h4v4h-4zM202 28h4v6h-4zM188 30h3v3h-3z" fill="#cfc292"/>
     <path d="M0 126V96h10v-2h10v-2h12v-2h14v-2h16v2h12v2h10v2h12v-4h10v-4h10v-4h12v-4h30v4h12v4h10v4h10v4h31v36z" fill="#241d5e"/>
@@ -219,6 +220,7 @@ body[data-ov="portada"] #hud{display:none}
       <path d="M94 32h43v3h-43z" fill="#b57a4f"/><path d="M96 35h3v12h-3zM132 35h3v12h-3z" fill="#8a5a3c"/>
       <path d="M32 31h30v7h-30zM169 31h30v7h-30z" fill="#cfc292"/>
       <path d="M35 33h18v1h-18zM35 35h12v1h-12zM172 33h18v1h-18zM172 35h12v1h-12z" fill="#3a2f8f"/>
+      <use href="#persona" x="82" y="37" width="8" height="12"/>
       <!-- antes: las notas, viejas, y los papeles por el suelo -->
       <g class="antes" data-at="1">
         <path d="M32 31h30v7h-30zM169 31h30v7h-30z" fill="#ff5fa2"/>
@@ -226,7 +228,6 @@ body[data-ov="portada"] #hud{display:none}
         <path d="M54 32h5v1h-5zM58 33h1v2h-1zM56 34h2v1h-2zM56 36h1v1h-1z M191 32h5v1h-5zM195 33h1v2h-1zM193 34h2v1h-2zM193 36h1v1h-1z" fill="#0f0c29"/>
         <path d="M76 44h9v5h-9zM143 45h8v4h-8zM108 26h10v6h-10zM14 43h8v5h-8zM206 44h9v5h-9z" fill="#cfc292"/>
         <path d="M78 46h5v1h-5zM145 46h4v1h-4zM110 28h6v1h-6zM110 30h4v1h-4zM16 45h4v1h-4zM208 46h5v1h-5z" fill="#ff5fa2"/>
-        <use href="#persona" x="120" y="36" width="8" height="12"/>
       </g>
       <!-- después: el guion en la mesa, y una línea que lo lleva a las notas de cada deck -->
       <g class="despues" data-at="2">
@@ -235,7 +236,6 @@ body[data-ov="portada"] #hud{display:none}
         <path d="M64 34h4v1h-4zM70 34h4v1h-4zM76 34h4v1h-4zM82 34h4v1h-4zM88 34h4v1h-4zM139 34h4v1h-4zM145 34h4v1h-4zM151 34h4v1h-4zM157 34h4v1h-4zM163 34h4v1h-4z" fill="#5ce1e6"/>
         <use href="#pergamino" x="108" y="19" width="14" height="14"/>
         <path d="M104 17h2v2h-2zM124 17h2v2h-2zM114 13h2v3h-2z" fill="#ffc93c"/>
-        <use href="#persona" x="120" y="36" width="8" height="12"/>
       </g>
     </svg>
   </div>
@@ -341,12 +341,12 @@ Lo que dices en el segundo paso.</pre>
 <section class="s" data-ov="frase">
   <div class="barra">LA VÍSPERA</div>
   <div class="vista">
-    <svg viewBox="0 0 231 73.75" preserveAspectRatio="none" aria-hidden="true">
-      <rect width="231" height="60" fill="url(#ladrillo)"/><rect y="60" width="231" height="13.75" fill="url(#losa)"/>
-      <path d="M6 8h30v30h-30z" fill="#a9a2e0"/><path d="M8 10h26v26h-26z" fill="#0f0c29"/><rect x="8" y="10" width="26" height="26" fill="url(#estrellas)"/>
-      <path d="M22 14h6v2h2v6h-2v2h-6v-2h-2v-6h2z" fill="#f3ecd0"/><path d="M20 10h2v26h-2zM8 22h26v2h-26z" fill="#a9a2e0" opacity=".0"/>
-      <use href="#persona" x="24" y="13" width="40" height="60"/>
-      <path d="M40 46h20v13h-20z" fill="#a9a2e0"/><path d="M42 48h16v9h-16z" fill="#0f0c29"/><path d="M44 50h8v1.5h-8zM44 53h11v1.5h-11z" fill="#ff5fa2"/>
+    <svg viewBox="0 0 231 80" preserveAspectRatio="none" aria-hidden="true">
+      <rect width="231" height="64" fill="url(#ladrillo)"/><rect y="64" width="231" height="16" fill="url(#losa)"/>
+      <path d="M4 8h28v30h-28z" fill="#a9a2e0"/><path d="M6 10h24v26h-24z" fill="#0f0c29"/><rect x="6" y="10" width="24" height="26" fill="url(#estrellas)"/>
+      <path d="M16 15h6v2h2v6h-2v2h-6v-2h-2v-6h2z" fill="#f3ecd0"/>
+      <use href="#persona" x="38" y="14" width="42" height="63"/>
+      <path d="M55 49h21v14h-21z" fill="#a9a2e0"/><path d="M57 51h17v10h-17z" fill="#0f0c29"/><path d="M59 53h8v1.5h-8zM59 56.5h12v1.5h-12z" fill="#ff5fa2"/>
     </svg>
     <div class="bocadillo pixelado">«Luego lo cambio en las slides.»</div>
   </div>

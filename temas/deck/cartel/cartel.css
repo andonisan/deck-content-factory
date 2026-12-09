@@ -42,7 +42,7 @@ ul,ol{list-style:none}
 
 /* 2 · pregunta: el signo del tamaño de la slide y la pregunta dentro. */
 .s[data-ov=pregunta]{background:var(--amarillo)}
-.interr{left:560px;top:-330px;font-size:1900px;color:var(--rosa);mix-blend-mode:multiply}
+.interr{left:640px;top:-150px;font-size:1560px;color:var(--rosa);mix-blend-mode:multiply}
 .dentro{left:var(--m);top:44px;font-size:168px;line-height:1.04;color:var(--azul);mix-blend-mode:multiply}
 .resp{left:0;right:0;bottom:0;height:290px;background:var(--azul);color:var(--papel)}
 .resp .tres{position:absolute;left:var(--m);top:50%;translate:0 -50%;color:var(--amarillo)}
@@ -64,7 +64,7 @@ ul,ol{list-style:none}
 /* 4 · cifra: el número llena la slide y se sale. */
 .s[data-ov=cifra]{background:var(--azul)}
 .cuantos{left:var(--m);top:56px;font-size:140px;line-height:1.04;color:var(--papel)}
-.uno{left:1180px;top:-104px;font-size:1500px;color:var(--amarillo)}
+.uno{left:1180px;top:-70px;font-size:1500px;color:var(--amarillo)}
 .pie{left:var(--m);bottom:70px;font:700 46px/1.2 var(--txt);color:var(--amarillo)}
 
 /* 5 · bucle: cuatro palabras apiladas, en hueco, que se entintan de una en una. */
@@ -101,7 +101,7 @@ blockquote{left:var(--m);top:60px;display:flex;flex-direction:column;gap:34px;co
 
 /* 8 · vivo: el cartel entero es letra, y lo vivo es un hueco recortado en él. */
 .s[data-ov=vivo]{background:var(--azul)}
-.lleno{left:calc(var(--m) + var(--c));top:30px;display:flex;flex-direction:column;gap:30px;color:var(--amarillo)}
+.lleno{left:270px;top:36px;display:flex;flex-direction:column;gap:30px;color:var(--amarillo)}
 .marco{left:calc(var(--m) + 3*var(--c));top:250px;width:calc(6*var(--c));height:580px;background:var(--papel);overflow:hidden}
 .marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .marco .planb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:700 44px/1.25 var(--txt);color:var(--sobre)}
