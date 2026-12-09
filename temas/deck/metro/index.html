@@ -77,13 +77,14 @@ h1{left:116px;top:206px;margin:0;font:700 158px/1 var(--f);letter-spacing:-.03em
 .s[data-ov=bucle] .par.visto,.s[data-ov=bucle] .par.enc{fill:#fff;stroke:var(--tinta)}
 
 /* Código: el cartel de horarios y el panel de salidas */
-.cartel{left:120px;top:262px;width:800px;height:680px;background:#fff;box-shadow:0 0 0 5px var(--tinta)}
+.cartel{left:120px;top:320px;width:800px;height:540px;background:#fff;box-shadow:0 0 0 5px var(--tinta)}
 .cartel header{background:var(--tinta);color:#fff;font:700 36px var(--f);padding:20px 44px}
 pre{margin:0;font:400 30px/1.5 var(--mono);white-space:pre-wrap}
+pre,.luz,.cont,.estado{font-variant-ligatures:none}
 .cartel pre{padding:40px 44px;color:var(--tinta)}
 .cartel .a{color:#b8410a;font-weight:700}.cartel .c{color:#5c6b7d}
 .panel{background:var(--panel);color:var(--led);border-radius:14px;box-shadow:inset 0 0 0 6px #2a3552}
-.salidas{left:1000px;top:262px;width:800px;height:680px;padding:0 44px}
+.salidas{left:1000px;top:320px;width:800px;height:540px;padding:0 44px}
 .salidas header,.megafonia header,.marco header{font:900 40px/1 var(--led-f);letter-spacing:.02em}
 .salidas header{padding:34px 0 26px;border-bottom:3px solid #2a3552}
 .fila{padding:28px 0;border-bottom:3px solid #2a3552}
@@ -95,29 +96,32 @@ pre{margin:0;font:400 30px/1.5 var(--mono);white-space:pre-wrap}
 .varilla{width:16px;background:var(--tinta);top:0}
 
 /* Frase: aviso por megafonía en el panel del andén */
-.megafonia{left:160px;top:230px;width:1600px;height:500px;padding:44px 70px}
+.megafonia{left:160px;top:230px;width:1600px;height:450px;padding:44px 70px}
 .megafonia header{color:#e8ecf5}
 blockquote{margin:44px 0 0;font:900 124px/1.12 var(--led-f);color:var(--led);text-shadow:0 0 26px rgba(255,190,59,.45)}
-.pie{left:160px;top:790px;margin:0;display:flex;align-items:center;gap:34px;font:500 50px/1.2 var(--f)}
+.pie{left:160px;top:760px;margin:0;display:flex;align-items:center;gap:34px;font:500 50px/1.2 var(--f)}
 .pie svg{width:96px;height:96px;flex:none}
 
 /* Vivo: la pantalla del andén */
-.apagada{left:360px;top:250px;width:1200px;height:690px;background:var(--panel);border-radius:14px}
-.marco{left:360px;top:250px;width:1200px;height:690px;overflow:hidden}
+.apagada{left:700px;top:250px;width:1100px;height:690px;background:var(--panel);border-radius:14px}
+.marco{left:700px;top:250px;width:1100px;height:690px;overflow:hidden}
 .marco header{position:absolute;left:0;right:0;top:0;height:92px;display:flex;align-items:center;gap:22px;padding:0 44px;border-bottom:3px solid #2a3552}
 .marco header i{width:24px;height:24px;border-radius:50%;background:#6fe08f;box-shadow:0 0 18px #6fe08f}
 .marco.caido header i{background:#ff8b7a;box-shadow:0 0 18px #ff8b7a}
-.marco iframe{position:absolute;left:6px;top:95px;width:1188px;height:589px;border:0}
+.marco iframe{position:absolute;left:6px;top:95px;width:1088px;height:589px;border:0}
 .marco .planb{position:absolute;inset:95px 60px 80px;display:grid;place-items:center;text-align:center;font:900 54px/1.25 var(--led-f)}
 .marco:not(.caido) .planb{display:none}
 .marco .estado{position:absolute;left:44px;right:44px;bottom:26px;font:400 28px var(--mono);color:#e8ecf5}
 .marco.max{left:40px;top:40px;width:1840px;height:1000px;z-index:5}
 .marco.max iframe{width:1828px;height:899px}
 
+.aviso{left:120px;top:400px;width:500px;margin:0;font:500 44px/1.25 var(--f)}
+.aviso b{display:block;font-size:54px;line-height:1.1;margin-bottom:24px}
+
 /* Cierre */
 .ll{margin:0;font:700 50px/1.15 var(--f);text-align:center;width:560px}
-.gracias{right:256px;top:640px;margin:0;text-align:right}
-.gracias b{display:block;font:700 190px/1 var(--f);letter-spacing:-.03em}
+.gracias{right:244px;top:690px;margin:0;text-align:right}
+.gracias b{display:block;font:700 160px/1 var(--f);letter-spacing:-.03em}
 .gracias span{display:block;margin-top:14px;font:500 44px var(--f)}
 
 /* La tira de la línea, al pie: dónde se está y por dónde se va */
@@ -162,8 +166,8 @@ body[data-ov=portada] #tira,body:not([data-ov]) #tira{opacity:0}
       <circle cx="1250" cy="570" r="16"/><circle cx="1400" cy="570" r="16"/><circle cx="1510" cy="480" r="16"/><circle cx="1600" cy="330" r="16"/><circle cx="1600" cy="170" r="22"/>
     </g>
     <g class="et">
-      <text x="150" y="1000">Portada</text>
-      <text x="452" y="892">La pregunta</text>
+      <text x="150" y="884">Portada</text>
+      <text x="386" y="1004" text-anchor="end">La pregunta</text>
       <text x="760" y="708" text-anchor="middle">Antes y después</text>
       <text x="925" y="822" text-anchor="end">Una cifra</text>
       <text x="1250" y="528" text-anchor="middle">Cuatro pasos</text>
@@ -206,14 +210,14 @@ body[data-ov=portada] #tira,body:not([data-ov]) #tira{opacity:0}
     <path class="via g22 c3 traza t1" data-at="1" pathLength="1" d="M480,550 H780 L900,430"/>
     <path class="via g22 c2 traza t2" data-at="1" pathLength="1" d="M900,430 H1220 L1340,550"/>
     <path class="via g22 c5 traza t3" data-at="1" pathLength="1" d="M1340,550 H1440 L1620,730"/>
-    <g data-at="1" class="t1"><circle class="par" cx="480" cy="550" r="24"/><text class="et" x="500" y="618" text-anchor="middle">Notas de cada slide</text></g>
+    <g data-at="1" class="t1"><circle class="par" cx="480" cy="550" r="24"/><text class="et" x="452" y="620">Notas de cada slide</text></g>
     <g data-at="1" class="t2"><circle class="par" cx="900" cy="430" r="24"/><text class="et" x="900" y="382" text-anchor="middle">Cambias una frase al ensayar</text></g>
-    <g data-at="1" class="t3"><circle class="par" cx="1340" cy="550" r="24"/><text class="et" x="1320" y="618" text-anchor="middle">La nota se queda vieja</text></g>
+    <g data-at="1" class="t3"><circle class="par" cx="1340" cy="550" r="24"/><text class="et" x="1452" y="620" text-anchor="end">La nota se queda vieja</text></g>
     <path class="via g26 c1 traza" data-at="2" pathLength="1" d="M300,730 H1620"/>
     <g data-at="2" class="t2">
-      <path class="via g14 c1" d="M120,905 h160"/>
-      <text class="et" x="306" y="918" style="font-size:40px">La mejora, directo: el texto en un guion, el deck solo dibuja</text>
-      <text class="et" x="306" y="968" style="font-size:40px">y una orden los pone de acuerdo.</text>
+      <path class="via g14 c1" d="M120,877 h160"/>
+      <text class="et" x="306" y="890" style="font-size:40px">La mejora, directo: el texto en un guion, el deck solo dibuja</text>
+      <text class="et" x="306" y="938" style="font-size:40px">y una orden los pone de acuerdo.</text>
     </g>
     <circle class="par" cx="300" cy="730" r="32"/><circle class="par" cx="1620" cy="730" r="32"/>
     <text class="et" x="300" y="812" text-anchor="middle" style="font-size:38px">Una frase nueva</text>
@@ -268,10 +272,10 @@ Lo que dices al entrar. [clic]
 
 Lo que dices en el segundo paso.</pre>
   </div>
-  <div class="varilla" data-at="1" style="left:1180px;height:262px"></div>
-  <div class="varilla" data-at="1" style="left:1604px;height:262px"></div>
+  <div class="varilla" data-at="1" style="left:1180px;height:320px"></div>
+  <div class="varilla" data-at="1" style="left:1604px;height:320px"></div>
   <div class="panel salidas" data-at="1">
-    <header>Salidas: la comprobación</header>
+    <header>Salidas y comprobación</header>
     <div class="fila"><pre>$ factory check mi-charla</pre>
       <div class="luz ok"><i></i><span>✓ Al día: 3 slides, 4 pasos</span></div></div>
     <div class="fila"><pre>$ factory check mi-charla</pre>
@@ -284,7 +288,7 @@ Lo que dices en el segundo paso.</pre>
   <div class="varilla" style="left:1484px;height:230px"></div>
   <div class="panel megafonia">
     <header>Aviso por megafonía</header>
-    <blockquote>«Luego lo cambio en las slides.»</blockquote>
+    <blockquote>«Luego lo cambio en las slides»</blockquote>
   </div>
   <p class="pie">
     <svg viewBox="0 0 96 96" aria-hidden="true"><path d="M10,36 H30 L62,14 V82 L30,60 H10 Z" fill="var(--tinta)"/><path d="M72,32 Q84,48 72,64 M80,20 Q100,48 80,76" fill="none" stroke="var(--l1)" stroke-width="7" stroke-linecap="round"/></svg>
@@ -294,11 +298,12 @@ Lo que dices en el segundo paso.</pre>
 
 <section class="s" data-ov="vivo">
   <h2>Algo vivo, dentro de la slide</h2>
-  <div class="varilla" style="left:620px;height:250px"></div>
-  <div class="varilla" style="left:1284px;height:250px"></div>
+  <div class="varilla" style="left:1082px;height:250px"></div>
+  <div class="varilla" style="left:1402px;height:250px"></div>
   <div class="apagada"></div>
+  <p class="aviso" data-at="1"><b>Una página de verdad, contando.</b> Si no responde, la pantalla enseña su plan B.</p>
   <div class="marco app panel" data-at="1" data-src="../vivo.html?fondo=0f1628&amp;tinta=e8ecf5&amp;acento=ffbe3b">
-    <header><i></i>Pantalla de andén: en directo</header>
+    <header><i></i>Pantalla del andén</header>
     <div class="planb">Plan B: aquí iría una página contando segundos</div>
     <span class="estado"></span>
   </div>

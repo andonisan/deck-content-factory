@@ -137,6 +137,7 @@ blockquote{position:absolute;left:110px;top:150px;margin:0;font-size:128px;line-
 /* ---------- vivo: una ventana con su cabecera ---------- */
 .s[data-ov="vivo"] .fila{top:240px}
 .marco{position:absolute;left:110px;right:110px;top:370px;bottom:70px;border:2px solid var(--corriente);border-radius:18px;background:var(--term);overflow:hidden;box-shadow:0 0 56px color-mix(in srgb,var(--corriente) 26%,transparent)}
+.hueco{position:absolute;left:110px;right:110px;top:370px;bottom:70px;border:2px dashed var(--tenue);border-radius:18px;background:rgba(13,18,32,.45)}
 .marco[data-at]{transform:scale(.97) translateY(14px)}
 .marco[data-at].visto{transform:none}
 .marco .pestana{position:absolute;left:0;right:0;top:0}

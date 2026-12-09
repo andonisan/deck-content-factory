@@ -76,8 +76,8 @@ body[data-papelera="1"] #papelera .p1,body[data-papelera="2"] #papelera .p1,body
 /* las slides */
 .s{position:absolute;inset:0;z-index:2;visibility:hidden;opacity:0;transition:opacity .3s ease,visibility 0s .3s}
 .s.on{visibility:visible;opacity:1;transition:opacity .3s ease}
-[data-at]{opacity:0;scale:.82;translate:0 34px;transition:opacity .25s ease,scale .45s var(--muelle),translate .45s var(--muelle)}
-[data-at].visto{opacity:1;scale:1;translate:0 0}
+.s [data-at]{opacity:0;scale:.82;translate:0 34px;transition:opacity .25s ease,scale .45s var(--muelle),translate .45s var(--muelle)}
+.s [data-at].visto{opacity:1;scale:1;translate:0 0}
 .s.on .v:not([data-at]):not([data-tira]){animation:abre .45s var(--muelle) backwards}
 @keyframes abre{from{opacity:0;scale:.86;translate:0 26px}}
 .rot{position:absolute;left:80px;top:112px;width:1560px;margin:0;font:800 80px/1.02 var(--f);letter-spacing:-.02em;color:var(--papel)}
@@ -387,7 +387,7 @@ const STEPS = [{"ov":"portada","at":0,"t":"Portada","n":"<p>Portada. El título 
     document.body.dataset.papelera = i < 2 ? (i ? 1 : 0) : i === 2 || (i === 3 && at < 1) ? 1 : 2;
     const abiertas = [...document.querySelectorAll('#trastos [data-v], .s.on [data-v]')].filter((e) => {
       if (e.classList.contains('fuera')) return false;
-      const paso = e.closest('[data-at]');
+      const paso = e.closest('.s [data-at]');
       return !paso || paso.classList.contains('visto');
     });
     nv.textContent = abiertas.length;

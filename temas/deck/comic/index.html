@@ -46,6 +46,8 @@ svg.defs{position:absolute;width:0;height:0}
              linear-gradient(to bottom right,transparent calc(50% - 2px),var(--lapiz) calc(50% - 1px),var(--lapiz) calc(50% + 1px),transparent calc(50% + 2px))}
 .v[data-at]:not(.s):not(.visto)::before,[data-at]:not(.s):not(.visto) .v::before{clip-path:circle(0% at 0 0);transition:none}
 [data-at]:not(.s):not(.visto)>:not(.v):not(.estallido),[data-at]:not(.s):not(.visto) .v>*{opacity:0;transition:none}
+:is(.boc,.cartela,.ono)[data-at]{transition:opacity .35s .45s}
+:is(.boc,.cartela,.ono)[data-at]:not(.visto){opacity:0;transition:none}
 /* Las viñetas de una tira se entintan una detrás de otra */
 [data-at]:not(.s) .v:nth-of-type(2)::before{transition-delay:.18s}[data-at]:not(.s) .v:nth-of-type(2)>*{transition-delay:.48s}
 [data-at]:not(.s) .v:nth-of-type(3)::before{transition-delay:.36s}[data-at]:not(.s) .v:nth-of-type(3)>*{transition-delay:.66s}
@@ -86,7 +88,7 @@ svg.defs{position:absolute;width:0;height:0}
 .voces .v .boc{left:226px;top:50%;transform:translateY(-58%);font-size:42px;--cola:30px;white-space:nowrap}
 .voces .v .boc::after{left:-22px;bottom:auto;top:calc(50% - 21px);border-width:0 0 5px 5px}
 .voces .cartela{right:-12px;bottom:14px;transform:rotate(-1.5deg);font-size:34px}
-.voces .v:nth-of-type(3) .boc{transform:translateY(-95%)}
+.voces .v:nth-of-type(3) .boc{transform:translateY(-110%)}
 
 /* 3 · Antes y después: dos tiras del mismo día */
 [data-ov=cambio]{grid-template-rows:1fr 1fr;gap:54px;padding-top:74px}
@@ -119,6 +121,7 @@ svg.defs{position:absolute;width:0;height:0}
 /* 6 · Código: la página de guion y la viñeta nocturna */
 [data-ov=codigo]{grid-template-columns:1fr 1fr}
 .v.codigo{padding:128px 44px 40px}
+.codigo .boc::after{left:-22px;bottom:auto;top:calc(50% - 21px);border-width:0 0 5px 5px}
 .codigo .cartela{left:-14px;top:26px;font:400 54px/1 var(--tit);letter-spacing:.03em;transform:rotate(-1.5deg)}
 pre{font:400 31px/1.5 var(--mono);font-variant-ligatures:none;margin:0;white-space:pre-wrap;text-transform:none}
 .folio{background:var(--blanco);border:5px solid var(--tinta);padding:38px 36px 44px;transform:rotate(-1.2deg);box-shadow:12px 12px 0 var(--tinta);margin-top:26px}
@@ -144,6 +147,7 @@ pre{font:400 31px/1.5 var(--mono);font-variant-ligatures:none;margin:0;white-spa
 .marco:not(.caido) .planb{display:none}
 .marco .estado{position:absolute;left:30px;bottom:20px;font:400 28px var(--mono)}
 .vivo .pata{position:absolute;bottom:52px;width:150px;height:58px;background:var(--tinta);left:calc(50% - 75px);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+.marco:not(.visto)~.pata{opacity:0;transition:none}
 .vivo .ono{left:70px;bottom:210px;font-size:100px}
 
 /* 9 · Cierre */
@@ -230,7 +234,7 @@ pre{font:400 31px/1.5 var(--mono);font-variant-ligatures:none;margin:0;white-spa
   <div class="voces" data-at="1">
     <div class="v puntos"><svg class="pj" style="left:40px;bottom:14px" width="170" height="142"><use href="#deck"/></svg><div class="boc">¡En las notas del deck!</div></div>
     <div class="v puntos"><svg class="pj" style="left:62px;bottom:14px;transform:rotate(-5deg)" width="125" height="162"><use href="#guion"/></svg><div class="boc">¡En un documento aparte!</div></div>
-    <div class="v puntos"><svg class="pj" style="left:40px;bottom:14px" width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="72" fill="#ffd23f" stroke="#16130f" stroke-width="9"/><circle cx="60" cy="74" r="16" fill="#fff" stroke="#16130f" stroke-width="6"/><circle cx="110" cy="74" r="16" fill="#fff" stroke="#16130f" stroke-width="6"/><circle cx="60" cy="68" r="6"/><circle cx="110" cy="68" r="6"/><path d="M62 118q23 14 46 0" fill="none" stroke="#16130f" stroke-width="7" stroke-linecap="round"/></svg><div class="boc">¡En tu cabeza!</div></div>
+    <div class="v puntos"><svg class="pj" style="left:50px;bottom:104px" width="150" height="150" viewBox="0 0 170 170"><circle cx="85" cy="85" r="72" fill="#ffd23f" stroke="#16130f" stroke-width="9"/><circle cx="60" cy="74" r="16" fill="#fff" stroke="#16130f" stroke-width="6"/><circle cx="110" cy="74" r="16" fill="#fff" stroke="#16130f" stroke-width="6"/><circle cx="60" cy="68" r="6"/><circle cx="110" cy="68" r="6"/><path d="M62 118q23 14 46 0" fill="none" stroke="#16130f" stroke-width="7" stroke-linecap="round"/></svg><div class="boc">¡En tu cabeza!</div></div>
     <div class="cartela roja">Tres sitios. Y los tres dicen cosas distintas.</div>
   </div>
 </section>
@@ -307,6 +311,8 @@ Lo que dices al entrar. [clic]
 <span class="a">**El remate**</span>
 
 Lo que dices en el segundo paso.</pre>
+    <svg class="pj" style="left:60px;bottom:40px;transform:rotate(-5deg)" width="150" height="195"><use href="#guion"/></svg>
+    <div class="boc" style="left:230px;right:40px;bottom:96px;font-size:34px">Un título, lo que dices y una línea en negrita por cada clic.</div>
   </div>
   <div class="v noche codigo" data-at="1">
     <div class="cartela">Y así se comprueba</div>
@@ -329,13 +335,13 @@ Lo que dices en el segundo paso.</pre>
 </section>
 
 <section class="s" data-ov="vivo">
-  <div class="v puntos cielo vivo">
+  <div class="v puntos vivo">
     <div class="cartela c1">Algo vivo, dentro de la viñeta</div>
-    <div class="pata"></div>
     <div class="v marco app" data-at="1" data-src="../vivo.html?fondo=fffdf6&amp;tinta=16130f&amp;acento=e63946">
       <div class="planb">Plan B: aquí iría una página contando segundos</div>
       <span class="estado"></span>
     </div>
+    <div class="pata"></div>
     <div class="boc cola-der" data-at="1">¡No es un dibujo: cuenta de verdad!</div>
     <div class="ono" data-at="1">¡Tic!<br>¡Tac!</div>
   </div>
