@@ -52,7 +52,7 @@
   // ── El territorio ──────────────────────────────────────────────────────────────────────────
   const costa = rugosa([[-80, 2195], [450, 2205], [850, 2190], [1150, 2265], [1330, 2480], [1265, 2750], [1420, 2960], [1650, 3070], [1850, 2960], [1960, 2700], [2110, 2560], [2400, 2440], [2900, 2500], [3300, 2420], [3650, 2620], [4000, 2680], [4300, 2950], [4520, 3330]], 46, 3, false);
   const tierra = [...costa, [W + 80, H + 80], [W + 80, -80], [-80, -80]];
-  const islas = [mancha(430, 2900, 170, 110, 26), mancha(960, 3075, 95, 60, 16), mancha(3640, 3060, 120, 70, 20), mancha(250, 2520, 70, 45, 12)];
+  const islas = [mancha(430, 2900, 170, 110, 26), mancha(3640, 3060, 120, 70, 20), mancha(250, 2520, 70, 45, 12)];
   const lago = mancha(2920, 610, 330, 150, 26, 11);
   const esTierra = (p) => (dentro(p, tierra) && !dentro(p, lago)) || islas.some((i) => dentro(p, i));
   const dCosta = curva(costa, false), dTierra = dCosta + 'L' + f([W + 80, H + 80]) + 'L' + f([W + 80, -80]) + 'L-80,-80Z';
@@ -62,7 +62,7 @@
   const monte = (x, y, s) => {
     let h = `<path class="monte" d="M${x - s},${y}Q${x - s * .5},${y - s * .5} ${x},${y - s * 1.05}Q${x + s * .5},${y - s * .45} ${x + s * 1.08},${y}"/>`;
     let r = '';
-    for (let i = 1; i <= 4; i++) { const px = x + s * .22 * i, py = y - s * 1.05 + s * .2 * i + s * .04; const l = s * (.5 - i * .08); r += `M${px.toFixed(0)},${py.toFixed(0)}l${(-l * .35).toFixed(0)},${(l * .8).toFixed(0)}`; }
+    for (let i = 1; i <= 4; i++) { const px = x + s * .2 * i, py = y - s * 1.05 + s * .2 * i + s * .07; const l = s * (.52 - i * .09); r += `M${px.toFixed(0)},${py.toFixed(0)}l${(-l * .55).toFixed(0)},${(l * .62).toFixed(0)}`; }
     return h + `<path class="raya" d="${r}"/>`;
   };
   const arbol = (x, y, s) => R() < .5
@@ -104,7 +104,7 @@
       const pts = base.map((k, j) => { const a = j / 12 * Math.PI * 2, e = k + rr(-.03, .03); return [cumbre[0] + Math.cos(a) * 66 * i * e * 1.12, cumbre[1] + Math.sin(a) * 56 * i * e]; });
       niveles += `<path class="nivel${i % 3 === 0 ? ' maestra' : ''}" d="${curva(pts, true)}"/>`;
     } }
-  en(0, 0, niveles + sembrar(monte, 420, 640, 300, 170, 7, 150, false, [70, 110]) + sembrar(monte, 1000, 1010, 800, 40, 7, 190, false, [60, 90]) + sembrar(monte, 1560, 130, 300, 50, 4, 170, false, [60, 85]));
+  en(0, 0, niveles + sembrar(monte, 420, 640, 300, 170, 7, 150, false, [70, 110]) + sembrar(monte, 420, 1000, 360, 36, 4, 190, false, [60, 90]) + sembrar(monte, 1560, 130, 300, 50, 4, 170, false, [60, 85]));
   // Hoja (1,0), el bucle: el lago y bosque en las esquinas.
   en(1, 0, `<path class="agua" d="${curva(lago, true)}"/><path class="orilla" d="${curva(lago.map((p) => [2920 + (p[0] - 2920) * .86, 610 + (p[1] - 610) * .8]), true)}"/>`
     + sembrar(ola, 2920, 610, 220, 80, 5, 110, true)
@@ -125,8 +125,8 @@
 
   // ── La ruta: una parada por slide, y un tramo de puntos entre cada dos ─────────────────────
   const tramos = [
-    [[1560, 2490], [1790, 2320], [1850, 1980], [1700, 1730]],                                  // pregunta → cambio
-    [[1700, 1730], [1850, 1500], [1845, 1180], [1810, 900], [1760, 640]],                      // cambio → cifra
+    [[1560, 2490], [1790, 2330], [1885, 2060], [1880, 1810], [1700, 1750]],                                  // pregunta → cambio
+    [[1700, 1750], [1850, 1520], [1845, 1180], [1810, 900], [1760, 640]],                      // cambio → cifra
     [[1760, 640], [1960, 628], [2220, 632], [2480, 610]],                                      // cifra → bucle
     [[2480, 610], [2260, 760], [2030, 950], [1975, 1250], [1970, 1700], [1985, 2060]],         // bucle → leyenda
     [[1985, 2060], [2060, 2400], [2250, 2660], [2800, 2670], [3350, 2950]],                    // leyenda → mar (la frase)
@@ -161,8 +161,8 @@
     [900, 2830, 'Mar de las Notas', -4, 120], [800, 330, 'Sierra del Guion', -3, 120], [2920, 250, 'Lago del Bucle', 0, 110],
     [2900, 1650, 'Llanos de la Leyenda', 3, 120], [3000, 3150, 'Golfo de la Víspera', 0, 100], [4900, 2500, 'Bahía del Directo', -5, 110], [4750, 1950, 'Paso de la Ronda', -24, 100],
   ].map(([x, y, t, g, s]) => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" transform="rotate(${g} ${x} ${y})">${t}</text>`).join('');
-  const incognitas = [[1000, 900, -6], [3500, 1750, 4], [4700, 700, -3], [2300, 2950, 2]]
-    .map(([x, y, g]) => `<text x="${x}" y="${y}" text-anchor="middle" transform="rotate(${g} ${x} ${y})">Tierra incógnita</text>`).join('');
+  const incognitas = [[1300, 420, -3, 0], [2880, 1750, 4, 4], [4400, 400, 3, 2], [2700, 2950, 2, 7]]
+    .map(([x, y, g, h]) => `<text data-hoja="${h}" x="${x}" y="${y}" text-anchor="middle" transform="rotate(${g} ${x} ${y})">Tierra incógnita</text>`).join('');
 
   let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs>
     <path id="costa" d="${dCosta}"/><path id="tierra" d="${dTierra}"/><path id="islas" d="${dIslas}"/>`;
@@ -171,8 +171,7 @@
   for (let i = 0; i < 9; i++) {
     const x = (i % 3) * CW, y = Math.floor(i / 3) * CH;
     svg += `<g class="hoja" data-hoja="${i}" clip-path="url(#hoja${i})">
-      <rect class="tapa" x="${x}" y="${y}" width="${CW}" height="${CH}"/>
-      <rect class="mar" x="${x}" y="${y}" width="${CW}" height="${CH}"/>
+            <rect class="mar" x="${x}" y="${y}" width="${CW}" height="${CH}"/>
       <use href="#costa" class="bajo b1"/><use href="#islas" class="bajo b1"/><use href="#costa" class="bajo b2"/><use href="#islas" class="bajo b2"/>
       <use href="#tierra" class="suelo"/><use href="#islas" class="suelo"/>
       <path class="rio" d="${rio}"/>
@@ -180,7 +179,7 @@
       ${hojas[i]}</g>`;
   }
   svg += `<path class="rejilla" d="${rejilla}"/>
-    <g class="fijo">${rosa(2880, 2935, 190)}${barco(3350, 2930)}</g>
+    <g class="fijo">${rosa(2880, 2935, 190)}${barco(3490, 2915)}</g>
     <g class="rotulos">${rotulos}</g><g class="ruta">${ruta}</g>
     <rect class="marco1" x="40" y="40" width="${W - 80}" height="${H - 80}"/><rect class="marco2" x="55" y="55" width="${W - 110}" height="${H - 110}"/><rect class="marco3" x="70" y="70" width="${W - 140}" height="${H - 140}"/></svg>`;
   carta.innerHTML = svg;
@@ -190,7 +189,7 @@
   const orden = ['portada', 'pregunta', 'cambio', 'cifra', 'bucle', 'codigo', 'frase', 'vivo', 'cierre'];
   const vista = { portada: [0, 0, 1 / 3], pregunta: [0, 2160, 1], cambio: [0, 1080, 1], cifra: [0, 0, 1], bucle: [1920, 0, 1], codigo: [1920, 1080, 1], frase: [1920, 2690, 1], vivo: [3840, 2160, 1], cierre: [0, 0, 1 / 3] };
   const llega = [[], [6], [3], [0], [1], [4], [7], [8], [5, 2]];
-  const hojasEl = [...carta.querySelectorAll('.hoja')], tramosEl = [...carta.querySelectorAll('.tramo')];
+  const hojasEl = [...carta.querySelectorAll('[data-hoja]')], tramosEl = [...carta.querySelectorAll('.tramo')];
   let primera = true;
   addEventListener('paso', () => {
     const ov = document.body.dataset.ov, n = orden.indexOf(ov), [x, y, k] = vista[ov] || vista.portada;

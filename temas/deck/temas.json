@@ -12,6 +12,32 @@
   ]
  },
  {
+  "nombre": "aventura",
+  "ruta": "aventura/",
+  "titulo": "Aventura",
+  "idea": "La charla se juega como una aventura conversacional: cada slide es una sala dibujada a píxel, y cada clic es la orden que teclea quien juega y lo que el juego le contesta.",
+  "origen": "Portado de la propuesta «Aventura» de una charla",
+  "cuando": "Para charlas que enseñan un recorrido o una herramienta paso a paso, ante un público técnico con ganas de jugar. No para una sala que espera sobriedad, ni para slides con mucho dato o con texto largo.",
+  "fuentes": [
+   "Pixelify Sans",
+   "VT323",
+   "JetBrains Mono"
+  ]
+ },
+ {
+  "nombre": "cartel",
+  "ruta": "cartel/",
+  "titulo": "Cartel",
+  "idea": "Cada slide es un cartel tipográfico de la misma campaña: letra enorme que sangra por los bordes, una retícula de doce columnas y tres tintas planas que se sobreimprimen como en serigrafía.",
+  "origen": "Nuevo",
+  "cuando": "Para una charla de ideas rotundas y pocas palabras por slide, en una sala grande. No para una charla con tablas, mucho código o capturas: aquí no cabe nada que no sea letra.",
+  "fuentes": [
+   "Big Shoulders Display",
+   "Barlow",
+   "JetBrains Mono"
+  ]
+ },
+ {
   "nombre": "comic",
   "ruta": "comic/",
   "titulo": "Cómic",
@@ -38,6 +64,19 @@
   ]
  },
  {
+  "nombre": "documental",
+  "ruta": "documental/",
+  "titulo": "Documental",
+  "idea": "La charla montada como un documental: formato panorámico entre bandas negras, cada slide un plano con su rótulo y su subtítulo, y cartelas en blanco sobre negro entre capítulos.",
+  "origen": "Portado de la propuesta «Documental» de una charla",
+  "cuando": "Para charlas que cuentan un caso o una historia con voz de narrador, con pocas palabras en pantalla y una sala a oscuras. No para slides densas, con tablas o mucho código, ni para una sala muy iluminada: el formato se come un cuarto de la altura.",
+  "fuentes": [
+   "Instrument Serif",
+   "Barlow",
+   "JetBrains Mono"
+  ]
+ },
+ {
   "nombre": "escritorio",
   "ruta": "escritorio/",
   "titulo": "Escritorio",
@@ -47,6 +86,20 @@
   "fuentes": [
    "Bricolage Grotesque",
    "JetBrains Mono",
+   "Caveat"
+  ]
+ },
+ {
+  "nombre": "fanzine",
+  "ruta": "fanzine/",
+  "titulo": "Fanzine",
+  "idea": "La charla es un fanzine fotocopiado: titulares de letras recortadas, hojas mecanografiadas pegadas con cinta, tachones de rotulador y una tinta rosa de risografía que se sale del registro.",
+  "origen": "Nuevo",
+  "cuando": "Para charlas con opinión, de comunidad o de taller, que quieren sonar hechas a mano y con ganas ante un público cómplice. No para una sala corporativa que espera sobriedad, ni para slides con tablas o mucho dato fino.",
+  "fuentes": [
+   "Anton",
+   "DM Serif Display",
+   "Courier Prime",
    "Caveat"
   ]
  },
@@ -61,6 +114,20 @@
    "Unbounded",
    "Outfit",
    "JetBrains Mono"
+  ]
+ },
+ {
+  "nombre": "mapa",
+  "ruta": "mapa/",
+  "titulo": "Mapa",
+  "idea": "La charla es una sola carta dibujada a tinta: cada slide es un lugar al que llega la ruta, y lo que aún no se ha visitado es tierra incógnita a trazo discontinuo que se cartografía al llegar.",
+  "origen": "Portado de la propuesta «Mapa» de una charla",
+  "cuando": "Para una charla que es un recorrido por un territorio que la sala no conoce: una introducción, un caso contado de principio a fin, una exploración. No para una charla de muchos datos y gráficas, ni para una con mucho código: la leyenda aguanta un trozo, no una pantalla entera.",
+  "fuentes": [
+   "IM Fell English SC",
+   "IM Fell English",
+   "Caveat",
+   "Courier Prime"
   ]
  },
  {
@@ -90,6 +157,31 @@
   ]
  },
  {
+  "nombre": "pizarra",
+  "ruta": "pizarra/",
+  "titulo": "Pizarra",
+  "idea": "Toda la charla cabe en una sola pizarra de tiza: lo que llega con cada clic se traza a mano, y lo de la slide anterior sigue ahí, mal borrado.",
+  "origen": "Nuevo",
+  "cuando": "Para charlas que explican: un proceso, un esquema, una idea que se construye paso a paso ante un público que viene a entender. No para slides con mucha foto o mucho dato en tabla, ni para una sala que espera un acabado corporativo.",
+  "fuentes": [
+   "Kalam",
+   "Architects Daughter"
+  ]
+ },
+ {
+  "nombre": "plano",
+  "ruta": "plano/",
+  "titulo": "Plano",
+  "idea": "La charla es un juego de planos: cada slide es una lámina con sus cotas, sus vistas y su cajetín, y lo que llega con un clic se delinea trazo a trazo.",
+  "origen": "Nuevo",
+  "cuando": "Para charlas de ingeniería, arquitectura de software o proceso, donde gusta la precisión y cada cosa lleva su medida. No para una charla emotiva o de producto, ni para slides con fotos o mucho texto corrido.",
+  "fuentes": [
+   "Jura",
+   "Share Tech Mono",
+   "Caveat"
+  ]
+ },
+ {
   "nombre": "reescribe",
   "ruta": "reescribe/",
   "titulo": "Reescribe",
@@ -99,6 +191,17 @@
   "fuentes": [
    "Courier Prime",
    "Caveat",
+   "JetBrains Mono"
+  ]
+ },
+ {
+  "nombre": "terminal",
+  "ruta": "terminal/",
+  "titulo": "Terminal",
+  "idea": "La charla es un programa de interfaz de texto a pantalla completa: pestañas, paneles con borde, una línea de órdenes con el cursor y una barra de atajos, todo en una rejilla de 100 por 27 caracteres.",
+  "origen": "Nuevo",
+  "cuando": "Para charlas de herramientas, línea de órdenes y oficio ante gente que vive en una terminal, sobre todo si hay código o una demo. No para un público no técnico, ni para una charla que necesite fotos, ilustración o calidez.",
+  "fuentes": [
    "JetBrains Mono"
   ]
  },

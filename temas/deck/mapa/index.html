@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El guion manda · tema mapa</title>
+<link rel="stylesheet" href="mapa.css">
+</head>
+<body>
+<div id="escena">
+  <!-- La carta entera: la dibuja mapa.js. Las slides van encima, cada una en su hoja. -->
+  <div id="carta" aria-hidden="true"></div>
+
+<section class="s" data-ov="portada">
+  <div class="cartela">
+    <h1>El guion manda.</h1>
+    <svg class="filete" viewBox="0 0 640 26"><path d="M0,13H280M360,13H640" stroke="#1e2a35" stroke-width="3"/><path d="M320,1l14,12l-14,12l-14,-12z" fill="#b01f2e" stroke="#1e2a35" stroke-width="3"/><path d="M290,13h-14M350,13h14" stroke="#1e2a35" stroke-width="7"/></svg>
+    <p class="sub">Carta de una charla que se escribe en un sitio y se enseña en otro.</p>
+    <div class="signos"><span><i></i>sin cartografiar</span><span><i class="r"></i>la ruta</span></div>
+  </div>
+  <div class="pliegues"></div>
+</section>
+
+<section class="s" data-ov="pregunta">
+  <h2 style="max-width:1050px">¿Dónde está el texto de tu última charla?</h2>
+  <div data-at="1">
+    <div class="lugar izq" style="left:1560px;top:330px"><svg viewBox="0 0 90 118"><path d="M45,114C20,74 6,60 6,40a39,39 0 0 1 78,0c0,20 -14,34 -39,74z" fill="#b01f2e" stroke="#1e2a35" stroke-width="6"/><circle cx="45" cy="40" r="13" fill="#e8dfc5" stroke="#1e2a35" stroke-width="5"/></svg><b class="halo">El Texto</b><em class="halo">según las notas del deck</em></div>
+    <div class="lugar" style="left:430px;top:735px"><svg viewBox="0 0 90 118"><path d="M45,114C20,74 6,60 6,40a39,39 0 0 1 78,0c0,20 -14,34 -39,74z" fill="#b01f2e" stroke="#1e2a35" stroke-width="6"/><circle cx="45" cy="40" r="13" fill="#e8dfc5" stroke="#1e2a35" stroke-width="5"/></svg><b class="halo">El Texto</b><em class="halo">según un documento aparte</em></div>
+    <div class="lugar izq" style="left:1640px;top:800px"><svg viewBox="0 0 90 118"><path d="M45,114C20,74 6,60 6,40a39,39 0 0 1 78,0c0,20 -14,34 -39,74z" fill="#b01f2e" stroke="#1e2a35" stroke-width="6"/><circle cx="45" cy="40" r="13" fill="#e8dfc5" stroke="#1e2a35" stroke-width="5"/></svg><b class="halo">El Texto</b><em class="halo">según tu cabeza</em></div>
+    <p class="apunte halo" style="left:560px;top:880px;margin:0">Tres sitios con el mismo nombre,<br>y cada uno dice una cosa distinta.</p>
+  </div>
+</section>
+
+<section class="s" data-ov="cambio">
+  <h2>Antes y después</h2>
+  <svg viewBox="0 0 1920 1080">
+    <g data-at="1">
+      <path d="M230,670C150,460 330,330 520,360S700,600 880,540S830,300 1040,290S1230,520 1400,480S1700,500 1700,670" fill="none" stroke="#b01f2e" stroke-width="10" stroke-dasharray="26 20" stroke-linecap="round" mask="url(#rodeo)"/>
+      <mask id="rodeo" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path class="traza" pathLength="1" d="M230,670C150,460 330,330 520,360S700,600 880,540S830,300 1040,290S1230,520 1400,480S1700,500 1700,670" fill="none" stroke="#fff" stroke-width="30"/></mask>
+      <text class="mano" x="104" y="262">Lo de siempre: el rodeo</text>
+      <text class="txt" x="330" y="318">El texto, en las notas de cada slide</text>
+      <text class="txt" x="1040" y="232" text-anchor="middle">Cambias una frase al ensayar</text>
+      <text class="txt" x="1440" y="420">La nota se queda vieja</text>
+    </g>
+    <g data-at="2">
+      <path class="traza" pathLength="1" d="M230,670H1700" fill="none" stroke="#1e2a35" stroke-width="26"/>
+      <path class="traza" pathLength="1" d="M230,670H1700" fill="none" stroke="#e8dfc5" stroke-width="14"/>
+      <path d="M530,670v44M965,670v44M1400,670v44" stroke="#1e2a35" stroke-width="6"/>
+      <text class="txt" x="530" y="770" text-anchor="middle">El texto, en un guion</text>
+      <text class="txt" x="965" y="770" text-anchor="middle">El deck solo dibuja</text>
+      <text class="txt" x="1400" y="770" text-anchor="middle"><tspan x="1400">Una orden los pone</tspan><tspan x="1400" dy="44">de acuerdo</tspan></text>
+      <text class="mano" x="965" y="930" text-anchor="middle" style="fill:#1e2a35">La mejora: el camino recto</text>
+    </g>
+    <circle cx="230" cy="670" r="24" fill="#e8dfc5" stroke="#1e2a35" stroke-width="8"/>
+    
+    <text class="rot" x="140" y="740" style="font-size:46px">Salida</text>
+    <text class="rot" x="1700" y="750" text-anchor="middle" style="font-size:46px">Llegada</text>
+  </svg>
+</section>
+
+<section class="s" data-ov="cifra">
+  <h2 style="max-width:980px">¿Cuántos sitios tocas para cambiar una frase?</h2>
+  <div data-at="1">
+    <div class="cota"><svg viewBox="0 0 480 600" role="img" aria-label="1"><path d="M70,330L132,440H8Z" fill="#1e2a35" stroke="#e8dfc5" stroke-width="7" stroke-linejoin="round"/><path d="M190,150L318,30H372L366,500L452,506L450,572L184,570L186,504L272,500L276,170L214,226Z" fill="#b01f2e" stroke="#e8dfc5" stroke-width="26" stroke-linejoin="round"/><path d="M190,150L318,30H372L366,500L452,506L450,572L184,570L186,504L272,500L276,170L214,226Z" fill="#b01f2e" stroke="#1e2a35" stroke-width="8" stroke-linejoin="round"/></svg></div>
+    <p class="pie halo"><span>cota: un solo sitio</span>El guion. Los decks se ponen al día solos.</p>
+  </div>
+</section>
+
+<section class="s" data-ov="bucle">
+  <h2>Un bucle de cuatro etapas</h2>
+  <svg viewBox="0 0 1920 1080">
+    <defs><g id="hito"><circle r="34" fill="#e8dfc5" stroke="#1e2a35" stroke-width="7"/></g></defs>
+    <g data-at="1">
+      <path d="M560,610A440,215 0 0 1 1000,395" fill="none" stroke="#b01f2e" stroke-width="12" stroke-dasharray="1 28" stroke-linecap="round" mask="url(#e1)"/>
+      <mask id="e1" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path class="traza" pathLength="1" d="M560,610A440,215 0 0 1 1000,395" fill="none" stroke="#fff" stroke-width="30"/></mask>
+      
+      <text class="rot" x="1060" y="300">Sincronizar</text>
+      <text class="txt" x="1060" y="348">El guion pasa a las notas de cada deck</text>
+    </g>
+    <g data-at="2">
+      <path d="M1000,395A440,215 0 0 1 1440,610" fill="none" stroke="#b01f2e" stroke-width="12" stroke-dasharray="1 28" stroke-linecap="round" mask="url(#e2)"/>
+      <mask id="e2" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path class="traza" pathLength="1" d="M1000,395A440,215 0 0 1 1440,610" fill="none" stroke="#fff" stroke-width="30"/></mask>
+      
+      <text class="rot" x="1500" y="610">Revisar</text>
+      <text class="txt" x="1500" y="660"><tspan x="1500">Puntuar, tachar, cambiar</tspan><tspan x="1500" dy="44">y comentar sobre la slide</tspan></text>
+    </g>
+    <g data-at="3">
+      <path d="M1440,610A440,215 0 0 1 1000,825A440,215 0 0 1 560,610" fill="none" stroke="#b01f2e" stroke-width="12" stroke-dasharray="1 28" stroke-linecap="round" mask="url(#e3)"/>
+      <mask id="e3" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path class="traza" pathLength="1" d="M1440,610A440,215 0 0 1 1000,825A440,215 0 0 1 560,610" fill="none" stroke="#fff" stroke-width="30"/></mask>
+      <path d="M538,702L563,656L598,696" fill="none" stroke="#b01f2e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      
+      <text class="rot" x="1000" y="925" text-anchor="middle">La ronda</text>
+      <text class="txt" x="1000" y="973" text-anchor="middle">Lo anotado sale junto, y se aplica</text>
+      <text class="mano" x="330" y="800" text-anchor="middle">y vuelta a empezar</text>
+    </g>
+    <g data-at="1"><use href="#hito" x="1000" y="395"/><text class="num" x="1000" y="410">2</text></g><g data-at="2"><use href="#hito" x="1440" y="610"/><text class="num" x="1440" y="625">3</text></g><g data-at="3"><use href="#hito" x="1000" y="825"/><text class="num" x="1000" y="840">4</text></g>
+    <use href="#hito" x="560" y="610"/><text class="num" x="560" y="625">1</text>
+    <text class="rot" x="150" y="440">Escribir</text>
+    <text class="txt" x="150" y="488">El guion, en Markdown</text>
+  </svg>
+</section>
+
+<section class="s" data-ov="codigo">
+  <h2>Así se escribe una slide</h2>
+  <div class="cartela leyenda">
+    <h3>Leyenda del guion</h3>
+    <div class="fila"><svg viewBox="0 0 96 64"><circle cx="48" cy="32" r="20" fill="#e8dfc5" stroke="#b01f2e" stroke-width="8"/></svg><code>### 2. Una idea <u>&lt;!-- ov=idea --&gt;</u></code><small>un lugar, con su nombre</small></div>
+    <div class="fila"><svg viewBox="0 0 96 64"><path d="M8,22h80M8,42h56" stroke="#1e2a35" stroke-width="6" stroke-linecap="round"/></svg><code>Lo que dices al entrar. [clic]</code><small>lo que se cuenta al llegar</small></div>
+    <div class="fila"><svg viewBox="0 0 96 64"><path d="M8,32h80" stroke="#b01f2e" stroke-width="11" stroke-dasharray="1 24" stroke-linecap="round"/></svg><code>**El remate**</code><small>un clic: un tramo más de ruta</small></div>
+    <div class="fila"><svg viewBox="0 0 96 64"><path d="M8,22h80M8,42h56" stroke="#1e2a35" stroke-width="6" stroke-linecap="round"/></svg><code>Lo que dices en el segundo paso.</code></div>
+  </div>
+  <div class="cartela prueba" data-at="1">
+    <h3>Y se comprueba</h3>
+    <code class="orden">$ factory check mi-charla</code>
+    <div class="fila"><svg viewBox="0 0 76 64"><path class="traza" pathLength="1" d="M10,34l20,20l38,-44" fill="none" stroke="#5d7c4b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><code>Al día: 3 slides, 4 pasos</code></div>
+    <code class="orden">$ factory check mi-charla</code>
+    <div class="fila"><svg viewBox="0 0 76 64"><path class="traza" pathLength="1" d="M14,10l48,46M62,10l-48,46" fill="none" stroke="#b01f2e" stroke-width="11" stroke-linecap="round"/></svg><code>«Una idea»: el guion tiene 2 pasos y el diseño 1</code></div>
+  </div>
+</section>
+
+<section class="s" data-ov="frase">
+  <div class="nota">
+    <q>«Luego lo cambio<br>en las slides.»</q>
+    <p>La frase que más se oye la víspera de una charla.</p>
+  </div>
+  <svg viewBox="0 0 1920 1080"><path d="M1400,640C1470,560 1470,440 1400,330M1400,330l-8,64M1400,330l58,26" fill="none" stroke="#b01f2e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</section>
+
+<section class="s" data-ov="vivo">
+  <h2>Algo vivo, dentro del mapa</h2>
+  <svg viewBox="0 0 1920 1080">
+    <!-- El tubo del catalejo: tres cuerpos que se alejan y salen de la hoja por abajo a la derecha -->
+    <g data-at="1" transform="rotate(37 1190 600)" stroke="#1e2a35" stroke-width="8" stroke-linejoin="round">
+      <rect x="1500" y="440" width="250" height="320" fill="#a8832f"/><path d="M1500,500h250" stroke="#e8dfc5" stroke-width="12" opacity=".45"/>
+      <rect x="1750" y="485" width="250" height="230" fill="#8f6f28"/><path d="M1750,530h250" stroke="#e8dfc5" stroke-width="10" opacity=".4"/>
+      <rect x="2000" y="520" width="320" height="160" fill="#a8832f"/>
+      <rect x="1736" y="424" width="30" height="352" fill="#1e2a35"/><rect x="1986" y="470" width="28" height="260" fill="#1e2a35"/>
+    </g>
+    <g class="mira">
+      <circle cx="1190" cy="600" r="362" fill="none" stroke="#1e2a35" stroke-width="7" stroke-dasharray="26 30" opacity=".6"/>
+      <text class="mano" x="1190" y="620" text-anchor="middle">aquí se mira por el catalejo</text>
+    </g>
+  </svg>
+  <div class="marco app" data-at="1" data-src="../vivo.html?fondo=d6e5da&amp;tinta=1e2a35&amp;acento=b01f2e">
+    <div class="planb">Plan B: aquí iría una página contando segundos</div>
+    <span class="estado"></span>
+  </div>
+</section>
+
+<section class="s" data-ov="cierre">
+  <div class="cartela">
+    <ul class="llevar">
+      <li>El texto, en un sitio.</li>
+      <li>El dibujo, en otro.</li>
+      <li>Una orden comprueba que cuentan lo mismo.</li>
+    </ul>
+  </div>
+  <div class="aqui halo">fin de la ruta</div>
+  <div class="gracias halo" data-at="1">Gracias.</div>
+  <div class="pliegues" style="opacity:.3"></div>
+</section>
+
+  <div id="hud">hoja <b data-hud="slide"></b></div>
+</div>
+<aside id="notas"></aside>
+
+<script>
+/*GUION:inicio — lo escribe scripts/sync-deck.mjs desde guion-slides.md. No editar a mano.*/
+const CHAPTERS = [{"long":"Apertura","min":0,"short":"Apertura"},{"long":"El problema","min":2,"short":"El problema"},{"long":"El bucle","min":3,"short":"El bucle"},{"long":"Cierre","min":1,"short":"Cierre"}];
+const STEPS = [{"ov":"portada","at":0,"t":"Portada","n":"<p>Portada. El título y de qué va: una charla se escribe en un sitio y se enseña en otro.</p>","ch":-1},{"ov":"pregunta","at":0,"t":"¿Dónde está el texto?","n":"<p>Una pregunta a la sala. El texto de vuestra última charla, lo que ibais a decir en cada slide, ¿dónde está ahora? <b>[clic]</b></p>","ch":1},{"ov":"pregunta","at":1,"t":"¿Dónde está el texto? · En tres sitios","n":"<p>En las notas del deck, en un documento aparte y en vuestra cabeza. Y los tres dicen cosas distintas.</p>","ch":1},{"ov":"cambio","at":0,"t":"Antes y después","n":"<p>Así se prepara casi siempre una charla. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":1,"t":"Antes y después · Lo de siempre","n":"<p>Se escribe en las notas de cada slide. Se ensaya, se cambia de palabra una frase, y la nota se queda vieja. Con dos versiones del deck, se queda vieja dos veces. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":2,"t":"Antes y después · La mejora","n":"<p>El texto vive en un guion, en un fichero. El deck solo dibuja. Una orden lleva el guion a las notas, y otra falla si el dibujo y el guion no cuentan los mismos pasos.</p>","ch":1},{"ov":"cifra","at":0,"t":"Una cifra","n":"<p>¿Cuántos sitios hay que tocar para cambiar una frase? <b>[clic]</b></p>","ch":1},{"ov":"cifra","at":1,"t":"Una cifra · Uno","n":"<p>Uno. El guion. Los decks que haya se ponen al día solos.</p>","ch":1},{"ov":"bucle","at":0,"t":"Cuatro pasos","n":"<p>El trabajo es un bucle de cuatro pasos. Primero, escribir: el guion, en Markdown. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":1,"t":"Cuatro pasos · Sincronizar","n":"<p>Segundo: sincronizar. El guion pasa a las notas de cada deck. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":2,"t":"Cuatro pasos · Revisar","n":"<p>Tercero: revisar. Se abre el deck con un panel encima y se puntúa cada slide, se tacha, se cambia, se comenta. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":3,"t":"Cuatro pasos · La ronda","n":"<p>Cuarto: la ronda. Todo lo anotado sale junto, como datos, y quien lo recibe lo aplica. Y se vuelve a empezar.</p>","ch":2},{"ov":"codigo","at":0,"t":"Así se escribe","n":"<p>Esto es una slide en el guion: un título con su nombre, lo que se dice, y una línea en negrita por cada clic. <b>[clic]</b></p>","ch":2},{"ov":"codigo","at":1,"t":"Así se escribe · Y se comprueba","n":"<p>Y esto es lo que la comprueba. Si el guion dice tres pasos y el dibujo tiene dos, falla, y dice cuál.</p>","ch":2},{"ov":"frase","at":0,"t":"La frase","n":"<p>La frase que más se oye la víspera de una charla: «luego lo cambio en las slides». Y no se cambia.</p>","ch":2},{"ov":"vivo","at":0,"t":"En vivo","n":"<p>Una slide puede llevar dentro algo vivo: una terminal, una página, una aplicación. <b>[clic]</b></p>","ch":2},{"ov":"vivo","at":1,"t":"En vivo · Con su plan B","n":"<p>Aquí hay una página de verdad, contando. Si lo de dentro no responde, la slide enseña su plan B y la charla sigue.</p>","ch":2},{"ov":"cierre","at":0,"t":"Para llevar","n":"<p>Tres cosas para llevar. El texto, en un sitio. El dibujo, en otro. Y una orden que comprueba que cuentan lo mismo. <b>[clic]</b></p>","ch":3},{"ov":"cierre","at":1,"t":"Para llevar · Gracias","n":"<p>Gracias. Preguntas.</p>","ch":3}];
+/*GUION:fin*/
+</script>
+<script src="mapa.js"></script>
+<script src="../motor.js"></script>
+</body>
+</html>

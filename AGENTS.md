@@ -12,6 +12,7 @@ Lo común de las charlas: guion, deck, sync y review en rondas. El detalle está
 | Cómo se leen los pasos de un deck | `lib/steps.mjs` |
 | La orden `factory` | `bin/factory.mjs` |
 | Una charla nueva | `template/` |
+| Los temas de ejemplo y su contrato | `temas/README.md` |
 | La skill del plugin | `skills/deck-review/SKILL.md` |
 | Ejemplos locales | `examples/`, fuera de git: copias de charlas privadas |
 

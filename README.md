@@ -8,6 +8,7 @@ El factor común de las charlas: el guion que manda, el deck que lo enseña y un
 | `lib/steps.mjs` | Lee los pasos de cualquier deck (su `const STEPS`). |
 | `bin/factory.mjs` | La orden `factory`. |
 | `template/` | Una charla nueva: guion, deck con `motor.js`, el sync y `talk.json`. |
+| `temas/` | La misma charla de muestra dibujada de muchas maneras (cómic, museo, metro, plano…), con una galería para compararlas. `temas/README.md` dice cómo se añade una. |
 | `skills/deck-review/` | La skill del plugin de Claude Code. |
 
 Cada charla vive en su repo, con su `talk.json` y las órdenes `review` y `review:wait`, que llaman a `bin/factory.mjs` en `../deck-content-factory` (o en la ruta de `DECK_FACTORY`). Si tienes varias, dales un `reviewPort` distinto a cada una para poder tenerlas abiertas a la vez.
@@ -20,6 +21,7 @@ Cada charla vive en su repo, con su `talk.json` y las órdenes `review` y `revie
 node bin/factory.mjs review <charla>          # el deck con el panel, abierto en http://127.0.0.1:2031/?review
 node bin/factory.mjs review <charla> --wait   # lo mismo, y espera la ronda: la devuelve en JSON
 node bin/factory.mjs review <charla> --no-open  # sin abrir el navegador
+node bin/factory.mjs review <charla> --deck deck/<nombre>/index.html   # otro deck de la charla; sus notas van a review/<nombre>/
 node bin/factory.mjs sync <charla>            # el guion pasa al deck
 node bin/factory.mjs check <charla>           # falla si el deck y el guion no coinciden
 node bin/factory.mjs steps <charla>           # las slides y los pasos que ve el review
@@ -55,6 +57,16 @@ claude plugin install deck-content-factory@deck-content-factory
 ```
 
 Claude Code instala una copia, no el repo: un cambio en la skill no llega hasta que se sube `version` en `plugin.json` y se hace `claude plugin update deck-content-factory@deck-content-factory`. La copia lleva `examples/` (unos 13 MB).
+
+## Temas
+
+`temas/` es una charla de muestra, corta y neutra, con una slide de cada tipo (portada, pregunta, antes y después, cifra, proceso, código, frase, algo en vivo y cierre). Cada tema la dibuja a su manera en `temas/deck/<nombre>/`, con las mismas slides y los mismos pasos, así que se pueden comparar de verdad.
+
+```bash
+node bin/factory.mjs review temas          # y en el navegador, /galeria.html
+```
+
+La galería enseña la misma slide en todos los temas a la vez. Para puntuar uno con el panel, `--deck deck/<nombre>/index.html`. Los temas son ejemplos de lo que se puede hacer con un deck, no plantillas cerradas: para usar uno, copia su carpeta al `deck/` de tu charla y cambia el contenido.
 
 ## El bucle
 
