@@ -1,0 +1,211 @@
+/* Tema «Reescribe»: lo escrito se convierte en lo que se ejecuta.
+   Cada slide es una hoja de papel mecanografiada, torcida sobre la mesa y corregida a boli; con el clic,
+   la hoja pasa a ser una pantalla de terminal, recta, donde lo mismo está en marcha.
+   Dos caras: .papel (lo escrito) y .term (lo que se ejecuta). Un sello dice en qué estado está cada una. */
+@font-face{font-family:Maquina;font-weight:400;src:url(../assets/courier-prime-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Maquina;font-weight:700;src:url(../assets/courier-prime-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Boli;font-weight:700;src:url(../assets/caveat-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Mono;font-weight:400;src:url(../assets/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+:root{
+  --mesa:#2c3644;      /* la mesa: donde se apoya todo */
+  --papel:#eceee6;     /* la hoja */
+  --tinta:#1b2130;     /* lo mecanografiado */
+  --plomo:#566070;     /* lo mecanografiado, en segundo plano */
+  --boli:#2443d8;      /* las correcciones a mano */
+  --tampon:#0d6f63;    /* el sello sobre papel */
+  --pantalla:#0c111b;  /* la terminal */
+  --borde:#44526a;
+  --luz:#dfe7f1;       /* el texto de la terminal */
+  --tenue:#93a0b4;
+  --ambar:#f4b359;     /* lo que está en marcha */
+  --verde:#64f7b3;     /* lo que ha ido bien */
+  --rojo:#ff7a68;      /* lo que falla */
+  --maq:Maquina,"Courier New",monospace;--boli-f:Boli,cursive;--mono:Mono,ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1d242f;overflow:hidden}
+#escena{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+  font-family:var(--maq);color:var(--papel);
+  background:radial-gradient(1500px 900px at 28% 12%,#3a4658 0%,var(--mesa) 62%,#232b37 100%)}
+.s{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .35s ease}
+.s.on{visibility:visible;opacity:1}
+p,h1,h2,h3,ul,ol,pre{margin:0;padding:0}
+
+/* ---------- las dos caras ---------- */
+.cara{position:absolute}
+.papel{--giro:-.8deg;color:var(--tinta);font:400 44px/1.3 var(--maq);border-radius:3px;transform:rotate(var(--giro));
+  background:
+    radial-gradient(circle at 44px 26%,#273140 14px,transparent 15px),
+    radial-gradient(circle at 44px 74%,#273140 14px,transparent 15px),
+    linear-gradient(105deg,#f4f5ef 0%,var(--papel) 55%,#e1e4db 100%);
+  box-shadow:0 2px 0 #cfd3c8,0 34px 70px rgba(8,12,20,.5)}
+.term{color:var(--luz);font:400 40px/1.5 var(--mono);font-variant-ligatures:none;background:var(--pantalla);
+  border:2px solid var(--borde);border-radius:16px;box-shadow:0 34px 80px rgba(4,7,12,.6);overflow:hidden}
+.barra{position:absolute;left:0;right:0;top:0;height:72px;padding:0 30px;display:flex;justify-content:space-between;align-items:center;
+  font:400 28px var(--mono);color:var(--tenue);border-bottom:2px solid #263042;background:#111827;white-space:nowrap}
+.term .cuerpo{position:absolute;inset:72px 0 0 0;padding:34px 48px}
+.ln{display:block;white-space:nowrap}
+.g{color:var(--tenue)}.am{color:var(--ambar)}.ok{color:var(--verde)}.ko{color:var(--rojo)}
+.cursor{display:inline-block;width:.55em;height:1.05em;margin-left:.12em;vertical-align:-.18em;background:var(--ambar);animation:late 1.1s steps(1) infinite}
+@keyframes late{50%{opacity:0}}
+
+/* el sello: tampón sobre el papel, piloto en la pantalla */
+.sello{position:absolute;right:54px;top:44px;padding:8px 20px 5px;font:700 30px/1 var(--maq);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--tampon);border:4px solid currentColor;border-radius:6px;outline:2px solid currentColor;outline-offset:4px;transform:rotate(5deg);opacity:.82}
+.piloto{display:inline-flex;align-items:center;gap:14px;color:var(--ambar)}
+.piloto::before{content:"";width:16px;height:16px;border-radius:50%;background:currentColor}
+.piloto.vivo{color:var(--verde)}.piloto.vivo::before{animation:pulso 1.6s ease-in-out infinite}
+.piloto.parado{color:var(--tenue)}.piloto.parado::before{background:none;border:3px solid currentColor}
+@keyframes pulso{50%{opacity:.25}}
+
+/* lo escrito a mano */
+.mano{font:700 64px/1 var(--boli-f);color:var(--boli);white-space:nowrap}
+.tachado{position:relative;display:inline-block}
+.tachado svg,.trazo{position:absolute;overflow:visible;fill:none;stroke:var(--boli);stroke-linecap:round;stroke-linejoin:round}
+.rotulo{position:absolute;left:130px;top:62px;font:700 78px/1 var(--maq);color:var(--papel);letter-spacing:-.01em}
+
+/* ---------- el movimiento: la hoja se posa; la pantalla se enciende de arriba abajo y va imprimiendo ---------- */
+.s [data-at]{opacity:0;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.s [data-at].visto{opacity:1}
+.s .papel[data-at]{transform:translateY(60px) rotate(calc(var(--giro) - 4deg))}
+.s .papel[data-at].visto{transform:rotate(var(--giro))}
+.s .term[data-at]{opacity:1;clip-path:inset(0 0 100% 0 round 16px);transition:clip-path .8s cubic-bezier(.6,0,.2,1)}
+.s .term[data-at].visto{clip-path:inset(0 0 0 0 round 16px)}
+.s .term[data-at] .ln{opacity:0}
+.s .term[data-at].visto .ln{opacity:1;transition:opacity .05s linear calc(.55s + var(--i,0)*.2s)}
+.s .mano[data-at]{transform:scale(.9) rotate(var(--r,0deg))}
+.s .mano[data-at].visto{transform:rotate(var(--r,0deg))}
+.trazo path,.tachado svg path{stroke-dasharray:1;stroke-dashoffset:0}
+.s [data-at] .trazo path,.s .trazo[data-at] path{stroke-dashoffset:1;transition:stroke-dashoffset .6s ease .1s}
+.s [data-at].visto .trazo path,.s .trazo[data-at].visto path{stroke-dashoffset:0}
+/* una hoja que pasa a pantalla se endereza */
+.hoja{position:absolute;left:130px;top:84px;width:1660px;height:900px}
+.hoja>.cara{inset:0}
+.hoja>.papel{transition:transform .8s cubic-bezier(.6,0,.2,1)}
+.s[data-at="1"] .hoja.pasa>.papel{transform:none}
+
+/* ---------- portada ---------- */
+[data-ov="portada"] .papel{left:120px;top:96px;width:1010px;height:880px;--giro:-1.8deg;padding:120px 90px 0 110px}
+[data-ov="portada"] h1{font:700 164px/1.12 var(--maq);letter-spacing:-.02em}
+[data-ov="portada"] .tachado svg{left:-14px;right:-14px;top:0;width:calc(100% + 28px);height:100%;stroke-width:12}
+[data-ov="portada"] .encima{position:absolute;left:228px;top:-140px;font-size:200px;transform:rotate(-6deg)}
+[data-ov="portada"] h1 .sitio{display:block;margin-top:150px}
+[data-ov="portada"] .papel p{margin-top:70px;font-size:50px;line-height:1.3}
+[data-ov="portada"] .term{left:1000px;top:350px;width:810px;height:520px}
+[data-ov="portada"] .term .cuerpo{font-size:38px;padding:40px 44px}
+[data-ov="portada"] .term .grande{font-size:58px;line-height:1.35;margin-top:14px}
+
+/* ---------- pregunta ---------- */
+[data-ov="pregunta"] .papel{padding:150px 120px 0 130px}
+[data-ov="pregunta"] h2{font:700 116px/1.14 var(--maq);letter-spacing:-.02em}
+[data-ov="pregunta"] .campo{margin-top:110px;font-size:56px;color:var(--plomo);display:flex;align-items:flex-end;gap:26px}
+[data-ov="pregunta"] .campo i{flex:1;border-bottom:4px dotted var(--plomo);height:1em;margin-bottom:10px}
+[data-ov="pregunta"] .term .cuerpo{font-size:44px;padding:44px 64px}
+[data-ov="pregunta"] .sitio{font-size:64px;line-height:1.42;color:var(--ambar);padding-left:1.2em}
+[data-ov="pregunta"] .fin{margin-top:26px}
+
+/* ---------- cambio: la hoja y la terminal, lado a lado, con las mismas tres líneas ---------- */
+[data-ov="cambio"] .hueco{position:absolute;top:226px;width:800px;height:760px;border:3px dashed rgba(236,238,230,.22);border-radius:10px}
+[data-ov="cambio"] .cara{top:226px;width:800px;height:760px}
+[data-ov="cambio"] .papel{left:130px;--giro:-1.1deg;padding:54px 60px 0 96px}
+[data-ov="cambio"] .term{left:990px}
+[data-ov="cambio"] h3{font:700 44px/1 var(--maq);text-decoration:underline;text-underline-offset:10px;text-decoration-thickness:3px;height:72px}
+[data-ov="cambio"] .term h3{font:400 40px/1 var(--mono);text-decoration:none;color:var(--ambar);height:72px}
+[data-ov="cambio"] ol{list-style:none}
+[data-ov="cambio"] li{position:relative;height:176px;padding-left:64px;display:flex;flex-direction:column;justify-content:center;border-top:2px solid rgba(86,96,112,.3);font-size:44px;line-height:1.24}
+[data-ov="cambio"] .term li{font-size:40px;border-color:#263042}
+[data-ov="cambio"] li>i{position:absolute;left:0;top:50%;transform:translateY(-50%);font-style:normal;color:var(--plomo)}
+[data-ov="cambio"] .term li>i{color:var(--tenue)}
+[data-ov="cambio"] .term .cuerpo{padding:54px 48px 0 56px}
+[data-ov="cambio"] .nota{position:absolute;right:-18px;bottom:6px;font-size:70px;transform:rotate(-7deg)}
+[data-ov="cambio"] .sub svg{left:-6px;bottom:-14px;width:calc(100% + 12px);height:18px;stroke-width:5}
+[data-ov="cambio"] .cerco svg{left:-22px;top:-12px;width:calc(100% + 44px);height:calc(100% + 24px);stroke-width:5}
+
+/* ---------- cifra ---------- */
+[data-ov="cifra"] .papel{padding:120px 0 0 130px}
+[data-ov="cifra"] h2{font:700 76px/1.2 var(--maq);letter-spacing:-.01em}
+[data-ov="cifra"] .tres{position:absolute;left:470px;top:330px;font:700 520px/1 var(--maq);height:440px;line-height:440px}
+[data-ov="cifra"] .tres svg{position:absolute;left:-50px;top:0;width:calc(100% + 100px);height:100%;stroke-width:22}
+[data-ov="cifra"] .uno{position:absolute;left:900px;top:150px;font-size:700px;line-height:1;--r:-4deg}
+[data-ov="cifra"] .cual{position:absolute;left:1130px;top:380px;font-size:150px;--r:-6deg}
+[data-ov="cifra"] .tira{left:330px;right:-50px;bottom:70px;height:124px;display:flex;align-items:center;padding:0 44px;font-size:42px;top:auto}
+
+/* ---------- bucle: cuatro líneas de una lista; la que ya está hecha pasa a la pantalla ---------- */
+[data-ov="bucle"] .papel{padding:80px 0 0 130px;--giro:-.5deg}
+[data-ov="bucle"] h2{font:700 70px/1 var(--maq);letter-spacing:-.01em}
+[data-ov="bucle"] ol{list-style:none;margin-top:44px;width:1240px}
+[data-ov="bucle"] li{position:relative;height:160px;margin-bottom:12px;padding:0 0 0 120px;display:flex;flex-direction:column;justify-content:center}
+[data-ov="bucle"] li::before{content:"";position:absolute;inset:0 0 0 -30px;background:var(--pantalla);border-radius:12px;box-shadow:0 12px 30px rgba(8,12,20,.35);
+  clip-path:inset(0 100% 0 0 round 12px);transition:clip-path .7s cubic-bezier(.6,0,.2,1)}
+[data-ov="bucle"] li>*{position:relative}
+[data-ov="bucle"] li b{font:700 60px/1.1 var(--maq);transition:color .3s ease .25s}
+[data-ov="bucle"] li span{font-size:38px;line-height:1.3;color:var(--plomo);transition:color .3s ease .35s}
+[data-ov="bucle"] li .caja{position:absolute;left:14px;top:50%;width:62px;height:62px;margin-top:-31px;border:5px solid var(--tinta);border-radius:4px}
+[data-ov="bucle"] li .caja svg{position:absolute;left:4px;top:-18px;width:66px;height:66px;fill:none;stroke:var(--verde);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+[data-ov="bucle"] li .caja path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .4s ease .5s}
+.s[data-at="1"] .f1::before,.s[data-at="2"] .f1::before,.s[data-at="3"] .f1::before,
+.s[data-at="2"] .f2::before,.s[data-at="3"] .f2::before,.s[data-at="3"] .f3::before{clip-path:inset(0 0 0 0 round 12px)}
+.s[data-at="1"] .f1 b,.s[data-at="2"] .f1 b,.s[data-at="3"] .f1 b,
+.s[data-at="2"] .f2 b,.s[data-at="3"] .f2 b,.s[data-at="3"] .f3 b{color:var(--luz);font:400 54px/1.2 var(--mono)}
+.s[data-at="1"] .f1 span,.s[data-at="2"] .f1 span,.s[data-at="3"] .f1 span,
+.s[data-at="2"] .f2 span,.s[data-at="3"] .f2 span,.s[data-at="3"] .f3 span{color:var(--tenue);font:400 34px/1.4 var(--mono)}
+.s[data-at="1"] .f1 .caja,.s[data-at="2"] .f1 .caja,.s[data-at="3"] .f1 .caja,
+.s[data-at="2"] .f2 .caja,.s[data-at="3"] .f2 .caja,.s[data-at="3"] .f3 .caja{border-color:var(--borde)}
+.s[data-at="1"] .f1 .caja path,.s[data-at="2"] .f1 .caja path,.s[data-at="3"] .f1 .caja path,
+.s[data-at="2"] .f2 .caja path,.s[data-at="3"] .f2 .caja path,.s[data-at="3"] .f3 .caja path{stroke-dashoffset:0}
+[data-ov="bucle"] li[data-at]{transform:translateX(-30px)}
+[data-ov="bucle"] li[data-at].visto{transform:none}
+[data-ov="bucle"] .vuelta{position:absolute;left:1360px;top:238px;width:260px;height:640px}
+[data-ov="bucle"] .vuelta svg{left:0;top:0;width:150px;height:640px;stroke-width:7}
+[data-ov="bucle"] .vuelta .mano{position:absolute;left:96px;top:250px;font-size:66px;line-height:1.05;white-space:normal;width:200px;transform:rotate(-4deg)}
+
+/* ---------- codigo ---------- */
+[data-ov="codigo"] .papel{left:110px;top:190px;width:1080px;height:810px;--giro:-.9deg;padding:76px 0 0 110px}
+[data-ov="codigo"] pre{font:400 38px/1.55 var(--maq);white-space:pre}
+[data-ov="codigo"] pre b{font-weight:700}
+[data-ov="codigo"] pre .c{color:var(--plomo)}
+[data-ov="codigo"] pre .mano{font-size:54px;line-height:1;display:inline-block;transform:rotate(-2deg);vertical-align:-4px}
+[data-ov="codigo"] .term{left:1010px;top:300px;width:810px;height:640px}
+[data-ov="codigo"] .term .cuerpo{font-size:36px;padding:34px 40px}
+[data-ov="codigo"] .term .sep{height:.8em}
+
+/* ---------- frase: una nota a mano en el margen ---------- */
+[data-ov="frase"] .papel{left:200px;top:70px;width:1520px;height:940px;--giro:.9deg;padding:110px 0 0 400px;font-size:52px;line-height:1.35}
+[data-ov="frase"] .papel::before{content:"";position:absolute;left:340px;top:0;bottom:0;width:3px;background:#b9c0cc}
+[data-ov="frase"] blockquote{position:absolute;left:90px;top:300px;margin:0;font:700 210px/.95 var(--boli-f);color:var(--boli);transform:rotate(-5deg);white-space:nowrap}
+[data-ov="frase"] .trazo{left:130px;top:680px;width:1060px;height:60px;stroke-width:9;transform:rotate(-5deg)}
+[data-ov="frase"] .remate{position:absolute;left:400px;bottom:90px;font:700 60px/1 var(--maq)}
+[data-ov="frase"] .term{left:1210px;top:800px;width:600px;height:170px}
+[data-ov="frase"] .term .cuerpo{inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 40px;font-size:34px}
+
+/* ---------- vivo ---------- */
+[data-ov="vivo"] .papel{padding:170px 0 0 130px}
+[data-ov="vivo"] h2{font:700 112px/1.14 var(--maq);letter-spacing:-.02em}
+[data-ov="vivo"] .papel p{margin-top:64px;font-size:50px;color:var(--plomo)}
+[data-ov="vivo"] .papel .mano{position:absolute;left:880px;top:640px;font-size:110px;transform:rotate(-5deg)}
+.marco iframe{position:absolute;left:0;right:0;top:72px;width:100%;height:calc(100% - 72px);border:0;background:var(--pantalla)}
+.marco .planb{position:absolute;inset:72px 0 0 0;display:grid;place-items:center;font:400 40px var(--mono);color:var(--ambar);padding:0 80px;text-align:center}
+.marco:not(.caido) .planb{display:none}
+.marco .estado{position:absolute;left:30px;bottom:22px;font:400 28px var(--mono);color:var(--tenue)}
+.marco.caido .piloto{color:var(--ambar)}.marco.caido .piloto::before{animation:none}
+.marco.caido .piloto .si,.marco:not(.caido) .piloto .no{display:none}
+
+/* ---------- cierre ---------- */
+[data-ov="cierre"] .papel{left:110px;top:80px;width:900px;height:680px;--giro:-1.4deg;padding:110px 0 0 110px}
+[data-ov="cierre"] .papel p{font:700 88px/1.2 var(--maq);letter-spacing:-.01em}
+[data-ov="cierre"] .term.otro{left:930px;top:170px;width:880px;height:560px}
+[data-ov="cierre"] .term.otro .cuerpo{font-size:80px;line-height:1.25;padding:50px 56px}
+[data-ov="cierre"] .term.otro .cuerpo .ln[data-at]{font-size:52px;margin-top:44px;color:var(--ambar)}
+[data-ov="cierre"] .tira{left:250px;top:800px;width:1420px;height:130px;display:flex;align-items:center;padding:0 48px;font-size:44px}
+[data-ov="cierre"] .gracias{position:absolute;left:150px;top:400px;font-size:290px;--r:-5deg}
+
+/* el número de página, en la mesa */
+#hud{position:absolute;right:64px;bottom:30px;font:400 28px var(--maq);color:#aeb8c7}
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:var(--pantalla);color:var(--luz);padding:20px 28px;
+  font:20px/1.5 var(--mono);display:none;border-top:4px solid var(--ambar);z-index:40}
+#notas.on{display:block}
+#notas h4{margin:0 0 8px;color:var(--ambar);font-weight:400}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}

@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El guion manda · tema concurso</title>
+<style>
+/* Tema «concurso»: la charla es un concurso de la tele jugado con la sala. Un plató azul noche con
+   dos focos, carteles de bombillas y paneles que giran para destapar la respuesta.
+   Una sola idea de movimiento: lo que aparece con un clic es un panel que gira sobre su eje. */
+@font-face{font-family:Anton;font-weight:400;src:url(../assets/anton-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;src:url(../assets/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;src:url(../assets/barlow-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Mono;font-weight:400;src:url(../assets/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+:root{
+  --plato:#0a0f33;      /* azul noche: el fondo del plató */
+  --plato-2:#1b2c86;    /* el suelo iluminado */
+  --panel:#15215e;      /* los paneles */
+  --neon:#6f93ff;       /* el borde de los paneles */
+  --bombilla:#ffc43d;   /* ámbar: las bombillas y lo que gana */
+  --tarjeta:#f6eed8;    /* marfil: la tarjeta del presentador */
+  --tinta:#f3f5ff;
+  --tenue:#b3bdec;
+  --acierto:#44e0a2;
+  --fallo:#ff7389;
+  --rotulo:Anton,Impact,sans-serif;--f:Barlow,system-ui,sans-serif;--mono:Mono,ui-monospace,monospace;
+  --giro:.75s cubic-bezier(.3,1.25,.5,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--plato);overflow:hidden}
+#escena{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;font-family:var(--f);font-weight:500;color:var(--tinta);overflow:hidden;
+  background:radial-gradient(ellipse 75% 42% at 50% 112%,var(--plato-2),transparent 70%),var(--plato);user-select:none;-webkit-user-select:none;cursor:default}
+
+/* ---------- el plató: dos focos que caen de arriba y se mecen despacio ---------- */
+.foco{position:absolute;top:-160px;width:900px;height:1560px;pointer-events:none;transform-origin:50% 0;
+  background:linear-gradient(180deg,rgba(130,165,255,.2),transparent 80%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%)}
+.foco.iz{left:40px;rotate:-25deg;animation:mece 10s ease-in-out infinite alternate}
+.foco.de{right:40px;rotate:25deg;background:linear-gradient(180deg,rgba(255,196,61,.13),transparent 80%);animation:mece2 13s ease-in-out infinite alternate}
+@keyframes mece{to{rotate:-18deg}}
+@keyframes mece2{to{rotate:19deg}}
+
+.s{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .4s ease}
+.s.on{visibility:visible;opacity:1}
+h1,h2,h3,p,ul,pre,blockquote{margin:0}
+
+/* ---------- el cartel de bombillas ---------- */
+.cartel{position:absolute;background:var(--panel);border-radius:30px;box-shadow:0 0 0 4px var(--neon),0 30px 90px rgba(0,0,0,.45);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:50px 80px}
+.cartel::before{content:"";position:absolute;inset:0;border-radius:30px;padding:36px;pointer-events:none;
+  background:radial-gradient(circle closest-side,#fff7d6 0 16%,var(--bombilla) 24% 40%,transparent 46%) 0 0/36px 36px round;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  filter:drop-shadow(0 0 7px rgba(255,196,61,.75))}
+.cartel h2{font:400 78px/1.08 var(--rotulo);letter-spacing:.01em;text-wrap:balance}
+.titulo{position:absolute;left:0;right:0;top:118px;text-align:center;font:400 84px/1 var(--rotulo);letter-spacing:.01em}
+
+/* ---------- el panel que gira: una tapa por delante y la respuesta por detrás ---------- */
+.panel{position:absolute;perspective:1800px}
+.giro{position:absolute;inset:0;transform-style:preserve-3d;transition:transform var(--giro)}
+.tapa,.cara{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center}
+.tapa{justify-content:center;background:linear-gradient(180deg,#2a3fa8,#17246a);box-shadow:inset 0 0 0 4px var(--neon),inset 0 14px 30px rgba(255,255,255,.08)}
+.cara{transform:rotateX(180deg);background:var(--panel);box-shadow:inset 0 0 0 4px var(--neon)}
+.visto .giro,.panel.fija .giro{transform:rotateX(180deg)}
+.num{flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:var(--neon);color:var(--plato);font:400 54px/1 var(--rotulo)}
+.tapa .num{width:auto;height:84px;padding:0 44px;border-radius:99px;background:var(--plato);color:var(--neon);box-shadow:0 0 0 4px var(--neon)}
+
+/* ---------- la tarjeta del presentador ---------- */
+.tarjeta{position:absolute;background:var(--tarjeta);color:#161a2e;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.4),inset 0 0 0 3px rgba(0,0,0,.1)}
+.entra{opacity:0;transform:perspective(1800px) rotateX(-80deg);transform-origin:50% 0;transition:transform var(--giro),opacity .25s}
+.entra.visto{opacity:1;transform:perspective(1800px) rotateX(0)}
+
+/* ---------- 1 · portada: la cabecera del programa ---------- */
+[data-ov="portada"] .cartel{left:210px;top:170px;width:1500px;height:500px}
+[data-ov="portada"] h1{font:400 236px/1 var(--rotulo);text-transform:uppercase;letter-spacing:.005em;white-space:nowrap;text-shadow:0 8px 0 rgba(0,0,0,.28)}
+[data-ov="portada"] .tarjeta{left:50%;top:740px;translate:-50% 0;rotate:-1.5deg;padding:30px 54px 34px;font:700 52px/1.15 var(--f);white-space:nowrap}
+
+/* ---------- 2 · pregunta: el tablero con tres respuestas tapadas ---------- */
+[data-ov="pregunta"] .cartel{left:200px;top:70px;width:1520px;height:270px}
+.tablero{position:absolute;left:360px;top:390px;width:1200px;height:440px}
+.tablero .panel{left:0;width:100%;height:130px}
+.tablero .panel:nth-child(1){top:0}.tablero .panel:nth-child(2){top:155px}.tablero .panel:nth-child(3){top:310px}
+.tablero .panel:nth-child(2) .giro{transition-delay:.22s}.tablero .panel:nth-child(3) .giro{transition-delay:.44s}
+.tablero .cara{gap:36px;padding:0 40px;font:400 66px/1 var(--rotulo);letter-spacing:.01em}
+[data-ov="pregunta"] .tarjeta{left:50%;top:880px;translate:-50% 0;rotate:-1.2deg;padding:24px 48px 28px;font:700 50px/1.1 var(--f);white-space:nowrap;transition-delay:.7s}
+
+/* ---------- 3 · cambio: dos atriles enfrentados ---------- */
+.atril{position:absolute;top:250px;width:780px;height:770px}
+.atril.antes{left:130px;--luz:var(--fallo)}
+.atril.despues{right:130px;--luz:var(--acierto)}
+.atril .panel{left:0;top:0;width:100%;height:440px}
+.atril .tapa{background:linear-gradient(180deg,#1b2870,#111a4c)}
+.atril .tapa svg{width:150px;height:150px;opacity:.55}
+.atril .cara{box-shadow:inset 0 0 0 5px var(--luz),0 0 70px color-mix(in srgb,var(--luz) 35%,transparent);padding:0 50px}
+.atril ul{list-style:none;padding:0;display:grid;gap:26px;width:100%}
+.atril li{font:700 46px/1.12 var(--f);padding-left:46px;position:relative}
+.atril li::before{content:"";position:absolute;left:0;top:.36em;width:22px;height:22px;border-radius:50%;background:var(--luz)}
+.pie-atril{position:absolute;left:70px;right:70px;top:440px;height:330px;background:linear-gradient(180deg,#22338f,#141f5c);clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)}
+.placa{position:absolute;left:150px;right:150px;top:520px;height:120px;border-radius:16px;display:grid;place-items:center;background:var(--plato);box-shadow:0 0 0 4px var(--neon);font:400 64px/1 var(--rotulo);color:var(--tenue);transition:color .4s .3s,box-shadow .4s .3s}
+.pulsador{position:absolute;left:50%;top:680px;width:64px;height:64px;margin-left:-32px;border-radius:50%;background:#0c1238;box-shadow:0 0 0 4px rgba(255,255,255,.16);transition:background .3s .3s,box-shadow .3s .3s}
+.atril.visto .placa{color:var(--plato);background:var(--luz);box-shadow:0 0 0 4px var(--luz),0 0 50px color-mix(in srgb,var(--luz) 55%,transparent)}
+.atril.visto .pulsador{background:var(--luz);box-shadow:0 0 0 4px #fff3,0 0 40px var(--luz)}
+
+/* ---------- 4 · cifra: el marcador de bombillas ---------- */
+[data-ov="cifra"] .cartel{left:200px;top:70px;width:1520px;height:250px}
+.marcador{position:absolute;left:260px;top:390px;width:1400px;height:620px;border-radius:30px;background:#060926;box-shadow:0 0 0 4px var(--neon),inset 0 0 0 16px #0f1747,0 30px 90px rgba(0,0,0,.45);display:flex;align-items:center;gap:90px;padding:0 100px}
+.luces{flex:none;display:grid;grid-template-columns:repeat(5,58px);gap:12px}
+.luces i{width:58px;height:58px;border-radius:50%;background:#1a2260;transition:background .25s,box-shadow .25s}
+.marcador.visto .luces i.l{background:radial-gradient(circle,#fff7d6 0 22%,var(--bombilla) 55%);box-shadow:0 0 26px var(--bombilla)}
+.marcador .de{font:500 46px/1.1 var(--f);color:var(--tenue)}
+.marcador .gana{margin-top:26px;opacity:0;transition:opacity .4s .7s}
+.marcador.visto .gana{opacity:1}
+.marcador .gana b{display:block;font:400 150px/1 var(--rotulo);color:var(--bombilla);letter-spacing:.01em}
+.marcador .gana span{display:block;margin-top:22px;font:700 48px/1.15 var(--f);max-width:760px}
+
+/* ---------- 5 · bucle: cuatro rondas ---------- */
+.rondas{position:absolute;left:140px;top:290px;width:1640px;height:470px}
+.rondas .panel{top:0;width:386px;height:470px}
+.rondas .panel:nth-child(1){left:0}.rondas .panel:nth-child(2){left:418px}.rondas .panel:nth-child(3){left:836px}.rondas .panel:nth-child(4){left:1254px}
+.rondas .tapa{flex-direction:column;gap:26px}
+.rondas .tapa span{font:400 54px/1 var(--rotulo);color:var(--tenue);letter-spacing:.02em}
+.rondas .tapa .num{width:150px;height:150px;padding:0;border-radius:50%;font-size:90px}
+.rondas .cara{flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:38px 36px}
+.rondas .cara b{font:400 68px/1 var(--rotulo);letter-spacing:.01em;margin:30px 0 20px}
+.rondas .cara span{font:500 38px/1.22 var(--f);color:var(--tenue)}
+.vuelta{position:absolute;left:140px;top:770px;width:1640px;height:250px;opacity:0;transition:opacity .5s .6s}
+.vuelta.visto{opacity:1}
+.vuelta svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.vuelta path{fill:none;stroke:var(--bombilla);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.vuelta .puntos{stroke-dasharray:0 26;stroke-width:12}
+.vuelta span{position:absolute;left:0;right:0;top:150px;text-align:center;font:700 44px/1 var(--f);color:var(--bombilla)}
+
+/* ---------- 6 · codigo: la tarjeta del presentador y el veredicto ---------- */
+[data-ov="codigo"] .tarjeta{left:130px;top:270px;width:860px;height:700px;rotate:-1.2deg;padding:40px 50px}
+.tarjeta h3{font:700 34px/1 var(--f);color:#7a5a08;margin-bottom:26px;display:flex;align-items:center;gap:16px}
+.tarjeta h3::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--bombilla);box-shadow:0 0 0 3px #7a5a0855}
+pre{font:400 30px/1.5 var(--mono);white-space:pre-wrap}
+.tarjeta pre .a{color:#1d34b0;font-weight:700}.tarjeta pre .c{color:#6a6f86}
+.jurado{left:1050px;top:270px;width:740px;height:700px}
+.jurado .tapa{flex-direction:column;gap:34px;padding:0 60px;text-align:center}
+.jurado .tapa b{font:400 76px/1.08 var(--rotulo)}
+.jurado .tapa svg{width:130px;height:130px}
+.jurado .cara{background:#060926;flex-direction:column;align-items:stretch;justify-content:center;gap:34px;padding:44px}
+.veredicto{border-radius:16px;padding:24px 28px;background:#0e1544;box-shadow:inset 8px 0 0 var(--luz)}
+.veredicto.ok{--luz:var(--acierto)}.veredicto.no{--luz:var(--fallo)}
+.veredicto pre .c{color:var(--tenue)}.veredicto pre b{color:var(--luz);font-weight:400}
+
+/* ---------- 7 · frase: la respuesta del público ---------- */
+[data-ov="frase"] .pregunta{position:absolute;left:0;right:0;top:96px;text-align:center;font:700 50px/1.1 var(--f);color:var(--tenue)}
+.primera{position:absolute;left:150px;top:210px;width:1620px;height:470px;border-radius:26px;background:var(--panel);box-shadow:0 0 0 6px var(--bombilla),0 0 110px rgba(255,196,61,.4);display:flex;align-items:center;gap:56px;padding:0 70px}
+.primera .num{width:150px;height:150px;font-size:92px;background:var(--bombilla)}
+.primera blockquote{font:400 138px/1.06 var(--rotulo);letter-spacing:.005em}
+.resto{position:absolute;left:330px;width:1260px;height:112px;border-radius:20px;background:linear-gradient(180deg,#2a3fa8,#17246a);box-shadow:inset 0 0 0 4px var(--neon);display:grid;place-items:center;opacity:.5}
+.resto.dos{top:740px}.resto.tres{top:880px;opacity:.32}
+.resto .num{width:auto;height:70px;padding:0 40px;border-radius:99px;background:var(--plato);color:var(--neon);box-shadow:0 0 0 4px var(--neon);font-size:46px}
+
+/* ---------- 8 · vivo: conexión en directo ---------- */
+[data-ov="vivo"] .titulo{text-align:left;left:160px;top:96px}
+.monitor{position:absolute;left:160px;right:160px;top:230px;bottom:90px;border-radius:30px;background:#03051a;box-shadow:0 0 0 4px var(--neon),0 0 0 22px #0f1747,0 0 0 26px #24348f,0 30px 90px 20px rgba(0,0,0,.5);perspective:2200px}
+.espera{position:absolute;inset:0;border-radius:30px;overflow:hidden;display:grid;place-items:center}
+.espera i{position:absolute;inset:0;opacity:.3;background:linear-gradient(90deg,#f3f5ff 0 14.28%,#ffc43d 0 28.57%,#6fd6ff 0 42.85%,#44e0a2 0 57.14%,#c86bff 0 71.42%,#ff7389 0 85.71%,#6f93ff 0)}
+.espera b{position:relative;background:#03051a;border-radius:14px;padding:22px 44px;font:700 48px/1 var(--f)}
+.marco{position:absolute;inset:0;border-radius:30px;overflow:hidden;background:#10183f;opacity:0;transform:rotateX(-88deg);transition:transform var(--giro),opacity .2s}
+.marco.visto{opacity:1;transform:none}
+.marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.marco .planb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 120px;font:700 52px/1.2 var(--f);color:var(--tinta)}
+.marco:not(.caido) .planb{display:none}
+.marco .estado{position:absolute;left:40px;bottom:30px;font:400 28px/1 var(--mono);color:var(--tenue)}
+.directo{position:absolute;right:160px;top:112px;display:flex;align-items:center;gap:18px;padding:14px 30px 16px 24px;border-radius:99px;background:#2a1030;color:#8d7a95;font:400 44px/1 var(--rotulo);letter-spacing:.06em;box-shadow:0 0 0 4px #4a2a55;transition:background .3s .4s,color .3s .4s,box-shadow .3s .4s}
+.directo i{width:26px;height:26px;border-radius:50%;background:#5a3a60}
+.marco.visto~.directo{background:#e0213f;color:#fff;box-shadow:0 0 0 4px #ff8fa0,0 0 50px rgba(224,33,63,.7)}
+.marco.visto~.directo i{background:#fff;animation:late 1.4s ease-in-out infinite}
+@keyframes late{50%{opacity:.25}}
+.marco.max{position:fixed;inset:0;z-index:30;border-radius:0}
+
+/* ---------- 9 · cierre: el premio ---------- */
+[data-ov="cierre"] .titulo{text-align:left;left:140px;top:96px}
+.premios{position:absolute;left:140px;top:240px;width:1000px;display:grid;gap:34px}
+.premio{height:210px;border-radius:24px;background:var(--panel);box-shadow:0 0 0 5px var(--bombilla),0 0 60px rgba(255,196,61,.22);display:flex;align-items:center;gap:36px;padding:0 44px}
+.premio svg{flex:none;width:104px;height:104px}
+.premio p{font:700 48px/1.12 var(--f);color:var(--tenue)}
+.premio p b{display:block;font:400 74px/1 var(--rotulo);color:var(--tinta);letter-spacing:.01em;margin-bottom:8px}
+.premio.largo p b{font-size:62px}
+[data-ov="cierre"] .cartel{left:1220px;top:360px;width:580px;height:460px;padding:50px 60px}
+[data-ov="cierre"] .cartel h1{font:400 150px/1 var(--rotulo);text-transform:uppercase;color:var(--bombilla);text-shadow:0 0 40px rgba(255,196,61,.5)}
+[data-ov="cierre"] .cartel p{font:700 50px/1 var(--f);margin-top:22px}
+
+/* ---------- la mosca del programa y el contador ---------- */
+#mosca{position:absolute;left:60px;bottom:36px;display:flex;align-items:center;gap:14px;font:400 30px/1 var(--rotulo);letter-spacing:.06em;text-transform:uppercase;color:var(--tenue)}
+#mosca i{width:18px;height:18px;border-radius:50%;background:var(--bombilla);box-shadow:0 0 14px var(--bombilla)}
+body[data-ov="portada"] #mosca{display:none}
+#hud{position:absolute;right:60px;bottom:28px;display:flex;align-items:center;gap:20px;height:52px;padding:0 24px;border-radius:99px;background:#060926;box-shadow:0 0 0 3px #24348f;font:400 28px/1 var(--mono);color:var(--tenue)}
+#hud b{color:var(--bombilla);font-weight:400}
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:#060926;color:var(--tinta);padding:20px 28px;font:500 20px/1.5 var(--f);display:none;border-top:4px solid var(--bombilla);z-index:40}
+#notas.on{display:block}
+#notas h4{margin:0 0 8px;font:400 20px/1.2 var(--mono);color:var(--bombilla)}
+#notas p{margin:0 0 8px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div id="escena">
+  <div class="foco iz"></div><div class="foco de"></div>
+
+<section class="s" data-ov="portada">
+  <div class="cartel"><h1>El guion manda</h1></div>
+  <div class="tarjeta">Una charla se escribe en un sitio y se enseña en otro.</div>
+</section>
+
+<section class="s" data-ov="pregunta">
+  <div class="cartel"><h2>¿Dónde está el texto de tu última charla?</h2></div>
+  <div class="tablero" data-at="1">
+    <div class="panel"><div class="giro"><div class="tapa"><span class="num">1</span></div><div class="cara"><span class="num">1</span>Las notas del deck</div></div></div>
+    <div class="panel"><div class="giro"><div class="tapa"><span class="num">2</span></div><div class="cara"><span class="num">2</span>Un documento aparte</div></div></div>
+    <div class="panel"><div class="giro"><div class="tapa"><span class="num">3</span></div><div class="cara"><span class="num">3</span>Tu cabeza</div></div></div>
+  </div>
+  <div class="tarjeta entra" data-at="1">Tres sitios, y los tres dicen cosas distintas.</div>
+</section>
+
+<section class="s" data-ov="cambio">
+  <h2 class="titulo">Antes y después</h2>
+  <div class="atril antes" data-at="1">
+    <div class="pie-atril"></div>
+    <div class="panel"><div class="giro">
+      <div class="tapa"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="20" fill="#6f93ff"/><path d="M12 96c0-24 17-38 38-38s38 14 38 38z" fill="#6f93ff"/></svg></div>
+      <div class="cara"><ul><li>El texto, en las notas de cada slide</li><li>Cambias una frase al ensayar</li><li>La nota se queda vieja</li></ul></div>
+    </div></div>
+    <div class="placa">Lo de siempre</div><div class="pulsador"></div>
+  </div>
+  <div class="atril despues" data-at="2">
+    <div class="pie-atril"></div>
+    <div class="panel"><div class="giro">
+      <div class="tapa"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="20" fill="#6f93ff"/><path d="M12 96c0-24 17-38 38-38s38 14 38 38z" fill="#6f93ff"/></svg></div>
+      <div class="cara"><ul><li>El texto, en un guion</li><li>El deck solo dibuja</li><li>Una orden los pone de acuerdo</li></ul></div>
+    </div></div>
+    <div class="placa">La mejora</div><div class="pulsador"></div>
+  </div>
+</section>
+
+<section class="s" data-ov="cifra">
+  <div class="cartel"><h2>¿Cuántos sitios tocas para cambiar una frase?</h2></div>
+  <div class="marcador" data-at="1">
+    <div class="luces" data-cifra="..X.. .XX.. ..X.. ..X.. ..X.. ..X.. .XXX." role="img" aria-label="1"></div>
+    <div>
+      <p class="de">sitios que tocar</p>
+      <p class="gana"><b>El guion.</b><span>Los decks se ponen al día solos.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-ov="bucle">
+  <h2 class="titulo">Cuatro rondas, y vuelta a empezar</h2>
+  <div class="rondas">
+    <div class="panel fija"><div class="giro"><div class="tapa"></div><div class="cara"><span class="num">1</span><b>Escribir</b><span>El guion, en Markdown</span></div></div></div>
+    <div class="panel" data-at="1"><div class="giro"><div class="tapa"><span>Ronda</span><span class="num">2</span></div><div class="cara"><span class="num">2</span><b>Sincronizar</b><span>El guion pasa a las notas de cada deck</span></div></div></div>
+    <div class="panel" data-at="2"><div class="giro"><div class="tapa"><span>Ronda</span><span class="num">3</span></div><div class="cara"><span class="num">3</span><b>Revisar</b><span>Puntuar, tachar, cambiar y comentar sobre la slide</span></div></div></div>
+    <div class="panel" data-at="3"><div class="giro"><div class="tapa"><span>Ronda</span><span class="num">4</span></div><div class="cara"><span class="num">4</span><b>La ronda</b><span>Lo anotado sale junto, y se aplica</span></div></div></div>
+  </div>
+  <div class="vuelta" data-at="3">
+    <svg viewBox="0 0 1640 250" aria-hidden="true"><path class="puntos" d="M1447 20v40a50 50 0 0 1-50 50H243a50 50 0 0 1-50-50V34"/><path d="M165 56l28-34 28 34"/></svg>
+    <span>y se vuelve a la primera</span>
+  </div>
+</section>
+
+<section class="s" data-ov="codigo">
+  <h2 class="titulo">Así se escribe una slide</h2>
+  <div class="tarjeta">
+    <h3>La tarjeta de quien presenta: el guion</h3>
+<pre><span class="a">### 2. Una idea</span> <span class="c">&lt;!-- ov=idea --&gt;</span>
+
+Lo que dices al entrar. [clic]
+
+<span class="a">**El remate**</span>
+
+Lo que dices en el segundo paso.</pre>
+  </div>
+  <div class="panel jurado" data-at="1"><div class="giro">
+    <div class="tapa"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#0a0f33" stroke="#6f93ff" stroke-width="5"/><path d="M36 38c0-9 6-15 15-15s14 6 14 13c0 12-14 12-14 24" fill="none" stroke="#6f93ff" stroke-width="8" stroke-linecap="round"/><circle cx="51" cy="76" r="5.5" fill="#6f93ff"/></svg><b>¿Y quién comprueba que cuadra?</b></div>
+    <div class="cara">
+      <div class="veredicto ok"><pre><span class="c">$</span> factory check mi-charla
+<b>✓ Al día: 3 slides, 4 pasos</b></pre></div>
+      <div class="veredicto no"><pre><span class="c">$</span> factory check mi-charla
+<b>✗ «Una idea»: el guion tiene
+  2 pasos y el diseño 1</b></pre></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="s" data-ov="frase">
+  <p class="pregunta">La frase que más se oye la víspera de una charla</p>
+  <div class="primera"><span class="num">1</span><blockquote>«Luego lo cambio en las slides.»</blockquote></div>
+  <div class="resto dos"><span class="num">2</span></div>
+  <div class="resto tres"><span class="num">3</span></div>
+</section>
+
+<section class="s" data-ov="vivo">
+  <h2 class="titulo">Conexión en directo</h2>
+  <div class="monitor">
+    <div class="espera"><i></i><b>Algo vivo, dentro de la slide</b></div>
+    <div class="marco app" data-at="1" data-src="../vivo.html?fondo=10183f&amp;tinta=f3f5ff&amp;acento=ffc43d">
+      <div class="planb">Se ha caído la conexión. Plan B: aquí iría una página contando segundos.</div>
+      <span class="estado"></span>
+    </div>
+  </div>
+  <div class="directo"><i></i>En directo</div>
+</section>
+
+<section class="s" data-ov="cierre">
+  <h2 class="titulo">El premio: tres cosas para llevar</h2>
+  <div class="premios">
+    <div class="premio"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l12 27 30 3-22 20 6 29-26-15-26 15 6-29L8 36l30-3z" fill="#ffc43d"/></svg><p><b>El texto,</b>en un sitio.</p></div>
+    <div class="premio"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l12 27 30 3-22 20 6 29-26-15-26 15 6-29L8 36l30-3z" fill="#ffc43d"/></svg><p><b>El dibujo,</b>en otro.</p></div>
+    <div class="premio largo"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l12 27 30 3-22 20 6 29-26-15-26 15 6-29L8 36l30-3z" fill="#ffc43d"/></svg><p><b>Una orden</b>comprueba que cuentan lo mismo.</p></div>
+  </div>
+  <div class="cartel entra" data-at="1"><h1>Gracias</h1><p>¿Preguntas?</p></div>
+</section>
+
+  <div id="mosca"><i></i>El guion manda</div>
+  <div id="hud"><span>pantalla <b data-hud="slide"></b></span><b data-hud="tiempo"></b></div>
+</div>
+<aside id="notas"></aside>
+
+<script>
+// El marcador: una rejilla de bombillas de 5×7. Las que forman la cifra se encienden de arriba abajo.
+for (const luces of document.querySelectorAll('.luces')) {
+  luces.dataset.cifra.split(' ').forEach((fila, f) => {
+    for (const c of fila) {
+      const b = document.createElement('i');
+      if (c === 'X') { b.className = 'l'; b.style.transitionDelay = f * 70 + 'ms'; }
+      luces.appendChild(b);
+    }
+  });
+}
+</script>
+<script>
+/*GUION:inicio — lo escribe scripts/sync-deck.mjs desde guion-slides.md. No editar a mano.*/
+const CHAPTERS = [{"long":"Apertura","min":0,"short":"Apertura"},{"long":"El problema","min":2,"short":"El problema"},{"long":"El bucle","min":3,"short":"El bucle"},{"long":"Cierre","min":1,"short":"Cierre"}];
+const STEPS = [{"ov":"portada","at":0,"t":"Portada","n":"<p>Portada. El título y de qué va: una charla se escribe en un sitio y se enseña en otro.</p>","ch":-1},{"ov":"pregunta","at":0,"t":"¿Dónde está el texto?","n":"<p>Una pregunta a la sala. El texto de vuestra última charla, lo que ibais a decir en cada slide, ¿dónde está ahora? <b>[clic]</b></p>","ch":1},{"ov":"pregunta","at":1,"t":"¿Dónde está el texto? · En tres sitios","n":"<p>En las notas del deck, en un documento aparte y en vuestra cabeza. Y los tres dicen cosas distintas.</p>","ch":1},{"ov":"cambio","at":0,"t":"Antes y después","n":"<p>Así se prepara casi siempre una charla. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":1,"t":"Antes y después · Lo de siempre","n":"<p>Se escribe en las notas de cada slide. Se ensaya, se cambia de palabra una frase, y la nota se queda vieja. Con dos versiones del deck, se queda vieja dos veces. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":2,"t":"Antes y después · La mejora","n":"<p>El texto vive en un guion, en un fichero. El deck solo dibuja. Una orden lleva el guion a las notas, y otra falla si el dibujo y el guion no cuentan los mismos pasos.</p>","ch":1},{"ov":"cifra","at":0,"t":"Una cifra","n":"<p>¿Cuántos sitios hay que tocar para cambiar una frase? <b>[clic]</b></p>","ch":1},{"ov":"cifra","at":1,"t":"Una cifra · Uno","n":"<p>Uno. El guion. Los decks que haya se ponen al día solos.</p>","ch":1},{"ov":"bucle","at":0,"t":"Cuatro pasos","n":"<p>El trabajo es un bucle de cuatro pasos. Primero, escribir: el guion, en Markdown. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":1,"t":"Cuatro pasos · Sincronizar","n":"<p>Segundo: sincronizar. El guion pasa a las notas de cada deck. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":2,"t":"Cuatro pasos · Revisar","n":"<p>Tercero: revisar. Se abre el deck con un panel encima y se puntúa cada slide, se tacha, se cambia, se comenta. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":3,"t":"Cuatro pasos · La ronda","n":"<p>Cuarto: la ronda. Todo lo anotado sale junto, como datos, y quien lo recibe lo aplica. Y se vuelve a empezar.</p>","ch":2},{"ov":"codigo","at":0,"t":"Así se escribe","n":"<p>Esto es una slide en el guion: un título con su nombre, lo que se dice, y una línea en negrita por cada clic. <b>[clic]</b></p>","ch":2},{"ov":"codigo","at":1,"t":"Así se escribe · Y se comprueba","n":"<p>Y esto es lo que la comprueba. Si el guion dice tres pasos y el dibujo tiene dos, falla, y dice cuál.</p>","ch":2},{"ov":"frase","at":0,"t":"La frase","n":"<p>La frase que más se oye la víspera de una charla: «luego lo cambio en las slides». Y no se cambia.</p>","ch":2},{"ov":"vivo","at":0,"t":"En vivo","n":"<p>Una slide puede llevar dentro algo vivo: una terminal, una página, una aplicación. <b>[clic]</b></p>","ch":2},{"ov":"vivo","at":1,"t":"En vivo · Con su plan B","n":"<p>Aquí hay una página de verdad, contando. Si lo de dentro no responde, la slide enseña su plan B y la charla sigue.</p>","ch":2},{"ov":"cierre","at":0,"t":"Para llevar","n":"<p>Tres cosas para llevar. El texto, en un sitio. El dibujo, en otro. Y una orden que comprueba que cuentan lo mismo. <b>[clic]</b></p>","ch":3},{"ov":"cierre","at":1,"t":"Para llevar · Gracias","n":"<p>Gracias. Preguntas.</p>","ch":3}];
+/*GUION:fin*/
+</script>
+<script src="../motor.js"></script>
+</body>
+</html>

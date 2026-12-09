@@ -1,0 +1,177 @@
+/* El tema «Viaje»: un circuito a oscuras por el que viaja algo. Nodos con borde luminoso, cables que
+   se dibujan, un pulso que los recorre al llegar el clic y órdenes de terminal que se teclean solas. */
+@font-face{font-family:Outfit;font-weight:400;src:url(../assets/outfit-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-weight:900;src:url(../assets/outfit-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:Mono;font-weight:400;src:url(../assets/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+:root{
+  /* noche: el fondo · corriente: lo encendido · ámbar: la persona y los avisos · violeta: el agente
+     · menta: lo que sale bien · brasa: lo que falla */
+  --noche:#060913;--halo:#14204a;--tinta:#f4f6fb;--gris:#a3acc4;--tenue:#2b3554;--caja:#0d1220;--caja-arriba:#121a2f;
+  --corriente:#3d8bff;--ambar:#f4b359;--violeta:#9b7bff;--menta:#64f7b3;--brasa:#ff7a68;
+  --cable:#33457a;--pista:#152040;--via:#22376e;--term:#070b16;
+  --f:Outfit,system-ui,sans-serif;--mono:Mono,ui-monospace,monospace;--suave:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--noche);overflow:hidden}
+#escena{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;font-family:var(--f);color:var(--tinta);overflow:hidden;
+  background:radial-gradient(1300px 760px at 50% 36%,var(--halo) 0%,var(--noche) 72%)}
+
+/* ---------- el fondo: pistas de circuito impreso y la chispa que las recorre ---------- */
+.pistas{position:absolute;inset:0;width:1920px;height:1080px}
+.pistas path{fill:none;stroke:var(--pista);stroke-width:2;stroke-linejoin:round}
+.pistas circle{fill:var(--noche);stroke:var(--via);stroke-width:3}
+.pistas .chispa{stroke:var(--corriente);stroke-width:3;stroke-linecap:round;stroke-dasharray:46 1500;opacity:.75;filter:drop-shadow(0 0 6px var(--corriente));animation:chispa 8s linear infinite}
+.pistas .chispa:nth-of-type(2n){animation-duration:11s;animation-delay:-4s}
+@keyframes chispa{from{stroke-dashoffset:1546}to{stroke-dashoffset:0}}
+
+/* ---------- slides ---------- */
+.s{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .45s ease,visibility 0s .45s}
+.s.on{visibility:visible;opacity:1;transition:opacity .45s ease}
+[data-at]{opacity:0;transition:opacity .5s ease,transform .6s var(--suave)}
+[data-at].visto{opacity:1}
+h1,h2{position:absolute;left:110px;margin:0;font-weight:900}
+h1{top:150px;font-size:190px;line-height:.95;letter-spacing:-.03em}
+h2{top:100px;font-size:84px;line-height:1.08;letter-spacing:-.02em;max-width:1560px}
+.texto{position:absolute;left:114px;margin:0;font-size:46px;line-height:1.3;color:var(--gris)}
+.letrero{position:absolute;left:114px;font:400 30px var(--mono);color:var(--gris)}
+.letrero.menta{color:var(--menta)}
+
+/* ---------- nodos ---------- */
+.nodo{position:absolute;background:linear-gradient(180deg,var(--caja-arriba),var(--caja));border:2px solid var(--tenue);border-radius:22px;padding:24px 32px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.nodo b{display:block;font:900 44px/1.1 var(--f)}
+.nodo small{display:block;margin-top:10px;font:400 28px/1.3 var(--mono);color:var(--gris)}
+.nodo.corriente{--c:var(--corriente)}.nodo.ambar{--c:var(--ambar)}.nodo.violeta{--c:var(--violeta)}.nodo.menta{--c:var(--menta)}.nodo.brasa{--c:var(--brasa)}
+.nodo.corriente,.nodo.ambar,.nodo.violeta,.nodo.menta,.nodo.brasa{border-color:var(--c);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 25%,transparent),0 0 56px color-mix(in srgb,var(--c) 30%,transparent)}
+.nodo.apagado{border-style:dashed}.nodo.apagado b{color:var(--gris)}
+.nodo[data-at]{transform:scale(.93) translateY(14px);transition-delay:var(--d,0s)}
+.nodo[data-at].visto{transform:none;animation:enciende 1.1s ease-out var(--d,0s) backwards}
+@keyframes enciende{0%{filter:brightness(2.4)}100%{filter:none}}
+
+/* ---------- píldoras: lo de siempre, apagado ---------- */
+.fila{position:absolute;left:110px;display:flex;gap:22px}
+.pildora{display:inline-flex;align-items:center;padding:16px 28px;border:2px solid var(--tenue);border-radius:16px;font:400 32px/1.2 var(--f);color:var(--gris);background:rgba(13,18,32,.6);white-space:nowrap}
+.cede{transition:opacity .6s ease}
+
+/* ---------- cables y el pulso que fluye por ellos ---------- */
+svg.cables{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible;pointer-events:none}
+.cable{fill:none;stroke:var(--cable);stroke-width:3;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:1;transition:stroke-dashoffset .3s ease}
+.s.on .cable:not([data-at]),.s.on .cable.visto{stroke-dashoffset:0;transition:stroke-dashoffset 1s cubic-bezier(.65,0,.35,1) var(--d,.3s)}
+.flujo{fill:none;stroke:var(--corriente);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:10 26;opacity:0;animation:fluye 1.1s linear infinite;transition:opacity .3s;filter:drop-shadow(0 0 5px currentColor)}
+.s.on .flujo:not([data-at]),.s.on .flujo.visto{opacity:1;transition:opacity .5s calc(var(--d,.3s) + .8s)}
+@keyframes fluye{to{stroke-dashoffset:-36}}
+.flujo.b{stroke:var(--brasa);color:var(--brasa)}.flujo.m{stroke:var(--menta);color:var(--menta)}.flujo.a{stroke:var(--ambar);color:var(--ambar)}.flujo{color:var(--corriente)}
+.cable.roto{stroke-dasharray:6 14;stroke-dashoffset:0;stroke:var(--tenue)}
+
+/* ---------- la orden: se teclea sola y el repo contesta ---------- */
+.orden{position:absolute;left:110px;display:flex;align-items:center;gap:26px;padding:22px 34px;border:2px solid var(--tenue);border-radius:16px;background:var(--term);font:400 34px/1.3 var(--mono);white-space:nowrap}
+.pr{flex:none;width:.42em;height:.42em;border-top:.14em solid var(--ambar);border-right:.14em solid var(--ambar);transform:rotate(45deg);margin:0 .1em 0 -.05em;display:inline-block}
+.tl{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:calc(var(--n) * 1ch)}
+.sale{display:inline-flex;align-items:center;gap:.45em;color:var(--menta)}
+.sale.no{color:var(--brasa)}
+.sale.si::before{content:"";width:.3em;height:.6em;border-right:.14em solid;border-bottom:.14em solid;transform:rotate(45deg) translate(-.08em,-.08em);flex:none;margin:0 .12em}
+.s.on .orden:not([data-at]) .tl,.s.on .visto .tl{animation:teclea calc(var(--n) * 38ms) steps(var(--n)) var(--d,.7s) backwards}
+.s.on .orden:not([data-at]) .sale,.s.on .visto .sale{animation:contesta .4s var(--suave) calc(var(--d,.7s) + var(--n) * 38ms + .3s) backwards}
+@keyframes teclea{from{width:0}}
+@keyframes contesta{from{opacity:0;transform:translateY(8px)}}
+.bloque{display:inline-block;width:.6em;height:1.1em;background:var(--tinta);vertical-align:text-bottom;animation:parpadea 1.1s steps(2) infinite}
+@keyframes parpadea{50%{opacity:0}}
+
+/* ---------- portada: el recorrido entero ---------- */
+.s[data-ov="portada"] .texto{top:372px}
+.s[data-ov="portada"] .nodo{top:770px;width:300px;height:150px;padding:22px 26px}
+.s[data-ov="portada"] .nodo b{font-size:38px}
+
+/* ---------- pregunta ---------- */
+.s[data-ov="pregunta"] .pildora{position:absolute;top:400px;width:420px;justify-content:center;font-size:36px;padding:20px 10px}
+.s[data-ov="pregunta"] .nodo{left:420px;top:690px;width:760px;text-align:center}
+.s[data-ov="pregunta"] .nodo b{font-size:64px}
+
+/* ---------- cambio ---------- */
+.s[data-ov="cambio"][data-at="2"] .cede{opacity:.6}
+.s[data-ov="cambio"] .nodo{top:520px;width:540px}
+
+/* ---------- cifra: un nodo solo ---------- */
+.s[data-ov="cifra"] .uno{left:110px;top:350px;width:520px;height:620px;text-align:center;padding:0}
+.s[data-ov="cifra"] .uno b{font-size:520px;line-height:1;letter-spacing:-.05em;color:var(--corriente);text-shadow:0 0 70px color-mix(in srgb,var(--corriente) 55%,transparent);margin-top:-10px}
+.s[data-ov="cifra"] .uno small{font-size:36px;margin-top:-6px;color:var(--tinta)}
+.s[data-ov="cifra"] .deck{left:1150px;width:660px;padding:22px 32px}
+.s[data-ov="cifra"] .deck b{font-size:40px}
+.s[data-ov="cifra"] .flujo[data-at].visto,.s[data-ov="cifra"] .cable[data-at].visto{--d:.5s}
+
+/* ---------- bucle: cuatro nodos que se encienden en orden ---------- */
+.s[data-ov="bucle"] .nodo{top:330px;width:372px;height:290px;padding:26px 30px}
+.s[data-ov="bucle"] .nodo i{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:2px solid var(--tenue);font:400 30px var(--mono);color:var(--gris);margin-bottom:18px;transition:border-color .5s,color .5s}
+.s[data-ov="bucle"] .nodo small{font:400 30px/1.3 var(--f)}
+.s[data-ov="bucle"] .nodo[data-at]{opacity:1;transform:none;border-style:dashed;box-shadow:none;transition:border-color .5s,box-shadow .6s}
+.s[data-ov="bucle"] .nodo[data-at] b,.s[data-ov="bucle"] .nodo[data-at] small{opacity:0;transition:opacity .5s ease .15s}
+.s[data-ov="bucle"] .nodo.visto,.s[data-ov="bucle"] .nodo:not([data-at]){border-style:solid;border-color:var(--corriente);box-shadow:0 0 0 1px color-mix(in srgb,var(--corriente) 25%,transparent),0 0 56px color-mix(in srgb,var(--corriente) 30%,transparent)}
+.s[data-ov="bucle"] .nodo.visto b,.s[data-ov="bucle"] .nodo.visto small{opacity:1}
+.s[data-ov="bucle"] .nodo.visto i,.s[data-ov="bucle"] .nodo:not([data-at]) i{border-color:var(--corriente);color:var(--tinta)}
+.s[data-ov="bucle"] .vuelta{position:absolute;left:680px;top:768px;width:560px;text-align:center;font:400 32px var(--mono);color:var(--menta);background:var(--noche);border:2px solid var(--tenue);border-radius:999px;padding:12px 0;transition-delay:1s}
+
+/* ---------- código: el fichero y la terminal que lo comprueba ---------- */
+.fichero,.term{position:absolute;top:260px;border:2px solid var(--tenue);border-radius:18px;background:var(--term);overflow:hidden}
+.fichero{left:110px;width:900px}
+.term{left:1090px;width:720px;border-color:var(--corriente);box-shadow:0 0 56px color-mix(in srgb,var(--corriente) 26%,transparent)}
+.pestana{display:flex;align-items:center;gap:14px;height:66px;padding:0 28px;border-bottom:2px solid var(--tenue);background:var(--caja);font:400 28px var(--mono);color:var(--gris)}
+.pestana u{width:16px;height:16px;border-radius:50%;background:var(--tenue);text-decoration:none}
+.pestana u:last-of-type{margin-right:12px}
+pre{margin:0;padding:30px 36px 34px;font:400 30px/1.5 var(--mono);color:var(--tinta);white-space:pre-wrap}
+pre .c{color:var(--gris)}pre .a{color:var(--corriente)}pre .o{color:var(--ambar)}
+.term .l{display:flex;align-items:center;gap:20px;padding:0 36px;font:400 30px/1.5 var(--mono);white-space:nowrap}
+.term .l:first-of-type{padding-top:30px}
+.term .r{padding:0 36px 26px;font:400 30px/1.5 var(--mono)}
+.term .r:last-child{padding-bottom:34px}
+.term .sale{display:flex;align-items:flex-start}
+.term .sale.si::before{margin-top:.3em}
+.term .sale.no::before{content:"×";flex:none}
+
+/* ---------- frase: el pulso que no llega ---------- */
+blockquote{position:absolute;left:110px;top:150px;margin:0;font-size:128px;line-height:1.04;font-weight:900;letter-spacing:-.02em;max-width:1600px}
+.s[data-ov="frase"] .texto{top:470px}
+.s[data-ov="frase"] .nodo{top:700px;width:520px}
+.corte{position:absolute;left:928px;top:742px;width:64px;height:64px;border-radius:50%;border:3px solid var(--brasa);background:var(--noche);box-shadow:0 0 36px color-mix(in srgb,var(--brasa) 45%,transparent)}
+.corte::before,.corte::after{content:"";position:absolute;left:14px;right:14px;top:27px;height:4px;border-radius:2px;background:var(--brasa);transform:rotate(45deg)}
+.corte::after{transform:rotate(-45deg)}
+
+/* ---------- vivo: una ventana con su cabecera ---------- */
+.s[data-ov="vivo"] .fila{top:240px}
+.marco{position:absolute;left:110px;right:110px;top:370px;bottom:70px;border:2px solid var(--corriente);border-radius:18px;background:var(--term);overflow:hidden;box-shadow:0 0 56px color-mix(in srgb,var(--corriente) 26%,transparent)}
+.marco[data-at]{transform:scale(.97) translateY(14px)}
+.marco[data-at].visto{transform:none}
+.marco .pestana{position:absolute;left:0;right:0;top:0}
+.marco .pestana u:nth-of-type(1){background:var(--brasa)}.marco .pestana u:nth-of-type(2){background:var(--ambar)}.marco .pestana u:nth-of-type(3){background:var(--menta)}
+.marco iframe{position:absolute;left:0;top:66px;width:100%;height:calc(100% - 66px);border:0}
+.marco .planb{position:absolute;left:0;right:0;top:66px;bottom:0;display:grid;place-items:center;font:400 36px var(--mono);color:var(--gris)}
+.marco:not(.caido) .planb{display:none}
+.marco .estado{margin-left:auto;color:var(--ambar)}
+.marco.max{left:0;right:0;top:0;bottom:0;z-index:20;border-radius:0}
+
+/* ---------- cierre ---------- */
+.s[data-ov="cierre"] .nodo{top:120px}
+.s[data-ov="cierre"] h1{top:470px;font-size:240px}
+.s[data-ov="cierre"] h1[data-at]{transform:translateY(20px)}
+.s[data-ov="cierre"] h1.visto{transform:none}
+.s[data-ov="cierre"] .orden{top:820px}
+
+/* ---------- los dos cursores ---------- */
+.cur{position:absolute;left:0;top:0;z-index:6;pointer-events:none;translate:var(--x,1500px) var(--y,300px);transition:translate 1.3s var(--suave)}
+.cur>div{display:flex;align-items:flex-start;animation:flota 5s ease-in-out infinite}
+.cur.agente>div{animation-delay:-2.4s}
+.cur svg{width:40px;height:40px;flex:none;color:var(--c);filter:drop-shadow(0 0 10px var(--c))}
+.cur b{margin:24px 0 0 -4px;padding:6px 18px 8px;border-radius:999px;font:900 28px/1.1 var(--f);white-space:nowrap;background:var(--c);color:var(--noche);box-shadow:0 0 22px color-mix(in srgb,var(--c) 45%,transparent)}
+.cur.persona{--c:var(--ambar)}.cur.agente{--c:var(--violeta)}
+@keyframes flota{50%{transform:translate(8px,-10px)}}
+
+/* ---------- contador y notas ---------- */
+#hud{position:absolute;right:60px;bottom:22px;font:400 28px var(--mono);color:var(--gris);display:flex;gap:26px;z-index:5}
+#hud b{font-weight:400;color:var(--tinta)}
+body[data-ov="vivo"] #hud{display:none}
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:var(--term);color:var(--tinta);padding:20px 28px;font:20px/1.5 var(--f);display:none;border-top:4px solid var(--corriente);z-index:40}
+#notas.on{display:block}
+#notas h4{margin:0 0 8px;font:400 16px var(--mono);color:var(--gris)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .pistas .chispa,.flujo{display:none}
+}

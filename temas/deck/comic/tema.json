@@ -1,0 +1,7 @@
+{
+  "titulo": "Cómic",
+  "idea": "Cada slide es una página de tebeo, y lo que aún no ha pasado está dibujado a lápiz hasta que su clic lo entinta.",
+  "origen": "Portado del deck «Cómic» de una charla",
+  "cuando": "Para charlas que cuentan una historia con un antes y un después, con humor y ante un público que viene a pasarlo bien. No para una sala que espera sobriedad, ni para slides con mucho dato o mucho código.",
+  "fuentes": ["Bangers", "Comic Neue", "JetBrains Mono"]
+}

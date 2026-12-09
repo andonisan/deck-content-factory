@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El guion manda · tema Reescribe</title>
+<link rel="stylesheet" href="reescribe.css">
+</head>
+<body>
+<div id="escena">
+
+<!-- Cada slide: una hoja (.papel, lo escrito) y una pantalla (.term, lo que se ejecuta). -->
+
+<section class="s" data-ov="portada">
+  <div class="cara papel">
+    <span class="sello">escrito</span>
+    <h1>El <span class="tachado">deck<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 58 C30 50 60 62 100 50"/></svg><span class="mano encima">guion</span></span><span class="sitio">manda.</span></h1>
+    <p>Una charla se escribe<br>en un sitio</p>
+  </div>
+  <div class="cara term">
+    <div class="barra"><span>deck</span><span class="piloto">se ejecuta</span></div>
+    <div class="cuerpo">
+      <span class="ln"><span class="g">$</span> abrir charla</span>
+      <span class="ln grande">El guion manda.</span>
+      <span class="ln grande am">y se enseña<br>en otro.<span class="cursor"></span></span>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-ov="pregunta">
+  <div class="hoja pasa">
+    <div class="cara papel">
+      <span class="sello">escrito</span>
+      <h2>¿Dónde está el texto<br>de tu última charla?</h2>
+      <p class="campo">Está en: <i></i></p>
+    </div>
+    <div class="cara term" data-at="1">
+      <div class="barra"><span>tu última charla</span><span class="piloto">se ejecuta</span></div>
+      <div class="cuerpo">
+        <span class="ln" style="--i:0"><span class="g">$</span> buscar "el texto"</span>
+        <span class="ln sitio" style="--i:2">las notas del deck</span>
+        <span class="ln sitio" style="--i:3">un documento aparte</span>
+        <span class="ln sitio" style="--i:4">tu cabeza</span>
+        <span class="ln fin" style="--i:6">3 sitios. <span class="ko">Los tres dicen cosas distintas.</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-ov="cambio">
+  <h2 class="rotulo">Antes y después</h2>
+  <div class="hueco" style="left:130px"></div><div class="hueco" style="left:990px"></div>
+  <div class="cara papel" data-at="1">
+    <span class="sello">escrito</span>
+    <h3>Lo de siempre</h3>
+    <ol>
+      <li><i>1</i>El texto, en las notas de cada slide</li>
+      <li><i>2</i><span>Cambias una <span class="tachado sub">frase<svg class="trazo" viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M0 5 Q12 0 25 5 T50 5 T75 5 T100 5"/></svg></span> al ensayar</span></li>
+      <li><i>3</i><span>La nota se queda <span class="tachado cerco">vieja<svg class="trazo" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M8 50 C8 8 92 4 94 48 C96 96 10 98 6 54 C4 30 30 10 60 8"/></svg></span></span><span class="mano nota">dos decks: ×2</span></li>
+    </ol>
+  </div>
+  <div class="cara term" data-at="2">
+    <div class="barra"><span>charla</span><span class="piloto">se ejecuta</span></div>
+    <div class="cuerpo">
+      <h3 class="ln" style="--i:0"><span class="g">$</span> la mejora</h3>
+      <ol>
+        <li class="ln" style="--i:1"><i>1</i>El texto,<br>en un guion</li>
+        <li class="ln" style="--i:2"><i>2</i>El deck<br>solo dibuja</li>
+        <li class="ln" style="--i:3"><i>3</i><span>Una orden los pone<br>de acuerdo <span class="ok">✓</span></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-ov="cifra">
+  <div class="hoja">
+    <div class="cara papel">
+      <span class="sello">escrito</span>
+      <h2>¿Cuántos sitios tocas<br>para cambiar una frase?</h2>
+      <span class="tres">3<svg class="trazo" data-at="1" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M2 78 C30 60 62 48 98 22"/></svg></span>
+      <span class="mano uno" data-at="1">1</span>
+      <span class="mano cual" data-at="1">el guion</span>
+    </div>
+    <div class="cara term tira" data-at="1">
+      <span class="ln" style="--i:1"><span class="g">$</span> sync&nbsp; <span class="ok">✓</span> los decks se ponen al día solos</span>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-ov="bucle">
+  <div class="hoja">
+    <div class="cara papel">
+      <span class="sello">se ejecuta</span>
+      <h2>Un bucle de cuatro pasos</h2>
+      <ol>
+        <li class="f1"><i class="caja"><svg viewBox="0 0 66 66"><path pathLength="1" d="M8 36 L26 54 L60 8"/></svg></i><b>Escribir</b><span>El guion, en Markdown</span></li>
+        <li class="f2" data-at="1"><i class="caja"><svg viewBox="0 0 66 66"><path pathLength="1" d="M8 36 L26 54 L60 8"/></svg></i><b>Sincronizar</b><span>El guion pasa a las notas de cada deck</span></li>
+        <li class="f3" data-at="2"><i class="caja"><svg viewBox="0 0 66 66"><path pathLength="1" d="M8 36 L26 54 L60 8"/></svg></i><b>Revisar</b><span>Puntuar, tachar, cambiar y comentar la slide</span></li>
+        <li class="f4" data-at="3"><i class="caja"></i><b>La ronda</b><span>Lo anotado sale junto, y se aplica</span></li>
+      </ol>
+      <div class="vuelta" data-at="3">
+        <svg class="trazo" viewBox="0 0 150 640"><path pathLength="1" d="M10 590 C150 560 160 120 20 60"/><path pathLength="1" d="M52 34 L18 60 L58 84"/></svg>
+        <span class="mano">y vuelta a empezar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-ov="codigo">
+  <h2 class="rotulo">Así se escribe una slide</h2>
+  <div class="cara papel">
+    <span class="sello">escrito</span>
+<pre><b>### 2. Una idea</b> <span class="c">&lt;!-- ov=idea --&gt;</span>
+<span class="mano">el título, con su nombre</span>
+Lo que dices al entrar. [clic]
+
+<b>**El remate**</b>  <span class="mano">una por cada clic</span>
+
+Lo que dices en el segundo paso.</pre>
+  </div>
+  <div class="cara term" data-at="1">
+    <div class="barra"><span>mi-charla</span><span class="piloto">se ejecuta</span></div>
+    <div class="cuerpo">
+      <span class="ln" style="--i:0"><span class="g">$</span> factory check mi-charla</span>
+      <span class="ln ok" style="--i:2">✓ Al día: 3 slides, 4 pasos</span>
+      <span class="ln sep"></span>
+      <span class="ln" style="--i:4"><span class="g">$</span> factory check mi-charla</span>
+      <span class="ln ko" style="--i:6">✗ «Una idea»: el guion tiene</span>
+      <span class="ln ko" style="--i:6">&nbsp; 2 pasos y el diseño 1</span>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-ov="frase">
+  <div class="cara papel">
+    <span class="sello">escrito</span>
+    <p>La frase que más se oye<br>la víspera de una charla:</p>
+    <blockquote>«Luego lo cambio<br>en las slides.»</blockquote>
+    <svg class="trazo" viewBox="0 0 1060 60"><path pathLength="1" d="M6 30 C200 6 420 52 640 26 S960 16 1054 34"/></svg>
+    <p class="remate">Y no se cambia.</p>
+  </div>
+  <div class="cara term">
+    <div class="cuerpo"><span><span class="g">$</span><span class="cursor"></span></span><span class="piloto parado">no se ejecuta</span></div>
+  </div>
+</section>
+
+<section class="s" data-ov="vivo">
+  <div class="hoja pasa">
+    <div class="cara papel">
+      <span class="sello">escrito</span>
+      <h2>Algo vivo,<br>dentro de la slide</h2>
+      <p>Una terminal, una página, una aplicación.</p>
+      <span class="mano">con su plan B</span>
+    </div>
+    <div class="cara term marco app" data-at="1" data-src="../vivo.html?fondo=0c111b&amp;tinta=dfe7f1&amp;acento=f4b359">
+      <div class="planb">Plan B: aquí iría una página contando segundos</div>
+      <div class="barra"><span>dentro de la slide</span><span class="piloto vivo"><span class="si">en vivo</span><span class="no">plan B</span></span></div>
+      <span class="estado"></span>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-ov="cierre">
+  <div class="cara papel">
+    <span class="sello">escrito</span>
+    <p>El texto,<br>en un sitio.</p>
+    <span class="mano gracias" data-at="1">Gracias.</span>
+  </div>
+  <div class="cara term otro">
+    <div class="barra"><span>deck</span><span class="piloto">se ejecuta</span></div>
+    <div class="cuerpo">
+      <span class="ln">El dibujo,</span>
+      <span class="ln">en otro.</span>
+      <span class="ln" data-at="1"><span class="g">$</span> ¿preguntas?<span class="cursor"></span></span>
+    </div>
+  </div>
+  <div class="cara term tira">
+    <span class="ln"><span class="g">$</span> check&nbsp; <span class="ok">✓</span> una orden comprueba que cuentan lo mismo</span>
+  </div>
+</section>
+
+  <div id="hud">pág. <span data-hud="slide"></span></div>
+</div>
+<aside id="notas"></aside>
+
+<script>
+/*GUION:inicio — lo escribe scripts/sync-deck.mjs desde guion-slides.md. No editar a mano.*/
+const CHAPTERS = [];
+const STEPS = [];
+/*GUION:fin*/
+</script>
+<script src="../motor.js"></script>
+</body>
+</html>

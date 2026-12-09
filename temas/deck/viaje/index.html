@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El guion manda · tema Viaje</title>
+<link rel="stylesheet" href="viaje.css">
+</head>
+<body>
+<div id="escena">
+
+<svg class="pistas" viewBox="0 0 1920 1080" aria-hidden="true">
+  <path d="M0 64 H520 l60 60 H900"/><circle cx="900" cy="124" r="7"/>
+  <path d="M1920 250 H1700 l-70 -70 H1330"/><circle cx="1330" cy="180" r="7"/>
+  <path d="M1240 0 V40 l50 50 H1560"/><circle cx="1560" cy="90" r="7"/>
+  <path d="M0 1010 H380 l50 -50 H760"/><circle cx="760" cy="960" r="7"/>
+  <path d="M1920 1030 H1480 l-50 -50 H1060"/><circle cx="1060" cy="980" r="7"/>
+  <path d="M0 620 H40 l30 30 V900"/><circle cx="70" cy="900" r="7"/>
+  <path d="M1920 560 H1880 l-30 30 V820"/><circle cx="1850" cy="820" r="7"/>
+  <path d="M300 1080 V1050 l40 -40 H560"/><circle cx="560" cy="1010" r="7"/>
+  <path class="chispa" d="M0 64 H520 l60 60 H900"/>
+  <path class="chispa" d="M1920 1030 H1480 l-50 -50 H1060"/>
+  <path class="chispa" d="M1920 250 H1700 l-70 -70 H1330"/>
+  <path class="chispa" d="M0 1010 H380 l50 -50 H760"/>
+</svg>
+
+<section class="s" data-ov="portada">
+  <h1>El guion manda.</h1>
+  <p class="texto">Una charla se escribe en un sitio y se enseña en otro.</p>
+  <svg class="cables"><path class="cable" pathLength="1" style="--d:.6s" d="M260 845 H1660"/><path class="flujo" style="--d:.6s" d="M260 845 H1660"/></svg>
+  <div class="nodo corriente" style="left:110px"><b>Escribir</b><small>en un sitio</small></div>
+  <div class="nodo" style="left:460px"><b>Sincronizar</b><small>a las notas</small></div>
+  <div class="nodo" style="left:810px"><b>Revisar</b><small>sobre la slide</small></div>
+  <div class="nodo" style="left:1160px"><b>La ronda</b><small>se aplica</small></div>
+  <div class="nodo corriente" style="left:1510px"><b>Enseñar</b><small>en otro</small></div>
+</section>
+
+<section class="s" data-ov="pregunta">
+  <h2>¿Dónde está el texto de tu última charla?</h2>
+  <svg class="cables">
+    <path class="cable" pathLength="1" data-at="1" style="--d:.4s" d="M320 486 V590 H640 V690"/><path class="flujo b" data-at="1" style="--d:.4s" d="M320 486 V590 H640 V690"/>
+    <path class="cable" pathLength="1" data-at="1" style="--d:.6s" d="M800 486 V690"/><path class="flujo b" data-at="1" style="--d:.6s" d="M800 486 V690"/>
+    <path class="cable" pathLength="1" data-at="1" style="--d:.8s" d="M1280 486 V590 H960 V690"/><path class="flujo b" data-at="1" style="--d:.8s" d="M1280 486 V590 H960 V690"/>
+  </svg>
+  <span class="pildora" data-at="1" style="left:110px">las notas del deck</span>
+  <span class="pildora" data-at="1" style="left:590px">un documento aparte</span>
+  <span class="pildora" data-at="1" style="left:1070px">tu cabeza</span>
+  <div class="nodo brasa" data-at="1" style="--d:1.2s"><b>Tres sitios</b><small>y los tres dicen cosas distintas</small></div>
+</section>
+
+<section class="s" data-ov="cambio">
+  <h2>Antes y después</h2>
+  <div class="letrero cede" data-at="1" style="top:236px">lo de siempre</div>
+  <div class="fila cede" data-at="1" style="top:290px"><span class="pildora">el texto, en las notas de cada slide</span><span class="pildora">cambias una frase al ensayar</span><span class="pildora">la nota se queda vieja</span></div>
+  <div class="letrero menta" data-at="2" style="top:452px">la mejora</div>
+  <svg class="cables"><path class="cable" pathLength="1" data-at="2" style="--d:.5s" d="M650 600 H1010"/><path class="flujo" data-at="2" style="--d:.5s" d="M650 600 H1010"/></svg>
+  <div class="nodo corriente" data-at="2" style="left:110px"><b>El guion</b><small>el texto vive aquí</small></div>
+  <div class="nodo corriente" data-at="2" style="left:1010px;--d:1.2s"><b>El deck</b><small>solo dibuja</small></div>
+  <div class="orden" data-at="2" style="top:800px;--d:2s"><i class="pr"></i><span class="tl" style="--n:23">factory sync mi-charla</span><span class="sale si" style="--n:23">guion y notas, de acuerdo</span></div>
+</section>
+
+<section class="s" data-ov="cifra">
+  <h2>¿Cuántos sitios tocas para cambiar una frase?</h2>
+  <svg class="cables">
+    <path class="cable" pathLength="1" data-at="1" d="M630 660 H890 V470 H1150"/><path class="flujo m" data-at="1" d="M630 660 H890 V470 H1150"/>
+    <path class="cable" pathLength="1" data-at="1" d="M630 660 H1150"/><path class="flujo m" data-at="1" d="M630 660 H1150"/>
+    <path class="cable" pathLength="1" data-at="1" d="M630 660 H890 V850 H1150"/><path class="flujo m" data-at="1" d="M630 660 H890 V850 H1150"/>
+  </svg>
+  <div class="nodo corriente uno" data-at="1"><b>1</b><small>el guion</small></div>
+  <div class="nodo menta deck" data-at="1" style="top:400px;--d:1.3s"><b>un deck</b><small>se pone al día solo</small></div>
+  <div class="nodo menta deck" data-at="1" style="top:590px;--d:1.5s"><b>otro deck</b><small>se pone al día solo</small></div>
+  <div class="nodo menta deck" data-at="1" style="top:780px;--d:1.7s"><b>y los que haya</b><small>se ponen al día solos</small></div>
+</section>
+
+<section class="s" data-ov="bucle">
+  <h2>Un bucle de cuatro pasos</h2>
+  <svg class="cables">
+    <path class="cable" pathLength="1" data-at="1" style="--d:0s" d="M482 475 H552"/><path class="flujo" data-at="1" style="--d:0s" d="M482 475 H552"/>
+    <path class="cable" pathLength="1" data-at="2" style="--d:0s" d="M924 475 H994"/><path class="flujo" data-at="2" style="--d:0s" d="M924 475 H994"/>
+    <path class="cable" pathLength="1" data-at="3" style="--d:0s" d="M1366 475 H1436"/><path class="flujo" data-at="3" style="--d:0s" d="M1366 475 H1436"/>
+    <path class="cable" pathLength="1" data-at="3" style="--d:.7s" d="M1622 620 V800 H296 V620"/><path class="flujo m" data-at="3" style="--d:.7s" d="M1622 620 V800 H296 V620"/>
+  </svg>
+  <div class="nodo" style="left:110px"><i>1</i><b>Escribir</b><small>El guion, en Markdown</small></div>
+  <div class="nodo" data-at="1" style="left:552px"><i>2</i><b>Sincronizar</b><small>El guion pasa a las notas de cada deck</small></div>
+  <div class="nodo" data-at="2" style="left:994px"><i>3</i><b>Revisar</b><small>Puntuar, tachar, cambiar y comentar</small></div>
+  <div class="nodo" data-at="3" style="left:1436px"><i>4</i><b>La ronda</b><small>Lo anotado sale junto, y se aplica</small></div>
+  <div class="vuelta" data-at="3">y se vuelve a empezar</div>
+</section>
+
+<section class="s" data-ov="codigo">
+  <h2>Así se escribe una slide</h2>
+  <svg class="cables"><path class="cable" pathLength="1" data-at="1" style="--d:0s" d="M1010 480 H1090"/><path class="flujo" data-at="1" style="--d:0s" d="M1010 480 H1090"/></svg>
+  <div class="fichero">
+    <div class="pestana"><u></u><u></u><u></u>guion-slides.md</div>
+<pre><span class="a">### 2. Una idea</span> <span class="c">&lt;!-- ov=idea --&gt;</span>
+
+Lo que dices al entrar. <span class="o">[clic]</span>
+
+<span class="a">**El remate**</span>
+
+Lo que dices en el segundo paso.</pre>
+  </div>
+  <div class="term" data-at="1">
+    <div class="pestana"><u></u><u></u><u></u>terminal</div>
+    <div class="l" style="--d:.6s"><i class="pr"></i><span class="tl" style="--n:23">factory check mi-charla</span></div>
+    <div class="r"><span class="sale si" style="--d:.6s;--n:23">Al día: 3 slides, 4 pasos</span></div>
+    <div class="l" style="--d:2.6s"><i class="pr"></i><span class="tl" style="--n:23">factory check mi-charla</span></div>
+    <div class="r"><span class="sale no" style="--d:2.6s;--n:23">«Una idea»: el guion tiene<br>2 pasos y el diseño 1</span></div>
+  </div>
+</section>
+
+<section class="s" data-ov="frase">
+  <blockquote>«Luego lo cambio en las slides.»</blockquote>
+  <p class="texto">La frase que más se oye la víspera de una charla.</p>
+  <svg class="cables">
+    <path class="cable" pathLength="1" style="--d:.5s" d="M630 774 H928"/><path class="flujo a" style="--d:.5s" d="M630 774 H928"/>
+    <path class="cable roto" d="M992 774 H1290"/>
+  </svg>
+  <div class="nodo ambar" style="left:110px"><b>La frase nueva</b><small>dicha en el ensayo</small></div>
+  <i class="corte"></i>
+  <div class="nodo apagado" style="left:1290px"><b>Las slides</b><small>y no se cambia</small></div>
+</section>
+
+<section class="s" data-ov="vivo">
+  <h2>Algo vivo, dentro de la slide</h2>
+  <div class="fila"><span class="pildora">una terminal</span><span class="pildora">una página</span><span class="pildora">una aplicación</span></div>
+  <div class="marco app" data-at="1" data-src="../vivo.html?fondo=070b16&amp;tinta=f4f6fb&amp;acento=3d8bff">
+    <div class="pestana"><u></u><u></u><u></u>una página de verdad, contando<span class="estado"></span></div>
+    <div class="planb">Plan B: aquí iría una página contando segundos</div>
+  </div>
+</section>
+
+<section class="s" data-ov="cierre">
+  <svg class="cables">
+    <path class="cable" pathLength="1" style="--d:.4s" d="M570 196 H680"/><path class="flujo" style="--d:.4s" d="M570 196 H680"/>
+    <path class="cable" pathLength="1" style="--d:.8s" d="M1140 196 H1250"/><path class="flujo m" style="--d:.8s" d="M1140 196 H1250"/>
+  </svg>
+  <div class="nodo corriente" style="left:110px;width:460px"><b>El texto</b><small>en un sitio</small></div>
+  <div class="nodo corriente" style="left:680px;width:460px"><b>El dibujo</b><small>en otro</small></div>
+  <div class="nodo menta" style="left:1250px;width:560px"><b>Una orden</b><small>comprueba que cuentan lo mismo</small></div>
+  <h1 data-at="1">Gracias.</h1>
+  <div class="orden" data-at="1" style="--d:.6s"><i class="pr"></i><span class="tl" style="--n:10">preguntas</span><i class="bloque"></i></div>
+</section>
+
+  <div class="cur persona" aria-hidden="true"><div><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 2l7 19 2.6-7.4L20 11z"/></svg><b>persona</b></div></div>
+  <div class="cur agente" aria-hidden="true"><div><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 2l7 19 2.6-7.4L20 11z"/></svg><b>agente</b></div></div>
+  <div id="hud"><span>slide <b data-hud="slide"></b></span><b data-hud="tiempo"></b></div>
+</div>
+<aside id="notas"></aside>
+
+<script src="viaje.js"></script>
+<script>
+/*GUION:inicio — lo escribe scripts/sync-deck.mjs desde guion-slides.md. No editar a mano.*/
+const CHAPTERS = [{"long":"Apertura","min":0,"short":"Apertura"},{"long":"El problema","min":2,"short":"El problema"},{"long":"El bucle","min":3,"short":"El bucle"},{"long":"Cierre","min":1,"short":"Cierre"}];
+const STEPS = [{"ov":"portada","at":0,"t":"Portada","n":"<p>Portada. El título y de qué va: una charla se escribe en un sitio y se enseña en otro.</p>","ch":-1},{"ov":"pregunta","at":0,"t":"¿Dónde está el texto?","n":"<p>Una pregunta a la sala. El texto de vuestra última charla, lo que ibais a decir en cada slide, ¿dónde está ahora? <b>[clic]</b></p>","ch":1},{"ov":"pregunta","at":1,"t":"¿Dónde está el texto? · En tres sitios","n":"<p>En las notas del deck, en un documento aparte y en vuestra cabeza. Y los tres dicen cosas distintas.</p>","ch":1},{"ov":"cambio","at":0,"t":"Antes y después","n":"<p>Así se prepara casi siempre una charla. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":1,"t":"Antes y después · Lo de siempre","n":"<p>Se escribe en las notas de cada slide. Se ensaya, se cambia de palabra una frase, y la nota se queda vieja. Con dos versiones del deck, se queda vieja dos veces. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":2,"t":"Antes y después · La mejora","n":"<p>El texto vive en un guion, en un fichero. El deck solo dibuja. Una orden lleva el guion a las notas, y otra falla si el dibujo y el guion no cuentan los mismos pasos.</p>","ch":1},{"ov":"cifra","at":0,"t":"Una cifra","n":"<p>¿Cuántos sitios hay que tocar para cambiar una frase? <b>[clic]</b></p>","ch":1},{"ov":"cifra","at":1,"t":"Una cifra · Uno","n":"<p>Uno. El guion. Los decks que haya se ponen al día solos.</p>","ch":1},{"ov":"bucle","at":0,"t":"Cuatro pasos","n":"<p>El trabajo es un bucle de cuatro pasos. Primero, escribir: el guion, en Markdown. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":1,"t":"Cuatro pasos · Sincronizar","n":"<p>Segundo: sincronizar. El guion pasa a las notas de cada deck. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":2,"t":"Cuatro pasos · Revisar","n":"<p>Tercero: revisar. Se abre el deck con un panel encima y se puntúa cada slide, se tacha, se cambia, se comenta. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":3,"t":"Cuatro pasos · La ronda","n":"<p>Cuarto: la ronda. Todo lo anotado sale junto, como datos, y quien lo recibe lo aplica. Y se vuelve a empezar.</p>","ch":2},{"ov":"codigo","at":0,"t":"Así se escribe","n":"<p>Esto es una slide en el guion: un título con su nombre, lo que se dice, y una línea en negrita por cada clic. <b>[clic]</b></p>","ch":2},{"ov":"codigo","at":1,"t":"Así se escribe · Y se comprueba","n":"<p>Y esto es lo que la comprueba. Si el guion dice tres pasos y el dibujo tiene dos, falla, y dice cuál.</p>","ch":2},{"ov":"frase","at":0,"t":"La frase","n":"<p>La frase que más se oye la víspera de una charla: «luego lo cambio en las slides». Y no se cambia.</p>","ch":2},{"ov":"vivo","at":0,"t":"En vivo","n":"<p>Una slide puede llevar dentro algo vivo: una terminal, una página, una aplicación. <b>[clic]</b></p>","ch":2},{"ov":"vivo","at":1,"t":"En vivo · Con su plan B","n":"<p>Aquí hay una página de verdad, contando. Si lo de dentro no responde, la slide enseña su plan B y la charla sigue.</p>","ch":2},{"ov":"cierre","at":0,"t":"Para llevar","n":"<p>Tres cosas para llevar. El texto, en un sitio. El dibujo, en otro. Y una orden que comprueba que cuentan lo mismo. <b>[clic]</b></p>","ch":3},{"ov":"cierre","at":1,"t":"Para llevar · Gracias","n":"<p>Gracias. Preguntas.</p>","ch":3}];
+/*GUION:fin*/
+</script>
+<script src="../motor.js"></script>
+</body>
+</html>
