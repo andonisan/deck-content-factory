@@ -9,7 +9,7 @@
    trama de puntos. La idea que lo sostiene: lo que todavía no ha pasado está dibujado a lápiz
    (un recuadro gris con su aspa de boceto) y se entinta cuando llega su clic.
    - .v es una viñeta. Su color va en --fill y lo pinta ::before, que es lo que se «entinta».
-   - Un [data-at] puede ser una viñeta o un grupo de viñetas (una tira): a lápiz hasta su clic. */
+   - Un [data-at]:not(.s) puede ser una viñeta o un grupo de viñetas (una tira): a lápiz hasta su clic. */
 @font-face{font-family:Bangers;font-weight:400;src:url(../assets/bangers-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:ComicNeue;font-weight:700;src:url(../assets/comic-neue-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:Mono;font-weight:400;src:url(../assets/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
@@ -41,15 +41,15 @@ svg.defs{position:absolute;width:0;height:0}
 .noche{--fill:var(--tinta)}
 
 /* A lápiz: recuadro gris tembloroso con el aspa del boceto, sin nada dentro todavía */
-.v[data-at]:not(.visto),[data-at]:not(.visto) .v{border-color:var(--lapiz);border-width:4px;filter:url(#lapiz);
+.v[data-at]:not(.s):not(.visto),[data-at]:not(.s):not(.visto) .v{border-color:var(--lapiz);border-width:4px;filter:url(#lapiz);
   background:linear-gradient(to top right,transparent calc(50% - 2px),var(--lapiz) calc(50% - 1px),var(--lapiz) calc(50% + 1px),transparent calc(50% + 2px)),
              linear-gradient(to bottom right,transparent calc(50% - 2px),var(--lapiz) calc(50% - 1px),var(--lapiz) calc(50% + 1px),transparent calc(50% + 2px))}
-.v[data-at]:not(.visto)::before,[data-at]:not(.visto) .v::before{clip-path:circle(0% at 0 0);transition:none}
-[data-at]:not(.visto)>:not(.v):not(.estallido),[data-at]:not(.visto) .v>*{opacity:0;transition:none}
+.v[data-at]:not(.s):not(.visto)::before,[data-at]:not(.s):not(.visto) .v::before{clip-path:circle(0% at 0 0);transition:none}
+[data-at]:not(.s):not(.visto)>:not(.v):not(.estallido),[data-at]:not(.s):not(.visto) .v>*{opacity:0;transition:none}
 /* Las viñetas de una tira se entintan una detrás de otra */
-[data-at] .v:nth-of-type(2)::before{transition-delay:.18s}[data-at] .v:nth-of-type(2)>*{transition-delay:.48s}
-[data-at] .v:nth-of-type(3)::before{transition-delay:.36s}[data-at] .v:nth-of-type(3)>*{transition-delay:.66s}
-[data-at]:not(.visto) .v::before,[data-at]:not(.visto) .v>*{transition-delay:0s}
+[data-at]:not(.s) .v:nth-of-type(2)::before{transition-delay:.18s}[data-at]:not(.s) .v:nth-of-type(2)>*{transition-delay:.48s}
+[data-at]:not(.s) .v:nth-of-type(3)::before{transition-delay:.36s}[data-at]:not(.s) .v:nth-of-type(3)>*{transition-delay:.66s}
+[data-at]:not(.s):not(.visto) .v::before,[data-at]:not(.s):not(.visto) .v>*{transition-delay:0s}
 
 /* Rotulación */
 .cartela{position:absolute;background:var(--amarillo);border:5px solid var(--tinta);padding:12px 24px;font-size:34px;line-height:1.2;text-transform:uppercase;box-shadow:7px 7px 0 var(--tinta);z-index:2}
@@ -64,9 +64,9 @@ svg.defs{position:absolute;width:0;height:0}
 .estallido{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .estallido polygon{fill:var(--amarillo);stroke:var(--tinta);stroke-width:8;stroke-linejoin:miter;vector-effect:non-scaling-stroke;transition:fill .5s,stroke .25s}
 .estallido .sombra{fill:var(--tinta);stroke:var(--tinta)}
-[data-at]:not(.visto)>.estallido polygon{fill:transparent;stroke:var(--lapiz);stroke-width:4;transition:none}
-[data-at]:not(.visto)>.estallido{filter:url(#lapiz)}
-[data-at]:not(.visto)>.estallido .sombra{opacity:0}
+[data-at]:not(.s):not(.visto)>.estallido polygon{fill:transparent;stroke:var(--lapiz);stroke-width:4;transition:none}
+[data-at]:not(.s):not(.visto)>.estallido{filter:url(#lapiz)}
+[data-at]:not(.s):not(.visto)>.estallido .sombra{opacity:0}
 .pj{position:absolute;overflow:visible}
 
 /* 1 · Portada: la cubierta */
@@ -138,7 +138,7 @@ pre{font:400 31px/1.5 var(--mono);margin:0;white-space:pre-wrap;text-transform:n
 .vivo .c1{left:36px;top:30px;font:400 60px/1 var(--tit);letter-spacing:.03em;transform:rotate(-1.5deg)}
 .vivo .boc{right:60px;top:36px;font-size:38px;--cola:160px;transition:opacity .35s .5s}
 .marco{position:absolute!important;left:330px;right:330px;top:190px;bottom:110px;border-width:16px;border-radius:44px;--fill:var(--papel);overflow:hidden;box-shadow:16px 16px 0 var(--tinta)}
-.marco[data-at]:not(.visto){box-shadow:none;border-width:4px}
+.marco[data-at]:not(.s):not(.visto){box-shadow:none;border-width:4px}
 .marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .marco .planb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:60px;font-size:48px;text-transform:uppercase}
 .marco:not(.caido) .planb{display:none}

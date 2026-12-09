@@ -82,8 +82,8 @@ svg.cables{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible
 .s[data-ov="portada"] .nodo b{font-size:38px}
 
 /* ---------- pregunta ---------- */
-.s[data-ov="pregunta"] .pildora{position:absolute;top:400px;width:420px;justify-content:center;font-size:36px;padding:20px 10px}
-.s[data-ov="pregunta"] .nodo{left:420px;top:690px;width:760px;text-align:center}
+.s[data-ov="pregunta"] .pildora{position:absolute;top:400px;width:540px;justify-content:center;font-size:36px;padding:20px 10px}
+.s[data-ov="pregunta"] .nodo{left:580px;top:690px;width:760px;text-align:center}
 .s[data-ov="pregunta"] .nodo b{font-size:64px}
 
 /* ---------- cambio ---------- */
@@ -110,21 +110,21 @@ svg.cables{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible
 .s[data-ov="bucle"] .vuelta{position:absolute;left:680px;top:768px;width:560px;text-align:center;font:400 32px var(--mono);color:var(--menta);background:var(--noche);border:2px solid var(--tenue);border-radius:999px;padding:12px 0;transition-delay:1s}
 
 /* ---------- código: el fichero y la terminal que lo comprueba ---------- */
-.fichero,.term{position:absolute;top:260px;border:2px solid var(--tenue);border-radius:18px;background:var(--term);overflow:hidden}
+.fichero,.term{position:absolute;top:270px;border:2px solid var(--tenue);border-radius:18px;background:var(--term);overflow:hidden}
 .fichero{left:110px;width:900px}
 .term{left:1090px;width:720px;border-color:var(--corriente);box-shadow:0 0 56px color-mix(in srgb,var(--corriente) 26%,transparent)}
 .pestana{display:flex;align-items:center;gap:14px;height:66px;padding:0 28px;border-bottom:2px solid var(--tenue);background:var(--caja);font:400 28px var(--mono);color:var(--gris)}
 .pestana u{width:16px;height:16px;border-radius:50%;background:var(--tenue);text-decoration:none}
 .pestana u:last-of-type{margin-right:12px}
-pre{margin:0;padding:30px 36px 34px;font:400 30px/1.5 var(--mono);color:var(--tinta);white-space:pre-wrap}
+pre{margin:0;padding:30px 36px 34px;font:400 34px/1.5 var(--mono);font-variant-ligatures:none;color:var(--tinta);white-space:pre-wrap}
 pre .c{color:var(--gris)}pre .a{color:var(--corriente)}pre .o{color:var(--ambar)}
-.term .l{display:flex;align-items:center;gap:20px;padding:0 36px;font:400 30px/1.5 var(--mono);white-space:nowrap}
-.term .l:first-of-type{padding-top:30px}
-.term .r{padding:0 36px 26px;font:400 30px/1.5 var(--mono)}
+.term .l{display:flex;align-items:center;gap:20px;padding:0 36px;font:400 34px/1.5 var(--mono);white-space:nowrap}
+.term .pestana+.l{padding-top:28px}
+.term .r{padding:0 36px 30px;font:400 34px/1.5 var(--mono)}
 .term .r:last-child{padding-bottom:34px}
 .term .sale{display:flex;align-items:flex-start}
 .term .sale.si::before{margin-top:.3em}
-.term .sale.no::before{content:"×";flex:none}
+.term .sale.no::before{content:"×";flex:none;font-size:1.3em;line-height:1.15}
 
 /* ---------- frase: el pulso que no llega ---------- */
 blockquote{position:absolute;left:110px;top:150px;margin:0;font-size:128px;line-height:1.04;font-weight:900;letter-spacing:-.02em;max-width:1600px}

@@ -1,0 +1,7 @@
+{
+  "titulo": "Lazo",
+  "idea": "Una sola cinta en ∞ y una cámara: cada slide es un encuadre de la misma figura, y el contenido cuelga de la cinta.",
+  "origen": "Portado del deck «Lazo» de una charla",
+  "cuando": "Para una charla que cuenta un recorrido o un ciclo, con pocas palabras por slide. No encaja con slides densas, tablas o mucho código: la cinta se come sitio.",
+  "fuentes": ["Unbounded", "Outfit", "JetBrains Mono"]
+}

@@ -8,7 +8,7 @@
 /* Tema «museo»: la charla es la visita a un museo. Cada slide es una sala (pared, zócalo y suelo);
    lo que se deja atrás se expone como una pieza, con su cartela, y lo que lo sustituye llega con
    un sello de «RETIRADA» o como la pieza nueva. El movimiento es uno: se enciende la luz. */
-@font-face{font-family:Serif;font-weight:400;src:url(../assets/dm-serif-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Museo Serif";font-weight:400;src:url(../assets/dm-serif-display-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Outfit;font-weight:400;src:url(../assets/outfit-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Outfit;font-weight:900;src:url(../assets/outfit-latin-900-normal.woff2) format("woff2")}
 @font-face{font-family:Mono;font-weight:400;src:url(../assets/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
@@ -19,7 +19,7 @@
   --lacre:#ff4d5e;                                                      /* lacre: el sello y el cordón */
   --verde:#3ddc97;                                                      /* verde: lo que pasa la comprobación */
   --luz:rgba(255,236,190,.2);
-  --serif:Serif,Georgia,serif;--f:Outfit,system-ui,sans-serif;--mono:Mono,ui-monospace,monospace;
+  --serif:"Museo Serif",Georgia,serif;--f:Outfit,system-ui,sans-serif;--mono:Mono,ui-monospace,monospace;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--pared2);overflow:hidden}
@@ -29,11 +29,11 @@ html,body{margin:0;height:100%;background:var(--pared2);overflow:hidden}
 .s{position:absolute;inset:0;visibility:hidden;opacity:0}
 .s.on{visibility:visible;opacity:1;animation:sala .6s ease both}
 @keyframes sala{from{opacity:0;filter:brightness(.3)}}
-.s>*{position:absolute}
+.s>*,.s>div>.foco,.s>div>.lampara{position:absolute}
 
 /* El único movimiento: lo que llega con un clic se enciende, como bajo un foco. */
-[data-at]{opacity:0;filter:brightness(.15);transition:opacity .5s ease,filter .9s ease}
-[data-at].visto{opacity:1;filter:none}
+:not(.s)[data-at]{opacity:0;filter:brightness(.15);transition:opacity .5s ease,filter .9s ease}
+:not(.s)[data-at].visto{opacity:1;filter:none}
 
 /* ---------- lo común a todas las salas ---------- */
 .rotulo{left:110px;top:64px;margin:0;font:400 84px/1.05 var(--serif);color:var(--marfil);max-width:1700px}
@@ -76,6 +76,7 @@ html,body{margin:0;height:100%;background:var(--pared2);overflow:hidden}
 .cuadro{top:196px;width:800px;height:420px}
 .cuadro svg{position:absolute;inset:0;width:100%;height:100%}
 .ficha{top:664px;width:800px}
+.hueco0{top:196px;width:800px;height:420px;border:4px dashed rgba(244,239,226,.28)}
 .s[data-ov="cambio"] .vieja .lienzo{transition:filter .8s ease}
 .s[data-ov="cambio"][data-at="2"] .vieja .lienzo{filter:grayscale(1) brightness(.5)}
 .sello{left:250px;top:330px;font:900 92px/1 var(--f);letter-spacing:.04em;color:var(--lacre);border:10px solid var(--lacre);padding:14px 30px 16px;background:rgba(20,17,28,.82);rotate:-9deg}
@@ -130,7 +131,7 @@ pre{margin:0;font:400 30px/1.5 var(--mono);white-space:pre-wrap}
 .marco:not(.caido) .planb{display:none}
 .marco .estado{position:absolute;left:44px;bottom:38px;font:400 28px var(--mono);color:var(--laton3)}
 .movil{left:1380px;top:330px;width:430px}
-.cordon{left:40px;top:800px;width:1420px;height:240px;pointer-events:none}
+.cordon{left:-10px;top:756px;width:1420px;height:240px;pointer-events:none}
 
 /* ---------- 9 · cierre: la tienda y la salida ---------- */
 .balda{left:70px;top:700px;width:1190px;height:26px;background:linear-gradient(#6b5d82,#3a3149);box-shadow:0 14px 20px rgba(0,0,0,.5)}
@@ -149,7 +150,7 @@ pre{margin:0;font:400 30px/1.5 var(--mono);white-space:pre-wrap}
 
 @media (prefers-reduced-motion:reduce){
   .s.on{animation:none}
-  [data-at],.sello[data-at],.s[data-ov="cambio"] .vieja .lienzo{transition:none;scale:1}
+  :not(.s)[data-at],.sello[data-at],.s[data-ov="cambio"] .vieja .lienzo{transition:none;scale:1}
 }
 </style>
 </head>
@@ -187,13 +188,14 @@ pre{margin:0;font:400 30px/1.5 var(--mono);white-space:pre-wrap}
 
 <section class="s" data-ov="cambio">
   <h2 class="rotulo">Antes y después</h2>
+  <div class="lampara" style="left:510px"></div><div class="lampara" style="left:1410px"></div>
+  <div class="hueco0" style="left:110px"></div><div class="hueco0" style="left:1010px"></div>
   <div class="vieja" data-at="1" style="inset:0">
-    <div class="foco" style="left:510px;--w:1000px"></div><div class="lampara" style="left:510px"></div>
+    <div class="foco" style="left:510px;--w:1000px"></div>
     <div class="oro cuadro" style="left:110px;position:absolute"><div class="lienzo">
       <svg viewBox="0 0 756 376" aria-hidden="true">
-        <g id="m-mini"><rect width="200" height="112" fill="#f4efe2"/><rect x="18" y="18" width="110" height="14" fill="#17161c"/><rect x="18" y="46" width="164" height="8" fill="#8c8698"/><rect x="18" y="66" width="130" height="8" fill="#8c8698"/></g>
+        <defs><g id="m-mini"><rect width="200" height="112" fill="#f4efe2"/><rect x="18" y="18" width="110" height="14" fill="#17161c"/><rect x="18" y="46" width="164" height="8" fill="#8c8698"/><rect x="18" y="66" width="130" height="8" fill="#8c8698"/></g></defs>
         <use href="#m-mini" x="40" y="40"/><use href="#m-mini" x="278" y="40"/><use href="#m-mini" x="516" y="40"/>
-        <g transform="translate(40 40)" style="display:none"></g>
         <g stroke="#d2ab52" stroke-width="8" stroke-linecap="round" fill="none">
           <path d="M40 190h200M40 222h160M40 254h190"/><path d="M278 190h170M278 222h200M278 254h110"/><path d="M516 190h200M516 222h140M516 254h180"/>
         </g>
@@ -205,7 +207,7 @@ pre{margin:0;font:400 30px/1.5 var(--mono);white-space:pre-wrap}
   </div>
   <div class="sello" data-at="2">RETIRADA</div>
   <div data-at="2" style="inset:0">
-    <div class="foco" style="left:1410px;--w:1000px"></div><div class="lampara" style="left:1410px"></div>
+    <div class="foco" style="left:1410px;--w:1000px"></div>
     <div class="oro cuadro" style="left:1010px;position:absolute"><div class="lienzo">
       <svg viewBox="0 0 756 376" aria-hidden="true">
         <path d="M40 30h150l50 50v266H40z" fill="#f4efe2"/><path d="M190 30v50h50z" fill="#b9b19c"/>

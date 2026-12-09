@@ -1,0 +1,7 @@
+{
+  "titulo": "Metro",
+  "idea": "La charla es la línea 1 de una red inventada: cada slide es una parada del plano, lo que aparece se traza o se enciende, y una tira al pie dice dónde estás y cuál es la próxima.",
+  "origen": "Nuevo",
+  "cuando": "Para charlas con un recorrido claro, de un punto a otro y con etapas: procesos, migraciones, tutoriales. No para una charla de ideas sueltas sin orden, ni cuando no quieres que la sala vea cuánto queda.",
+  "fuentes": ["Barlow", "Doto", "JetBrains Mono"]
+}

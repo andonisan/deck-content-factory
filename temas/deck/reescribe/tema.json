@@ -1,0 +1,7 @@
+{
+  "titulo": "Reescribe",
+  "idea": "Cada slide es una hoja mecanografiada y corregida a boli que, con el clic, pasa a ser una terminal donde lo mismo está en marcha.",
+  "origen": "Portado del deck «Reescribe» de una charla",
+  "cuando": "Para charlas de oficio en las que algo escrito (un guion, una especificación, una regla) acaba ejecutándose. No encaja con una charla sin código ni con una que sea sobre todo imágenes.",
+  "fuentes": ["Courier Prime", "Caveat", "JetBrains Mono"]
+}
