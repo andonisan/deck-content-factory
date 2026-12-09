@@ -29,7 +29,7 @@ html,body{margin:0;height:100%;background:var(--noche);overflow:hidden}
 
 /* ---------- el mundo: la cinta ---------- */
 #mundo{position:absolute;inset:0;width:1920px;height:1080px;z-index:0}
-#mundo path,#mundo line{fill:none}
+#mundo path,#mundo line,#mundo use{fill:none}
 .cinta{stroke:var(--cinta);stroke-width:90}
 .pinta{stroke-width:91;stroke-dasharray:0 1000;transition:stroke-dasharray 1.3s var(--suave),stroke-dashoffset 1.3s var(--suave)}
 .pinta.a{stroke:var(--ambar)}.pinta.c{stroke:var(--coral)}.pinta.m{stroke:var(--menta)}
@@ -55,14 +55,14 @@ html,body{margin:0;height:100%;background:var(--noche);overflow:hidden}
 #mundo[data-ov="bucle"][data-paso="2"] .e2 .onda,#mundo[data-ov="bucle"][data-paso="3"] .e3 .onda{animation:onda 1.1s ease-out .8s 1 both}
 @keyframes onda{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.3)}}
 .est .onda{transform-box:fill-box;transform-origin:center}
-.w-frase text{font:700 37px var(--d);fill:var(--noche);dominant-baseline:central;letter-spacing:.01em}
+.w-frase text{font:700 33px var(--d);fill:var(--noche);dominant-baseline:central}
 
 /* ---------- las slides: texto en pantalla, encima del mundo ---------- */
 .s{position:absolute;inset:0;z-index:1;visibility:hidden;opacity:0;transition:opacity .25s ease,visibility 0s .25s}
 .s.on{visibility:visible;opacity:1;transition:opacity .6s ease .55s}
 [data-w]{position:absolute;translate:-50% -50%}
-[data-at]{opacity:0;scale:.94;transition:opacity .5s ease,scale .6s var(--suave)}
-[data-at].visto{opacity:1;scale:1;transition:opacity .6s ease .35s,scale .7s var(--suave) .35s}
+.s [data-at]{opacity:0;scale:.94;transition:opacity .5s ease,scale .6s var(--suave)}
+.s [data-at].visto{opacity:1;scale:1;transition:opacity .6s ease .35s,scale .7s var(--suave) .35s}
 h1,h2,h3,p,ul{margin:0}
 h1{font:700 132px/1 var(--d);letter-spacing:-.03em}
 h2{font:700 60px/1.12 var(--d);letter-spacing:-.02em}
@@ -130,7 +130,7 @@ body[data-ov="portada"] #hud{opacity:0}
 #notas p{font-size:20px;line-height:1.5;color:var(--hueso);margin:0 0 8px}
 
 @media (prefers-reduced-motion:reduce){
-  .pinta,.s,.s.on,[data-at],[data-at].visto,.w,.est circle,.est text{transition:none!important}
+  .pinta,.s,.s.on,.s [data-at],.s [data-at].visto,.w,.est circle,.est text{transition:none!important}
   .est .onda{animation:none!important}
 }
 </style>
@@ -142,8 +142,8 @@ body[data-ov="portada"] #hud{opacity:0}
      extremo), vuelve a cruzar (750) y cierra (1000): pathLength="1000" para pintarla por tramos. -->
 <svg id="mundo" viewBox="0 0 1920 1080" aria-hidden="true">
   <defs>
-    <path id="lazo" pathLength="1000" d="M260 540A260 260 0 0 1 673.6 330.2L1246.4 749.8A260 260 0 0 0 1660 540A260 260 0 0 0 1246.4 330.2L673.6 749.8A260 260 0 0 1 260 540Z"/>
-    <path id="renglon" d="M960 540L1246.4 330.2A260 260 0 0 1 1660 540"/>
+    <path id="lazo" fill="none" pathLength="1000" d="M260 540A260 260 0 0 1 673.6 330.2L1246.4 749.8A260 260 0 0 0 1660 540A260 260 0 0 0 1246.4 330.2L673.6 749.8A260 260 0 0 1 260 540Z"/>
+    <path id="renglon" fill="none" d="M673.6 749.8L1246.4 330.2A260 260 0 0 1 1660 540"/>
   </defs>
   <g id="cam">
     <use href="#lazo" class="cinta"/>
@@ -168,7 +168,7 @@ body[data-ov="portada"] #hud{opacity:0}
     </g>
 
     <g class="w w-frase">
-      <text><textPath href="#renglon" startOffset="64" textLength="610" lengthAdjust="spacing">«Luego lo cambio en las slides.»</textPath></text>
+      <text><textPath href="#renglon" startOffset="110">«Luego lo cambio en las slides.»</textPath></text>
     </g>
 
     <g class="w w-cierre">
@@ -188,7 +188,7 @@ body[data-ov="portada"] #hud{opacity:0}
   <h2>¿Dónde está el&nbsp;texto de&nbsp;tu última charla?</h2>
   <div data-at="1">
     <p class="resp">En tres sitios, y los tres dicen cosas distintas.</p>
-    <span class="sitio" data-w="1164,278">las notas del deck</span>
+    <span class="sitio" data-w="1140,262">las notas del deck</span>
     <span class="sitio" data-w="1400,190">un documento aparte</span>
     <span class="sitio" data-w="1636,278">tu cabeza</span>
   </div>
@@ -234,7 +234,7 @@ Lo que dices en el segundo paso.</pre>
   <p class="rotulo" style="left:110px">Una slide, en el guion</p>
 </section>
 
-<section class="s" data-ov="frase" data-cam="1300,480,2.1">
+<section class="s" data-ov="frase" data-cam="1150,520,1.95,14">
   <p data-w="1400,560">La frase que más se oye la víspera de una charla.</p>
 </section>
 
