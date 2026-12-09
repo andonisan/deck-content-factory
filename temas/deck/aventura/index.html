@@ -21,7 +21,7 @@ svg{display:block;shape-rendering:crispEdges}
 p{margin:0}
 
 /* la pantalla: barra, vista, texto, inventario */
-.s{position:absolute;inset:36px;background:var(--noche);visibility:hidden;display:grid;grid-template-rows:60px var(--alto,416px) 1fr 84px}
+.s{position:absolute;inset:36px;background:var(--noche);visibility:hidden;display:grid;grid-template-rows:60px var(--alto,416px) minmax(0,1fr) 84px}
 .s.on{visibility:visible}
 .barra{background:var(--papel);color:var(--noche);font:700 38px/60px var(--titulo);padding:0 28px;letter-spacing:.04em}
 .vista{position:relative;overflow:hidden;border-bottom:4px solid var(--papel)}
@@ -75,7 +75,7 @@ body[data-ov="portada"] #hud{display:none}
 .marcador .antes{color:var(--marco);opacity:1}
 .s[data-ov="cifra"][data-at="1"] .marcador .antes{opacity:0}
 .marcador .uno{color:var(--ambar);text-shadow:14px 14px 0 var(--magenta)}
-.marcador small{display:block;font:400 44px/1 var(--tubo);color:var(--papel);text-shadow:none;margin-top:36px;letter-spacing:.08em}
+.marcador small{display:inline-block;background:var(--noche);padding:4px 20px;font:400 44px/1 var(--tubo);color:var(--papel);text-shadow:none;margin-top:36px;letter-spacing:.08em}
 .marcador .antes small{color:#a9a2e0}
 .vista>svg.antorcha{position:absolute;bottom:0;width:144px;height:384px}
 
@@ -101,7 +101,7 @@ body[data-ov="portada"] #hud{display:none}
 /* 7 · frase: lo que dice un personaje */
 .s[data-ov="frase"]{--alto:640px}
 .bocadillo{position:absolute;left:680px;top:90px;width:1090px;--c:var(--papel);color:var(--noche);font:700 118px/1.02 var(--titulo);padding:40px 52px 56px}
-.bocadillo::before{content:"";position:absolute;left:-40px;bottom:96px;width:32px;height:32px;background:var(--papel);box-shadow:-32px 32px 0 var(--papel)}
+.bocadillo::before{content:"";position:absolute;left:-40px;top:96px;width:32px;height:32px;background:var(--papel);box-shadow:-32px 32px 0 var(--papel)}
 
 /* 8 · vivo: una ventana a otro mundo */
 .s[data-ov="vivo"]{grid-template-rows:60px 1fr 84px}
@@ -240,7 +240,7 @@ body[data-ov="portada"] #hud{display:none}
     </svg>
   </div>
   <div class="texto">
-    <p>Estás en la sala de ensayo. Hay dos versiones del deck en la pared y una nota bajo cada una.</p>
+    <p>Estás en la sala de ensayo: dos versiones del deck, cada una con su nota.</p>
     <div class="turno" data-at="1" style="--n:5">
       <p class="o"><i>&gt;</i><span>MIRAR</span></p>
       <p class="r">Lo de siempre: el texto está en las notas de cada slide. Cambias una frase al ensayar y la nota se queda vieja.</p>
