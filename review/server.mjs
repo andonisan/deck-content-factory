@@ -32,20 +32,29 @@ import { createServer } from 'node:http';
 import { readFile, writeFile, rename, readdir, mkdir } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
-import { join, normalize, extname, dirname, resolve, basename, sep } from 'node:path';
+import { join, normalize, extname, dirname, resolve, basename, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadSteps } from '../lib/steps.mjs';
 
 const args = process.argv.slice(2);
-const talkArg = args.find((a) => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--port');
-if (!talkArg) { console.error('Uso: node review/server.mjs <charla> [--wait] [--port N] [--no-open]'); process.exit(2); }
+const talkArg = args.find((a) => !a.startsWith('--') && !['--port', '--deck'].includes(args[args.indexOf(a) - 1]));
+if (!talkArg) { console.error('Uso: node review/server.mjs <charla> [--wait] [--port N] [--no-open] [--deck deck/<nombre>/index.html]'); process.exit(2); }
 const TALK = resolve(talkArg);
 const config = existsSync(join(TALK, 'talk.json')) ? JSON.parse(readFileSync(join(TALK, 'talk.json'), 'utf8')) : {};
-const DECK_FILE = join(TALK, config.deck ?? 'deck/index.html');
-const DECK = dirname(DECK_FILE);
-const NOTES = join(TALK, 'review', 'notes.json');
-const CLAUDE = join(TALK, 'review', 'claude.json');
-const ROUNDS = join(TALK, 'review', 'rounds');
+// Una charla puede tener más de un deck (deck/index.html y cada deck/<nombre>/index.html). --deck elige
+// cuál se revisa; la carpeta que se sirve es siempre la del deck principal, porque los demás usan lo
+// que hay en ella (el motor, las fuentes). Cada deck que no es el principal lleva sus notas y sus
+// rondas aparte, en review/<nombre>/, para que revisar uno no pise lo anotado en otro.
+const MAIN_FILE = join(TALK, config.deck ?? 'deck/index.html');
+const DECK = dirname(MAIN_FILE);
+const DECK_FILE = args.includes('--deck') ? resolve(TALK, args[args.indexOf('--deck') + 1]) : MAIN_FILE;
+if (DECK_FILE !== MAIN_FILE && (!DECK_FILE.startsWith(DECK + sep) || !existsSync(DECK_FILE))) { console.error(`--deck: ${DECK_FILE} no es un deck de ${DECK}.`); process.exit(2); }
+// La dirección del deck dentro de lo que se sirve: «/» el principal, «/<nombre>/» los demás.
+const DECK_URL = DECK_FILE === MAIN_FILE ? '/' : '/' + relative(DECK, dirname(DECK_FILE)).split(sep).join('/') + '/';
+const REVIEW = DECK_FILE === MAIN_FILE ? join(TALK, 'review') : join(TALK, 'review', relative(DECK, dirname(DECK_FILE)));
+const NOTES = join(REVIEW, 'notes.json');
+const CLAUDE = join(REVIEW, 'claude.json');
+const ROUNDS = join(REVIEW, 'rounds');
 const CLIENT = join(dirname(fileURLToPath(import.meta.url)), 'client.js');
 const PREFERRED = +(args.includes('--port') ? args[args.indexOf('--port') + 1] : config.reviewPort ?? 2031);
 const WAIT = args.includes('--wait');
@@ -159,7 +168,10 @@ const server = createServer(async (req, res) => {
   if (url.pathname.startsWith('/_factory/')) return api(req, res, url.pathname.slice('/_factory/'.length));
   if (req.method !== 'GET') return json(res, 405, { error: 'method' });
 
-  const path = normalize(join(DECK, decodeURIComponent(url.pathname === '/' ? '/' + basename(DECK_FILE) : url.pathname)));
+  // Con --deck, la raíz lleva al deck elegido, en su carpeta: así sus rutas relativas siguen valiendo.
+  if (url.pathname === '/' && DECK_URL !== '/') { res.writeHead(302, { location: DECK_URL + url.search }); return res.end(); }
+  const pedido = decodeURIComponent(url.pathname === '/' ? '/' + basename(MAIN_FILE) : url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname);
+  const path = normalize(join(DECK, pedido));
   if (path !== DECK && !path.startsWith(DECK + sep)) { res.writeHead(403); return res.end(); }
   try {
     let data = await readFile(path);
@@ -212,6 +224,6 @@ const port = await bind();
 ORIGIN = `http://127.0.0.1:${port}`;
 ORIGINS = new Set([ORIGIN, `http://localhost:${port}`]);
 if (port !== PREFERRED) console.error(`! Port ${PREFERRED} is busy (another review?); using ${port}.`);
-console.error(`${config.name ?? basename(TALK)} · review at ${ORIGIN}/?review · notes go to ${NOTES}`
+console.error(`${config.name ?? basename(TALK)} · review at ${ORIGIN}${DECK_URL}?review · notes go to ${NOTES}`
   + (WAIT ? ' · waiting for a round' : ''));
-if (OPEN) openBrowser(`${ORIGIN}/?review`);
+if (OPEN) openBrowser(`${ORIGIN}${DECK_URL}?review`);

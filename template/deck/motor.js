@@ -97,7 +97,7 @@ async function montar(m) {
   } catch { /* no responde */ }
   delete m.dataset.probando;
   m.classList.toggle('caido', !vivo);
-  if (estado) estado.textContent = vivo ? '' : 'plan B · ' + new URL(src).host + ' no responde';
+  if (estado) estado.textContent = vivo ? '' : 'plan B · ' + new URL(src, location.href).host + ' no responde';
   if (!vivo) return;
   const f = document.createElement('iframe');
   f.src = src;

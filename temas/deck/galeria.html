@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temas de la factory</title>
+<style>
+/* La galería: la misma slide de la charla de muestra, en todos los temas a la vez. Arriba se elige
+   qué slide se compara; cada tarjeta es el deck de verdad, en pequeño, y se abre entero al pincharla. */
+:root{color-scheme:light dark;--fondo:light-dark(#f3f2ee,#101114);--tinta:light-dark(#17181c,#ecedf0);--suave:light-dark(#5d6068,#a0a4ad);--raya:light-dark(#d4d2ca,#2b2d33);--marca:light-dark(#1d4ed8,#8ab4ff)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.45 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--fondo);border-bottom:1px solid var(--raya);padding:18px 28px 14px}
+h1{font-size:22px;margin:0 0 4px}
+header p{margin:0 0 12px;color:var(--suave);max-width:70ch}
+.slides{display:flex;flex-wrap:wrap;gap:6px}
+.slides button{font:inherit;padding:6px 12px;border:1px solid var(--raya);background:transparent;color:var(--tinta);border-radius:999px;cursor:pointer}
+.slides button[aria-pressed="true"]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+.slides button:focus-visible,a:focus-visible{outline:2px solid var(--marca);outline-offset:2px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:28px;padding:28px}
+article{min-width:0}
+.vista{position:relative;aspect-ratio:16/9;border:1px solid var(--raya);overflow:hidden;background:#000;display:block}
+.vista iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;pointer-events:none}
+h2{font-size:18px;margin:12px 0 2px}
+article p{margin:0 0 6px;color:var(--suave)}
+article p.idea{color:var(--tinta)}
+dl{margin:6px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;font-size:14px;color:var(--suave)}
+dt{font-weight:600}dd{margin:0}
+.abre{display:flex;gap:14px;font-size:14px;margin-top:8px}
+a{color:var(--marca)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Temas de la factory</h1>
+  <p>La misma charla de muestra, dibujada de cada manera. Elige una slide para compararla en todos los temas; pincha un tema para abrirlo entero.</p>
+  <div class="slides" id="slides" role="group" aria-label="Slide que se compara"></div>
+</header>
+<main id="temas"></main>
+<script type="module">
+// Las nueve slides de la charla de muestra y el último paso de cada una (el dibujo completo).
+const SLIDES = [['portada', 'Portada', 1], ['pregunta', 'Pregunta', 3], ['cambio', 'Antes y después', 6], ['cifra', 'Cifra', 8], ['bucle', 'Proceso', 12], ['codigo', 'Código', 14], ['frase', 'Frase', 15], ['vivo', 'En vivo', 17], ['cierre', 'Cierre', 19]];
+const q = new URLSearchParams(location.search);
+let elegida = SLIDES.find(([ov]) => ov === q.get('slide')) ?? SLIDES[2];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const temas = await (await fetch('temas.json', { cache: 'no-store' })).json();
+const main = document.getElementById('temas'), barra = document.getElementById('slides');
+
+function pinta() {
+  barra.innerHTML = SLIDES.map(([ov, nombre]) => `<button type="button" data-ov="${ov}" aria-pressed="${ov === elegida[0]}">${nombre}</button>`).join('');
+  main.innerHTML = temas.map((t) => `<article>
+    <a class="vista" href="${t.ruta || './'}${t.ruta ? '' : 'index.html'}#s${elegida[2]}" title="Abrir ${esc(t.titulo)}"><iframe loading="lazy" tabindex="-1" src="${t.ruta}index.html#s${elegida[2]}" title="${esc(t.titulo)}: ${elegida[1]}"></iframe></a>
+    <h2>${esc(t.titulo)}</h2>
+    <p class="idea">${esc(t.idea)}</p>
+    <dl><dt>Cuándo</dt><dd>${esc(t.cuando)}</dd><dt>Origen</dt><dd>${esc(t.origen)}</dd><dt>Fuentes</dt><dd>${esc(t.fuentes.join(', '))}</dd></dl>
+    <div class="abre"><a href="${t.ruta}index.html">Abrir el deck</a><code>factory review temas${t.ruta ? ` --deck deck/${t.ruta}index.html` : ''}</code></div>
+  </article>`).join('');
+  escala();
+}
+function escala() {
+  for (const v of document.querySelectorAll('.vista')) v.firstElementChild.style.transform = `scale(${v.clientWidth / 1920})`;
+}
+barra.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  elegida = SLIDES.find(([ov]) => ov === b.dataset.ov);
+  history.replaceState(null, '', '?slide=' + elegida[0]);
+  pinta();
+});
+addEventListener('resize', escala);
+pinta();
+</script>
+</body>
+</html>

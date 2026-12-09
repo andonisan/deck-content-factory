@@ -27,6 +27,6 @@
     "LICENSE"
   ],
   "scripts": {
-    "check": "node bin/factory.mjs check template && for t in examples/*/; do if [ -f \"$t/talk.json\" ]; then node bin/factory.mjs check \"$t\" || exit 1; fi; done"
+    "check": "node bin/factory.mjs check template && node bin/factory.mjs check temas && node temas/scripts/galeria.mjs --check && for t in examples/*/; do if [ -f \"$t/talk.json\" ]; then node bin/factory.mjs check \"$t\" || exit 1; fi; done"
   }
 }
