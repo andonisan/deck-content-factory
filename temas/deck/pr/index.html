@@ -150,6 +150,9 @@ html,body{margin:0;height:100%;background:var(--hondo);overflow:hidden}
 .s[data-ov="vivo"][data-at="1"] .despliegue .luz{background:var(--suma);animation:none}
 .s[data-ov="vivo"][data-at="1"] .despliegue .listo{color:var(--suma)}
 .s[data-ov="vivo"][data-at="1"] .despliegue .listo::after{content:"lista"}
+.s[data-ov="vivo"]:has(.marco.caido) .despliegue .listo{color:var(--nota)}
+.s[data-ov="vivo"]:has(.marco.caido) .despliegue .listo::after{content:"no responde"}
+.s[data-ov="vivo"]:has(.marco.caido) .despliegue .luz{background:var(--nota)}
 @keyframes late{50%{opacity:.25}}
 .marco{position:absolute;left:180px;right:60px;top:310px;bottom:120px;background:var(--hondo);border:4px solid var(--suma);overflow:hidden}
 .marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -327,7 +330,7 @@ body[data-ov="portada"] #hud{display:none}
   <div class="fusion">
     <div class="boton">Fusionar<small>todas las comprobaciones, correctas</small></div>
     <div class="hecha" data-at="1">
-      <svg viewBox="0 0 150 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"><path d="M40 28 V122"/><path d="M110 28 V50 C110 90 40 80 40 112"/></g><g fill="var(--suma)" stroke="currentColor" stroke-width="10"><circle cx="40" cy="24" r="14"/><circle cx="110" cy="24" r="14"/><circle cx="40" cy="126" r="14"/></g></svg>
+      <svg viewBox="0 0 220 150" aria-hidden="true" style="width:220px"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"><path d="M10 110 H210"/><path d="M40 110 C80 110 70 40 110 40 C150 40 140 110 180 110"/></g><circle cx="180" cy="110" r="20" fill="currentColor"/></svg>
       <span class="gracias">Gracias.</span>
       <small>fusionada en main<br>¿preguntas?</small>
     </div>
