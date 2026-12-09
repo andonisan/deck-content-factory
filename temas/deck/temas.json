@@ -12,6 +12,18 @@
   ]
  },
  {
+  "nombre": "anillos",
+  "ruta": "anillos/",
+  "titulo": "Anillos",
+  "idea": "Un solo dibujo de anillos concéntricos con el guion en el centro y lo que se escapa fuera, en discontinuo; la cámara es el viewBox y cada slide se acerca o se aleja del centro.",
+  "origen": "Portado de la propuesta «Anillos» de una charla",
+  "cuando": "Para una charla que cuenta capas alrededor de una idea central (prácticas, comprobaciones, un proceso que crece hacia fuera), con pocas palabras por slide. No encaja con tablas, listas largas ni bloques de código de más de cuatro líneas: el texto va escrito sobre los anillos.",
+  "fuentes": [
+   "Syne",
+   "JetBrains Mono"
+  ]
+ },
+ {
   "nombre": "aventura",
   "ruta": "aventura/",
   "titulo": "Aventura",
@@ -21,6 +33,18 @@
   "fuentes": [
    "Pixelify Sans",
    "VT323",
+   "JetBrains Mono"
+  ]
+ },
+ {
+  "nombre": "barro",
+  "ruta": "barro/",
+  "titulo": "Barro",
+  "idea": "Un grafo vivo detrás de todas las slides: empieza hecho un ovillo de barro y la charla lo desenreda paso a paso, hasta dejarlo limpio en el cierre.",
+  "origen": "Portado del deck antiguo «Bola de barro» de una charla",
+  "cuando": "Para charlas de arquitectura, deuda técnica, refactorización u orden en el código, que cuentan cómo se pasa del lío a la estructura. No encaja con slides muy densas o con tablas: el grafo necesita sitio y quita protagonismo al texto largo.",
+  "fuentes": [
+   "Bricolage Grotesque",
    "JetBrains Mono"
   ]
  },
@@ -64,6 +88,31 @@
   ]
  },
  {
+  "nombre": "constelacion",
+  "ruta": "constelacion/",
+  "titulo": "Constelación",
+  "idea": "Detrás de todas las slides hay un cielo de 120 estrellas que en cada paso se recolocan y trazan sus líneas para dibujar lo que se cuenta: una página, una interrogación, un «1», cuatro estrellas que se encienden, un anillo alrededor de lo vivo.",
+  "origen": "Portado del deck antiguo «Constelación» de una charla",
+  "cuando": "Para una charla con pocas ideas grandes y tiempo para mirarlas, de noche o en una sala a oscuras. No encaja en una charla de tablas o de mucho texto por slide: la figura necesita media pantalla libre.",
+  "fuentes": [
+   "Cormorant Garamond",
+   "Outfit",
+   "JetBrains Mono"
+  ]
+ },
+ {
+  "nombre": "contesta",
+  "ruta": "contesta/",
+  "titulo": "Contesta",
+  "idea": "La charla es un hilo de mensajes: cada slide abre con una pregunta que llega, lo de siempre contesta y se tacha con su motivo, y la máquina contesta con una orden y su salida.",
+  "origen": "Portado de la propuesta «Contesta» de una charla",
+  "cuando": "Para charlas técnicas que oponen la costumbre a una herramienta que responde sola, ante un público que vive en chats y terminales. No para charlas de mucho dato, de una idea abstracta sin orden que la conteste, ni para una sala que espera solemnidad.",
+  "fuentes": [
+   "Schibsted Grotesk",
+   "JetBrains Mono"
+  ]
+ },
+ {
   "nombre": "documental",
   "ruta": "documental/",
   "titulo": "Documental",
@@ -101,6 +150,18 @@
    "DM Serif Display",
    "Courier Prime",
    "Caveat"
+  ]
+ },
+ {
+  "nombre": "issue",
+  "ruta": "issue/",
+  "titulo": "Issue",
+  "idea": "Una tarjeta de tarea no sale nunca de escena: cada slide le añade un evento a su historial y al final, cerrada, es el resumen de la charla.",
+  "origen": "Portado de la propuesta «Issue» de una charla",
+  "cuando": "Para charlas sobre un cambio concreto contado de principio a fin: un arreglo, una mejora, un flujo de trabajo. No para charlas largas con muchas slides (el historial no cabe) ni para las que necesitan todo el ancho en cada pantalla.",
+  "fuentes": [
+   "Bricolage Grotesque",
+   "JetBrains Mono"
   ]
  },
  {
@@ -157,6 +218,18 @@
   ]
  },
  {
+  "nombre": "partida",
+  "ruta": "partida/",
+  "titulo": "Partida",
+  "idea": "El escenario está cortado en dos mundos: con el clic, una raya barre la pantalla y la mejora (pantalla, monoespaciada) le quita su parte al papel de lo de siempre, que se apaga y dice por qué caduca.",
+  "origen": "Portado de la propuesta «Partida» de una charla",
+  "cuando": "Para charlas de oficio que contrastan una forma de trabajar con otra, slide a slide. No encaja con una charla sin un «antes» que señalar, ni con una de una sola idea larga: el barrido repetido cansa si no hay slides que lo rompan.",
+  "fuentes": [
+   "Newsreader",
+   "JetBrains Mono"
+  ]
+ },
+ {
   "nombre": "pizarra",
   "ruta": "pizarra/",
   "titulo": "Pizarra",
@@ -179,6 +252,18 @@
    "Jura",
    "Share Tech Mono",
    "Caveat"
+  ]
+ },
+ {
+  "nombre": "pr",
+  "ruta": "pr/",
+  "titulo": "Petición de cambios",
+  "idea": "No hay slides: la charla entera es una petición de cambios que la sala revisa a pantalla completa, commit a commit, con un diff a sangre por slide y comentarios de revisión en línea.",
+  "origen": "Portado de la propuesta «PR» de una charla",
+  "cuando": "Para charlas de ingeniería, revisión de código, procesos o calidad ante gente que revisa diffs a diario, sobre todo si se cuenta un antes y un después. No para un público no técnico, ni para una charla de historias, fotos o mucho texto corrido.",
+  "fuentes": [
+   "Bricolage Grotesque",
+   "JetBrains Mono"
   ]
  },
  {
