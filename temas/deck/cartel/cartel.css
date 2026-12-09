@@ -3,7 +3,6 @@
    dos tintas se pisan, se sobreimprimen (mix-blend-mode: multiply), como en serigrafía.
    El ancho de los titulares lo fija cartel.js con data-ancho. */
 @font-face{font-family:Hombros;font-weight:900;src:url(../assets/big-shoulders-display-latin-900-normal.woff2) format("woff2")}
-@font-face{font-family:Hombros;font-weight:300;src:url(../assets/big-shoulders-display-latin-300-normal.woff2) format("woff2")}
 @font-face{font-family:Barlow;font-weight:500;src:url(../assets/barlow-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:Barlow;font-weight:700;src:url(../assets/barlow-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:Mono;font-weight:400;src:url(../assets/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
