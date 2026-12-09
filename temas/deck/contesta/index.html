@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El guion manda · contesta</title>
+<style>
+/* «Contesta»: el deck es un hilo de mensajes. Cada slide abre con una pregunta que llega, en grande;
+   contesta primero lo de siempre (un compañero), y esa respuesta se tacha y deja escrito por qué
+   caduca; luego contesta la máquina, con una orden y su salida. Tres remitentes, cada uno con su
+   sello (círculo, triángulo, cuadrado) y su globo de esquina cortada. Un hilo propio: no imita
+   ninguna aplicación. Lo que llega con un clic entra como un mensaje: tres puntos y el globo se abre. */
+@font-face{font-family:Schibsted;font-weight:500;src:url(../assets/schibsted-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Schibsted;font-weight:800;src:url(../assets/schibsted-grotesk-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Mono;font-weight:400;src:url(../assets/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Mono;font-weight:800;src:url(../assets/jetbrains-mono-latin-800-normal.woff2) format("woff2")}
+:root{
+  --niebla:#e4e1ee;   /* el fondo del hilo */
+  --noche:#1b1838;    /* la tinta */
+  --gris:#4f4a72;     /* horas, nombres, leído */
+  --ciruela:#5b2a86;  /* quien pregunta */
+  --mostaza:#f2c14e;  /* el compañero: lo de siempre */
+  --pino:#0f3d3e;     /* la máquina */
+  --lacre:#b3261e;    /* el tachón y lo que caduca */
+  --papel:#faf9fd;
+  --pino-tinta:#e3f4ec;--ok:#8fe3b9;--mal:#ffab9e;
+  --f:Schibsted,system-ui,sans-serif;--mono:Mono,ui-monospace,monospace;
+  --corte:30px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--niebla);overflow:hidden}
+#escena{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;font-family:var(--f);font-weight:500;color:var(--noche);overflow:hidden;
+  background:var(--niebla)}
+/* el raíl del hilo: una línea vertical que baja por detrás de los sellos */
+#escena::before{content:"";position:absolute;left:195px;top:96px;bottom:0;width:4px;background:repeating-linear-gradient(var(--noche) 0 14px,transparent 14px 28px);opacity:.18}
+body[data-ov=portada] #escena::before{top:0}
+
+.s{position:absolute;inset:0;padding:136px 160px 60px;visibility:hidden;opacity:0;transition:opacity .35s ease}
+.s.on{visibility:visible;opacity:1}
+
+/* la cabecera del hilo: siempre la misma, como la de una conversación abierta */
+#barra{position:absolute;left:0;right:0;top:0;height:96px;display:flex;align-items:center;gap:26px;padding:0 70px 0 160px;background:var(--noche);color:var(--niebla);z-index:5;transition:transform .4s ease}
+#barra .sellos{display:flex}
+#barra .sellos i{margin-right:-10px;outline:4px solid var(--noche)}
+#barra b{font:800 34px var(--f);letter-spacing:-.01em}
+#barra .en{font:400 28px var(--mono);color:#bdb6dd;margin-left:8px}
+#barra .hud{margin-left:auto;display:flex;gap:30px;font:400 28px var(--mono);color:#bdb6dd}
+#barra .hud b{font:800 28px var(--mono);color:var(--mostaza)}
+body[data-ov=portada] #barra{transform:translateY(-100%)}
+
+/* los sellos: cada remitente, su forma */
+.sello{display:inline-block;width:56px;height:56px;flex:none}
+.sello.pre{background:var(--ciruela);border-radius:50%}
+.sello.com{background:#d9a52e;clip-path:polygon(50% 4%,100% 96%,0 96%)}
+.sello.maq{background:var(--pino);border-radius:6px}
+.sello.ella{background:var(--noche);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.sello.sala{background:#8a7fb8;border-radius:56px 56px 0 0;height:30px;margin-top:13px;margin-bottom:13px}
+
+/* un mensaje: sello en el raíl, quién y a qué hora, y el globo */
+.hilo{display:flex;flex-direction:column;gap:22px}
+.m{position:relative;display:grid;grid-template-columns:70px 1fr;column-gap:26px;align-items:start}
+.m>:not(.sello){grid-column:2}
+.m>.sello{grid-row:1 / span 3;margin-top:2px}
+.quien{display:flex;gap:22px;align-items:baseline;font:400 28px var(--mono);color:var(--gris);margin-bottom:10px}
+.quien span{font-weight:800;color:var(--noche)}
+.leido{font:400 28px var(--mono);color:var(--gris);margin-top:10px}
+.leido::before{content:"";display:inline-block;width:18px;height:18px;margin-right:12px;border:4px solid var(--gris);border-radius:50%;vertical-align:-1px;background:var(--gris);box-shadow:inset 0 0 0 3px var(--niebla)}
+.globo{justify-self:start;max-width:1180px;padding:28px 40px 32px;font-size:44px;line-height:1.22;clip-path:polygon(var(--corte) 0,100% 0,100% 100%,0 100%,0 var(--corte))}
+.m.com .globo{background:var(--mostaza)}
+.m.ella .globo{background:var(--papel)}
+.m.sala .globo{background:var(--noche);color:var(--papel)}
+.m.pre .globo{background:var(--ciruela);color:var(--papel)}
+/* la máquina contesta desde la derecha, con su sello al otro lado */
+.m.maq{grid-template-columns:1fr 70px}
+.m.maq>.sello{grid-column:2}
+.m.maq>:not(.sello){grid-column:1;justify-self:end}
+.m.maq .globo{background:var(--pino);color:var(--pino-tinta);clip-path:polygon(0 0,calc(100% - var(--corte)) 0,100% var(--corte),100% 100%,0 100%)}
+.m.maq .quien{justify-content:flex-end}
+.m.seguido>.sello{visibility:hidden}
+
+/* la pregunta: el mensaje que llega, en grande y sin globo */
+.pregunta{font:800 100px/1.02 var(--f);letter-spacing:-.03em;max-width:1500px;margin:0}
+.pregunta.larga{font-size:96px}
+
+/* lo de siempre se tacha, y deja escrito por qué caduca */
+.tacha{text-decoration:line-through 6px transparent;transition:text-decoration-color .5s ease,color .5s ease}
+.m:has(.caduca.visto) .tacha{text-decoration-color:var(--lacre);color:#5d4a1c}
+.caduca{font:800 30px/1.3 var(--mono);color:var(--lacre);margin-top:14px;max-width:980px}
+.caduca::before{content:"caduca: ";font-weight:400}
+
+/* lo que contesta la máquina: una orden y su salida */
+.orden{font:400 32px/1.45 var(--mono);margin-top:18px;padding:16px 24px;background:#0a2b2c;white-space:pre}
+.orden .p{color:#7fa9a6}.orden .ok{color:var(--ok)}.orden .mal{color:var(--mal)}.orden .c{color:#9fc1bd}.orden .a{color:var(--mostaza)}
+.cita{font-size:30px;line-height:1.3;border-left:8px solid var(--mostaza);padding:4px 0 4px 18px;margin-bottom:16px;color:#bcd9cf}
+.cita b{font-weight:800;color:var(--mostaza);margin-right:10px}
+
+/* la llegada: tres puntos, y el globo se abre desde su esquina */
+[data-at]{opacity:0}
+[data-at].visto{opacity:1}
+.m[data-at].visto{animation:llega .25s ease both}
+.m[data-at].visto .globo{animation:abre .5s cubic-bezier(.2,.8,.2,1) .4s both}
+.m.maq[data-at].visto .globo{animation-name:abre-d}
+.m[data-at].visto .leido{animation:llega .3s ease .9s both}
+.m[data-at]::after{content:"";position:absolute;left:96px;top:44px;width:120px;height:44px;opacity:0;
+  background:radial-gradient(circle,var(--gris) 0 8px,transparent 9px) 0 50%/40px 40px repeat-x}
+.m.maq[data-at]::after{left:auto;right:96px}
+.m[data-at].visto::after{animation:teclea .45s steps(3) both}
+@keyframes llega{from{opacity:0;transform:translateY(24px)}}
+@keyframes abre{from{clip-path:polygon(0 0,0 0,0 0,0 0,0 0)}}
+@keyframes abre-d{from{clip-path:polygon(100% 0,100% 0,100% 0,100% 0,100% 0)}}
+@keyframes teclea{0%{opacity:1;width:40px}50%{opacity:1;width:80px}99%{opacity:1;width:120px}100%{opacity:0}}
+.caduca[data-at].visto{animation:llega .4s ease both}
+
+/* portada: el inicio del hilo */
+.portada{padding-top:110px}
+.inicio{display:flex;align-items:center;gap:26px;font:400 28px var(--mono);color:var(--gris);margin:0 0 40px 96px}
+.inicio::after{content:"";flex:1;height:3px;background:var(--gris);opacity:.4}
+.portada h1{font:800 190px/.92 var(--f);letter-spacing:-.045em;margin:0 0 30px 96px}
+.quienes{display:flex;gap:46px;margin:0 0 70px 96px;font:400 30px var(--mono);color:var(--gris)}
+.quienes span{display:flex;align-items:center;gap:16px}
+.quienes .sello{width:40px;height:40px}
+.quienes .sello.com{width:44px;height:40px}
+.portada .globo{font-size:52px}
+
+/* pregunta: tres personas, tres respuestas */
+.tres{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.tres .globo{font-size:42px;padding:20px 36px 24px}
+.tres .quien{margin-bottom:6px}
+.aviso{display:flex;align-items:center;gap:24px;margin:22px 0 0 96px;font:800 36px var(--f);color:var(--lacre)}
+.aviso::before,.aviso::after{content:"";flex:1;height:3px;background:var(--lacre);opacity:.5}
+
+/* cifra: una respuesta de un solo carácter */
+.una{display:flex;align-items:flex-end;gap:22px}
+.una .pie{font-size:40px;line-height:1.25;background:var(--pino);color:var(--pino-tinta);padding:26px 34px;max-width:560px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.uno{font:800 330px/.8 var(--mono);color:var(--mostaza);padding:40px 70px 46px!important;letter-spacing:-.05em}
+
+/* bucle: cuatro mensajes seguidos de la máquina */
+.paso .globo{display:grid;grid-template-columns:90px 1fr;align-items:baseline;column-gap:14px;min-width:1040px;padding:22px 40px 24px}
+.paso .globo i{font:800 64px/1 var(--mono);font-style:normal;color:var(--mostaza)}
+.paso .globo b{font-weight:800;font-size:48px}
+.paso .globo small{grid-column:2;font-size:34px;color:#bcd9cf}
+.hilo.apretado{gap:14px}
+
+/* código: un mensaje con su bloque y otro con la salida */
+.bloque{font:400 30px/1.42 var(--mono);background:#0a2b2c;padding:22px 30px;margin-top:14px;white-space:pre;color:var(--pino-tinta)}
+.bloque .a{color:var(--mostaza)}.bloque .c{color:#9fc1bd}
+
+/* frase: un mensaje reenviado */
+.reenviado{margin:80px 0 0 96px}
+.reenviado .quien::before{content:"";width:34px;height:22px;border:4px solid var(--gris);border-left:0;border-bottom:0;transform:skewX(-20deg);margin-right:4px;align-self:center}
+.reenviado .globo{font:800 120px/1.04 var(--f);letter-spacing:-.03em;background:var(--papel);padding:60px 80px 70px;max-width:1560px;border-left:14px solid var(--ciruela)}
+.reenviado .debajo{font-size:40px;color:var(--gris);margin-top:34px;max-width:1400px}
+.reenviado .leido{margin-top:20px}
+
+/* vivo: un mensaje con su vista previa, viva */
+.m.vista .globo{width:1180px;padding:22px 28px 28px}
+.m.vista .globo>p{margin:0 0 18px;font-size:38px}
+.marco{position:relative;height:480px;background:#0a2b2c;overflow:hidden;opacity:1!important}
+.marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.marco .planb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:40px;font:400 34px var(--mono);color:var(--pino-tinta)}
+.marco:not(.caido) .planb{display:none}
+.marco .estado{position:absolute;left:24px;bottom:16px;font:400 28px var(--mono);color:var(--mostaza)}
+.envivo{display:inline-block;font:800 28px var(--mono);color:var(--noche);background:var(--mostaza);padding:4px 14px;margin-left:14px}
+
+/* cierre: tres mensajes, visto, y gracias */
+.cierre .globo{font-size:52px;padding:22px 40px 26px}
+.cierre .gracias .globo{font:800 170px/.95 var(--f);letter-spacing:-.04em;padding:30px 70px 44px}
+.visto-marca{font:400 30px var(--mono);color:var(--gris);text-align:right;margin:4px 96px 6px 0}
+
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:var(--noche);color:var(--niebla);padding:22px 30px;font:24px/1.5 var(--f);display:none;border-top:8px solid var(--mostaza);z-index:40}
+#notas.on{display:block}
+#notas h4{margin:0 0 8px;font:400 22px var(--mono);color:var(--mostaza)}
+
+@media (prefers-reduced-motion:reduce){
+  .s,#barra,.tacha{transition:none!important}
+  [data-at].visto,[data-at].visto *,[data-at].visto::after{animation:none!important}
+  .m[data-at]::after{display:none}
+}
+</style>
+</head>
+<body>
+<div id="escena">
+
+<div id="barra">
+  <span class="sellos"><i class="sello pre"></i><i class="sello com"></i><i class="sello maq"></i></span>
+  <b>El guion manda.</b><span class="en">3 en el hilo</span>
+  <span class="hud"><span>mensaje <b data-hud="slide"></b></span><span data-hud="tiempo"></span></span>
+</div>
+
+<section class="s portada" data-ov="portada">
+  <div class="inicio">inicio del hilo, 09:58</div>
+  <h1>El guion manda.</h1>
+  <div class="quienes">
+    <span><i class="sello pre"></i>quien pregunta</span>
+    <span><i class="sello com"></i>un compañero</span>
+    <span><i class="sello maq"></i>la máquina</span>
+  </div>
+  <div class="m pre">
+    <i class="sello pre"></i>
+    <div class="quien"><span>quien pregunta</span><time>09:58</time></div>
+    <div class="globo">Una charla se escribe en un sitio<br>y se enseña en otro.</div>
+    <div class="leido">leído por 2</div>
+  </div>
+</section>
+
+<section class="s" data-ov="pregunta">
+  <div class="hilo">
+    <div class="m">
+      <i class="sello pre"></i>
+      <div class="quien"><span>quien pregunta</span><time>10:00</time></div>
+      <p class="pregunta">¿Dónde está el texto de tu última charla?</p>
+    </div>
+    <div class="tres" data-at="1">
+      <div class="m com"><i class="sello com"></i><div class="quien"><span>un compañero</span><time>10:01</time></div><div class="globo">En las notas del deck.</div></div>
+      <div class="m ella"><i class="sello ella"></i><div class="quien"><span>una compañera</span><time>10:01</time></div><div class="globo">En un documento aparte.</div></div>
+      <div class="m sala"><i class="sello sala"></i><div class="quien"><span>alguien de la sala</span><time>10:02</time></div><div class="globo">En mi cabeza.</div></div>
+      <div class="aviso">Tres sitios, y los tres dicen cosas distintas</div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-ov="cambio">
+  <div class="hilo">
+    <div class="m">
+      <i class="sello pre"></i>
+      <div class="quien"><span>quien pregunta</span><time>10:03</time></div>
+      <p class="pregunta">¿Dónde escribo lo que diré?</p>
+    </div>
+    <div class="m com" data-at="1">
+      <i class="sello com"></i>
+      <div class="quien"><span>un compañero</span><time>10:04</time></div>
+      <div class="globo"><span class="tacha">En las notas de cada slide, como siempre.</span></div>
+      <div class="caduca" data-at="2">al ensayar cambias una frase y la nota se queda vieja; con dos decks, dos veces</div>
+    </div>
+    <div class="m maq" data-at="2">
+      <i class="sello maq"></i>
+      <div class="quien"><span>la máquina</span><time>10:05</time></div>
+      <div class="globo">
+        <div class="cita"><b>un compañero</b>En las notas de cada slide…</div>
+        En un guion, en un fichero. El deck solo dibuja.
+        <div class="orden"><span class="p">$</span> factory check mi-charla
+<span class="ok">✓ Al día: 3 slides, 4 pasos</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-ov="cifra">
+  <div class="hilo">
+    <div class="m">
+      <i class="sello pre"></i>
+      <div class="quien"><span>quien pregunta</span><time>10:06</time></div>
+      <p class="pregunta larga">¿Cuántos sitios toco para cambiar una frase?</p>
+    </div>
+    <div class="m com">
+      <i class="sello com"></i>
+      <div class="quien"><span>un compañero</span><time>10:06</time></div>
+      <div class="globo"><span class="tacha">Depende de cuántas copias del deck tengas.</span></div>
+      <div class="caduca" data-at="1">cada copia es un sitio más que se queda viejo</div>
+    </div>
+    <div class="m maq" data-at="1">
+      <i class="sello maq"></i>
+      <div class="una">
+        <div class="pie">El guion. Los decks se ponen al día solos.</div>
+        <div class="globo uno">1</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-ov="bucle">
+  <div class="hilo apretado">
+    <div class="m">
+      <i class="sello pre"></i>
+      <div class="quien"><span>quien pregunta</span><time>10:08</time></div>
+      <p class="pregunta">¿Y cómo se trabaja, entonces?</p>
+    </div>
+    <div class="m maq paso">
+      <i class="sello maq"></i>
+      <div class="quien"><span>la máquina</span><time>10:08</time></div>
+      <div class="globo"><i>1</i><b>Escribir</b><small>El guion, en Markdown.</small></div>
+    </div>
+    <div class="m maq paso seguido" data-at="1">
+      <i class="sello maq"></i>
+      <div class="globo"><i>2</i><b>Sincronizar</b><small>El guion pasa a las notas de cada deck.</small></div>
+    </div>
+    <div class="m maq paso seguido" data-at="2">
+      <i class="sello maq"></i>
+      <div class="globo"><i>3</i><b>Revisar</b><small>Sobre la slide: puntuar, tachar, cambiar, comentar.</small></div>
+    </div>
+    <div class="m maq paso seguido" data-at="3">
+      <i class="sello maq"></i>
+      <div class="globo"><i>4</i><b>La ronda</b><small>Lo anotado sale junto, se aplica, y vuelta al 1.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-ov="codigo">
+  <div class="hilo">
+    <div class="m">
+      <i class="sello pre"></i>
+      <div class="quien"><span>quien pregunta</span><time>10:10</time></div>
+      <p class="pregunta">¿Y cómo se escribe una slide?</p>
+    </div>
+    <div class="m maq">
+      <i class="sello maq"></i>
+      <div class="quien"><span>la máquina</span><time>10:10</time></div>
+      <div class="globo">Así, en el guion:
+<div class="bloque"><span class="a">### 2. Una idea</span> <span class="c">&lt;!-- ov=idea --&gt;</span>
+
+Lo que dices al entrar. [clic]
+
+<span class="a">**El remate**</span>
+
+Lo que dices en el segundo paso.</div></div>
+    </div>
+    <div class="m maq seguido" data-at="1">
+      <i class="sello maq"></i>
+      <div class="globo">Y esto lo comprueba:
+<div class="orden"><span class="p">$</span> factory check mi-charla
+<span class="ok">✓ Al día: 3 slides, 4 pasos</span>
+<span class="mal">✗ «Una idea»: el guion tiene 2 pasos
+  y el diseño 1</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-ov="frase">
+  <div class="m reenviado">
+    <i class="sello com"></i>
+    <div class="quien">reenviado<span>un compañero</span><time>la víspera, 23:41</time></div>
+    <div class="globo">«Luego lo cambio en las slides.»</div>
+    <div class="debajo">La frase que más se oye la víspera de una charla.</div>
+  </div>
+</section>
+
+<section class="s" data-ov="vivo">
+  <div class="hilo">
+    <div class="m">
+      <i class="sello pre"></i>
+      <div class="quien"><span>quien pregunta</span><time>10:13</time></div>
+      <p class="pregunta">¿Y si dentro hay algo vivo?</p>
+    </div>
+    <div class="m maq vista" data-at="1">
+      <i class="sello maq"></i>
+      <div class="quien"><span>la máquina</span><time>10:13</time></div>
+      <div class="globo">
+        <p>Una página de verdad, contando.<span class="envivo">en vivo</span></p>
+        <div class="marco app" data-at="1" data-src="../vivo.html?fondo=0a2b2c&amp;tinta=e3f4ec&amp;acento=f2c14e">
+          <div class="planb">Plan B: aquí va una página que cuenta segundos.<br>No responde, y la charla sigue.</div>
+          <span class="estado"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s cierre" data-ov="cierre">
+  <div class="hilo apretado">
+    <div class="m maq">
+      <i class="sello maq"></i>
+      <div class="quien"><span>la máquina</span><time>10:16</time></div>
+      <div class="globo">El texto, en un sitio.</div>
+    </div>
+    <div class="m maq seguido"><i class="sello maq"></i><div class="globo">El dibujo, en otro.</div></div>
+    <div class="m maq seguido"><i class="sello maq"></i><div class="globo">Y una orden comprueba que cuentan lo mismo.</div></div>
+    <div class="visto-marca" data-at="1">visto, 10:17</div>
+    <div class="m pre gracias" data-at="1">
+      <i class="sello pre"></i>
+      <div class="quien"><span>quien pregunta</span><time>10:17</time></div>
+      <div class="globo">Gracias.</div>
+    </div>
+  </div>
+</section>
+
+</div>
+<aside id="notas"></aside>
+
+<script>
+/*GUION:inicio — lo escribe scripts/sync-deck.mjs desde guion-slides.md. No editar a mano.*/
+const CHAPTERS = [{"long":"Apertura","min":0,"short":"Apertura"},{"long":"El problema","min":2,"short":"El problema"},{"long":"El bucle","min":3,"short":"El bucle"},{"long":"Cierre","min":1,"short":"Cierre"}];
+const STEPS = [{"ov":"portada","at":0,"t":"Portada","n":"<p>Portada. El título y de qué va: una charla se escribe en un sitio y se enseña en otro.</p>","ch":-1},{"ov":"pregunta","at":0,"t":"¿Dónde está el texto?","n":"<p>Una pregunta a la sala. El texto de vuestra última charla, lo que ibais a decir en cada slide, ¿dónde está ahora? <b>[clic]</b></p>","ch":1},{"ov":"pregunta","at":1,"t":"¿Dónde está el texto? · En tres sitios","n":"<p>En las notas del deck, en un documento aparte y en vuestra cabeza. Y los tres dicen cosas distintas.</p>","ch":1},{"ov":"cambio","at":0,"t":"Antes y después","n":"<p>Así se prepara casi siempre una charla. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":1,"t":"Antes y después · Lo de siempre","n":"<p>Se escribe en las notas de cada slide. Se ensaya, se cambia de palabra una frase, y la nota se queda vieja. Con dos versiones del deck, se queda vieja dos veces. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":2,"t":"Antes y después · La mejora","n":"<p>El texto vive en un guion, en un fichero. El deck solo dibuja. Una orden lleva el guion a las notas, y otra falla si el dibujo y el guion no cuentan los mismos pasos.</p>","ch":1},{"ov":"cifra","at":0,"t":"Una cifra","n":"<p>¿Cuántos sitios hay que tocar para cambiar una frase? <b>[clic]</b></p>","ch":1},{"ov":"cifra","at":1,"t":"Una cifra · Uno","n":"<p>Uno. El guion. Los decks que haya se ponen al día solos.</p>","ch":1},{"ov":"bucle","at":0,"t":"Cuatro pasos","n":"<p>El trabajo es un bucle de cuatro pasos. Primero, escribir: el guion, en Markdown. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":1,"t":"Cuatro pasos · Sincronizar","n":"<p>Segundo: sincronizar. El guion pasa a las notas de cada deck. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":2,"t":"Cuatro pasos · Revisar","n":"<p>Tercero: revisar. Se abre el deck con un panel encima y se puntúa cada slide, se tacha, se cambia, se comenta. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":3,"t":"Cuatro pasos · La ronda","n":"<p>Cuarto: la ronda. Todo lo anotado sale junto, como datos, y quien lo recibe lo aplica. Y se vuelve a empezar.</p>","ch":2},{"ov":"codigo","at":0,"t":"Así se escribe","n":"<p>Esto es una slide en el guion: un título con su nombre, lo que se dice, y una línea en negrita por cada clic. <b>[clic]</b></p>","ch":2},{"ov":"codigo","at":1,"t":"Así se escribe · Y se comprueba","n":"<p>Y esto es lo que la comprueba. Si el guion dice tres pasos y el dibujo tiene dos, falla, y dice cuál.</p>","ch":2},{"ov":"frase","at":0,"t":"La frase","n":"<p>La frase que más se oye la víspera de una charla: «luego lo cambio en las slides». Y no se cambia.</p>","ch":2},{"ov":"vivo","at":0,"t":"En vivo","n":"<p>Una slide puede llevar dentro algo vivo: una terminal, una página, una aplicación. <b>[clic]</b></p>","ch":2},{"ov":"vivo","at":1,"t":"En vivo · Con su plan B","n":"<p>Aquí hay una página de verdad, contando. Si lo de dentro no responde, la slide enseña su plan B y la charla sigue.</p>","ch":2},{"ov":"cierre","at":0,"t":"Para llevar","n":"<p>Tres cosas para llevar. El texto, en un sitio. El dibujo, en otro. Y una orden que comprueba que cuentan lo mismo. <b>[clic]</b></p>","ch":3},{"ov":"cierre","at":1,"t":"Para llevar · Gracias","n":"<p>Gracias. Preguntas.</p>","ch":3}];
+/*GUION:fin*/
+</script>
+<script src="../motor.js"></script>
+</body>
+</html>

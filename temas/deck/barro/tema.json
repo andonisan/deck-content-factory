@@ -1,0 +1,7 @@
+{
+  "titulo": "Barro",
+  "idea": "Un grafo vivo detrás de todas las slides: empieza hecho un ovillo de barro y la charla lo desenreda paso a paso, hasta dejarlo limpio en el cierre.",
+  "origen": "Portado del deck antiguo «Bola de barro» de una charla",
+  "cuando": "Para charlas de arquitectura, deuda técnica, refactorización u orden en el código, que cuentan cómo se pasa del lío a la estructura. No encaja con slides muy densas o con tablas: el grafo necesita sitio y quita protagonismo al texto largo.",
+  "fuentes": ["Bricolage Grotesque", "JetBrains Mono"]
+}

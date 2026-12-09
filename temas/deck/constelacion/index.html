@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El guion manda · Constelación</title>
+<style>
+/* Tema «Constelación»: detrás de las nueve slides hay un cielo con 120 estrellas. En cada paso se
+   recolocan para dibujar lo que se cuenta y las líneas que las unen se trazan (constelacion.js).
+   Aquí solo va el texto, colocado para dejar sitio a la figura de cada slide. */
+@font-face{font-family:Cormorant;font-weight:600;font-style:normal;src:url(../assets/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Cormorant;font-weight:600;font-style:italic;src:url(../assets/cormorant-garamond-latin-600-italic.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-weight:400;src:url(../assets/outfit-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Mono;font-weight:400;src:url(../assets/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+:root{
+  /* Noche (el cielo), Índigo (lo hondo), Ámbar (las estrellas que dibujan), Marfil (la tinta),
+     Bruma (lo secundario), Hielo (las estrellas frías), Coral (lo que falla). */
+  --noche:#070a1f;--indigo:#141b45;--ambar:#f2b33d;--marfil:#f3ecd9;--bruma:#aab3d9;--hielo:#9cc0ff;--coral:#ff8a80;
+  --serif:Cormorant,Georgia,serif;--f:Outfit,system-ui,sans-serif;--mono:Mono,ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#03040f;overflow:hidden}
+#escena{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;font-family:var(--serif);font-weight:600;color:var(--marfil);overflow:hidden;
+  background:radial-gradient(ellipse 120% 90% at 70% 10%,#0d1338 0%,var(--noche) 60%,#04061a 100%)}
+#cielo{position:absolute;inset:0;width:1920px;height:1080px;display:block}
+.s{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .5s ease,visibility .5s}
+.s.on{visibility:visible;opacity:1}
+.s>*{position:absolute}
+/* Lo que llega con un clic aparece cuando las estrellas ya van llegando a su sitio. */
+[data-at]{opacity:0;transition:opacity .8s ease .45s}
+[data-at].visto{opacity:1}
+h1,h2,h3,p,ul,blockquote{margin:0}
+h1{font-size:200px;line-height:.9;letter-spacing:-.015em;font-weight:600}
+h2{left:140px;top:110px;font-size:104px;line-height:1;letter-spacing:-.01em;font-weight:600;max-width:1500px}
+p{font-size:48px;line-height:1.25;color:var(--bruma)}
+i,em{font-style:italic}
+
+/* portada */
+.portada h1{left:140px;bottom:250px}
+.portada .sub{left:146px;bottom:160px;font-style:italic;font-size:58px;color:var(--bruma)}
+
+/* pregunta */
+.pregunta h2{max-width:1250px}
+.pregunta .tres{left:0;right:0;top:0;bottom:0}
+.pregunta .tres p{position:absolute;left:140px;top:370px;font-style:italic;color:var(--marfil);font-size:54px}
+.pregunta .tres span{position:absolute;top:800px;width:520px;margin-left:-260px;text-align:center;font-size:48px;color:var(--ambar);font-style:italic}
+
+/* cambio */
+.cambio .lado{top:600px;width:760px}
+.cambio .antes{left:140px}.cambio .despues{left:1020px}
+.cambio h3{font-size:60px;font-style:italic;font-weight:600;margin-bottom:18px}
+.cambio .antes h3{color:var(--bruma)}.cambio .despues h3{color:var(--ambar)}
+.cambio ul{list-style:none;padding:0}
+.cambio li{font-size:46px;line-height:1.28;color:var(--marfil)}
+
+/* cifra */
+.cifra h2{max-width:1020px}
+.cifra .uno{left:140px;top:640px;max-width:1000px}
+.cifra .uno b{display:block;font-size:150px;line-height:1;font-style:italic;color:var(--ambar);font-weight:600}
+.cifra .uno p{margin-top:24px;color:var(--marfil)}
+
+/* bucle: cuatro estrellas con su letra, como en un atlas */
+.bucle .paso{top:550px;width:380px;margin-left:-190px;text-align:center}
+.bucle .paso b{display:block;font-size:64px;line-height:1.05;font-weight:600}
+.bucle .paso b i{color:var(--ambar);margin-right:.25em}
+.bucle .paso span{display:block;margin-top:14px;font-size:42px;line-height:1.2;color:var(--bruma)}
+.bucle .vuelta{left:0;width:1920px;top:860px;text-align:center;font-size:48px;font-style:italic;color:var(--ambar)}
+
+/* codigo: los bloques dejan ver las estrellas en fila detrás */
+pre{top:300px;margin:0;font:400 32px/48px var(--mono);background:rgba(10,14,42,.5);border:1.5px solid rgba(243,236,217,.2);border-radius:6px;padding:40px 44px;color:var(--marfil);white-space:pre;font-variant-ligatures:none;text-shadow:0 0 12px #070a1f}
+pre.guion{left:140px;width:820px}
+pre.check{left:1010px;width:770px}
+pre .c{color:var(--bruma)}pre .a{color:var(--ambar)}pre .ok{color:#8fe3b4}pre .ko{color:var(--coral)}
+
+/* frase: una nebulosa */
+.frase blockquote{left:160px;right:160px;top:330px;text-align:center;font-size:136px;line-height:1.02;font-style:italic;font-weight:600;text-shadow:0 0 40px rgba(7,10,31,.9)}
+.frase p{left:0;right:0;top:700px;text-align:center;color:var(--marfil);text-shadow:0 0 24px rgba(7,10,31,.95)}
+
+/* vivo: un anillo de estrellas enmarca la página */
+.marco{left:330px;right:330px;top:330px;bottom:150px;background:#0b1030;border-radius:6px;overflow:hidden;border:1.5px solid rgba(242,179,61,.45)}
+.marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.marco .planb{position:absolute;inset:0;display:grid;place-items:center;font-size:52px;font-style:italic;color:var(--bruma);text-align:center;padding:40px}
+.marco:not(.caido) .planb{display:none}
+.marco .estado{position:absolute;left:28px;bottom:20px;font:400 28px var(--f);color:var(--bruma)}
+
+/* cierre */
+.llevar{left:140px;top:140px;list-style:none;padding:0;width:1000px}
+.llevar li{font-size:80px;line-height:1;margin-bottom:46px}
+.llevar li span{display:block;font-size:50px;font-style:italic;color:var(--bruma);margin-top:8px}
+.cierre h1{left:140px;top:770px;font-size:170px;font-style:italic;color:var(--ambar)}
+
+#hud{position:absolute;right:64px;bottom:36px;font:400 28px var(--f);color:var(--bruma);display:flex;gap:28px;z-index:5}
+#hud b{color:var(--marfil);font-weight:400}
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:#0b1030;color:var(--marfil);padding:20px 28px;font:22px/1.5 var(--f);display:none;border-top:4px solid var(--ambar);z-index:40}
+#notas.on{display:block}
+#notas h4{margin:0 0 8px;font:400 18px var(--mono);color:var(--ambar)}
+#notas b{color:var(--ambar)}
+@media (prefers-reduced-motion:reduce){.s,[data-at]{transition:none}}
+</style>
+</head>
+<body>
+<div id="escena">
+<canvas id="cielo" width="1920" height="1080" aria-hidden="true"></canvas>
+
+<section class="s portada" data-ov="portada">
+  <h1>El guion manda.</h1>
+  <p class="sub">Una charla se escribe en un sitio y se enseña en otro.</p>
+</section>
+
+<section class="s pregunta" data-ov="pregunta">
+  <h2>¿Dónde está el texto de tu última charla?</h2>
+  <div class="tres" data-at="1">
+    <p>En tres sitios, y los tres dicen cosas distintas.</p>
+    <span style="left:380px">las notas del deck</span>
+    <span style="left:960px">un documento aparte</span>
+    <span style="left:1540px">tu cabeza</span>
+  </div>
+</section>
+
+<section class="s cambio" data-ov="cambio">
+  <h2>Antes y después</h2>
+  <div class="lado antes" data-at="1"><h3>Lo de siempre</h3><ul><li>El texto, en las notas de cada slide</li><li>Cambias una frase al ensayar</li><li>La nota se queda vieja</li></ul></div>
+  <div class="lado despues" data-at="2"><h3>La mejora</h3><ul><li>El texto, en un guion</li><li>El deck solo dibuja</li><li>Una orden los pone de acuerdo</li></ul></div>
+</section>
+
+<section class="s cifra" data-ov="cifra">
+  <h2>¿Cuántos sitios tocas para cambiar una frase?</h2>
+  <div class="uno" data-at="1"><b>Uno: el guion.</b><p>Los decks se ponen al día solos.</p></div>
+</section>
+
+<section class="s bucle" data-ov="bucle">
+  <h2>Un bucle de cuatro pasos</h2>
+  <div class="paso" style="left:330px"><b><i>α</i>Escribir</b><span>El guion, en Markdown</span></div>
+  <div class="paso" style="left:750px" data-at="1"><b><i>β</i>Sincronizar</b><span>El guion pasa a las notas de cada deck</span></div>
+  <div class="paso" style="left:1170px" data-at="2"><b><i>γ</i>Revisar</b><span>Puntuar, tachar, cambiar y comentar sobre la slide</span></div>
+  <div class="paso" style="left:1590px" data-at="3"><b><i>δ</i>La ronda</b><span>Lo anotado sale junto, y se aplica</span></div>
+</section>
+
+<section class="s codigo" data-ov="codigo">
+  <h2>Así se escribe una slide</h2>
+<pre class="guion"><span class="a">### 2. Una idea</span> <span class="c">&lt;!-- ov=idea --&gt;</span>
+
+Lo que dices al entrar. [clic]
+
+<span class="a">**El remate**</span>
+
+Lo que dices en el segundo paso.</pre>
+<pre class="check" data-at="1"><span class="c">$</span> factory check mi-charla
+<span class="ok">✓ Al día: 3 slides, 4 pasos</span>
+
+<span class="c">$</span> factory check mi-charla
+<span class="ko">✗ «Una idea»: el guion tiene
+  2 pasos y el diseño 1</span></pre>
+</section>
+
+<section class="s frase" data-ov="frase">
+  <blockquote>«Luego lo cambio en las slides.»</blockquote>
+  <p>La frase que más se oye la víspera de una charla.</p>
+</section>
+
+<section class="s vivo" data-ov="vivo">
+  <h2>Algo vivo, dentro de la slide</h2>
+  <div class="marco app" data-at="1" data-src="../vivo.html?fondo=0b1030&amp;tinta=f3ecd9&amp;acento=f2b33d">
+    <div class="planb">Plan B: aquí iría una página contando segundos</div>
+    <span class="estado"></span>
+  </div>
+</section>
+
+<section class="s cierre" data-ov="cierre">
+  <ul class="llevar">
+    <li>El texto,<span>en un sitio.</span></li>
+    <li>El dibujo,<span>en otro.</span></li>
+    <li>Una orden<span>comprueba que cuentan lo mismo.</span></li>
+  </ul>
+  <h1 data-at="1">Gracias.</h1>
+</section>
+
+  <div id="hud"><span>lámina <b data-hud="slide"></b></span><b data-hud="tiempo"></b></div>
+</div>
+<aside id="notas"></aside>
+
+<script>
+/*GUION:inicio — lo escribe scripts/sync-deck.mjs desde guion-slides.md. No editar a mano.*/
+const CHAPTERS = [{"long":"Apertura","min":0,"short":"Apertura"},{"long":"El problema","min":2,"short":"El problema"},{"long":"El bucle","min":3,"short":"El bucle"},{"long":"Cierre","min":1,"short":"Cierre"}];
+const STEPS = [{"ov":"portada","at":0,"t":"Portada","n":"<p>Portada. El título y de qué va: una charla se escribe en un sitio y se enseña en otro.</p>","ch":-1},{"ov":"pregunta","at":0,"t":"¿Dónde está el texto?","n":"<p>Una pregunta a la sala. El texto de vuestra última charla, lo que ibais a decir en cada slide, ¿dónde está ahora? <b>[clic]</b></p>","ch":1},{"ov":"pregunta","at":1,"t":"¿Dónde está el texto? · En tres sitios","n":"<p>En las notas del deck, en un documento aparte y en vuestra cabeza. Y los tres dicen cosas distintas.</p>","ch":1},{"ov":"cambio","at":0,"t":"Antes y después","n":"<p>Así se prepara casi siempre una charla. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":1,"t":"Antes y después · Lo de siempre","n":"<p>Se escribe en las notas de cada slide. Se ensaya, se cambia de palabra una frase, y la nota se queda vieja. Con dos versiones del deck, se queda vieja dos veces. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":2,"t":"Antes y después · La mejora","n":"<p>El texto vive en un guion, en un fichero. El deck solo dibuja. Una orden lleva el guion a las notas, y otra falla si el dibujo y el guion no cuentan los mismos pasos.</p>","ch":1},{"ov":"cifra","at":0,"t":"Una cifra","n":"<p>¿Cuántos sitios hay que tocar para cambiar una frase? <b>[clic]</b></p>","ch":1},{"ov":"cifra","at":1,"t":"Una cifra · Uno","n":"<p>Uno. El guion. Los decks que haya se ponen al día solos.</p>","ch":1},{"ov":"bucle","at":0,"t":"Cuatro pasos","n":"<p>El trabajo es un bucle de cuatro pasos. Primero, escribir: el guion, en Markdown. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":1,"t":"Cuatro pasos · Sincronizar","n":"<p>Segundo: sincronizar. El guion pasa a las notas de cada deck. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":2,"t":"Cuatro pasos · Revisar","n":"<p>Tercero: revisar. Se abre el deck con un panel encima y se puntúa cada slide, se tacha, se cambia, se comenta. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":3,"t":"Cuatro pasos · La ronda","n":"<p>Cuarto: la ronda. Todo lo anotado sale junto, como datos, y quien lo recibe lo aplica. Y se vuelve a empezar.</p>","ch":2},{"ov":"codigo","at":0,"t":"Así se escribe","n":"<p>Esto es una slide en el guion: un título con su nombre, lo que se dice, y una línea en negrita por cada clic. <b>[clic]</b></p>","ch":2},{"ov":"codigo","at":1,"t":"Así se escribe · Y se comprueba","n":"<p>Y esto es lo que la comprueba. Si el guion dice tres pasos y el dibujo tiene dos, falla, y dice cuál.</p>","ch":2},{"ov":"frase","at":0,"t":"La frase","n":"<p>La frase que más se oye la víspera de una charla: «luego lo cambio en las slides». Y no se cambia.</p>","ch":2},{"ov":"vivo","at":0,"t":"En vivo","n":"<p>Una slide puede llevar dentro algo vivo: una terminal, una página, una aplicación. <b>[clic]</b></p>","ch":2},{"ov":"vivo","at":1,"t":"En vivo · Con su plan B","n":"<p>Aquí hay una página de verdad, contando. Si lo de dentro no responde, la slide enseña su plan B y la charla sigue.</p>","ch":2},{"ov":"cierre","at":0,"t":"Para llevar","n":"<p>Tres cosas para llevar. El texto, en un sitio. El dibujo, en otro. Y una orden que comprueba que cuentan lo mismo. <b>[clic]</b></p>","ch":3},{"ov":"cierre","at":1,"t":"Para llevar · Gracias","n":"<p>Gracias. Preguntas.</p>","ch":3}];
+/*GUION:fin*/
+</script>
+<script src="constelacion.js"></script>
+<script src="../motor.js"></script>
+</body>
+</html>

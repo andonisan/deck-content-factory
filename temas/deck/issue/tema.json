@@ -1,0 +1,7 @@
+{
+  "titulo": "Issue",
+  "idea": "Una tarjeta de tarea no sale nunca de escena: cada slide le añade un evento a su historial y al final, cerrada, es el resumen de la charla.",
+  "origen": "Portado de la propuesta «Issue» de una charla",
+  "cuando": "Para charlas sobre un cambio concreto contado de principio a fin: un arreglo, una mejora, un flujo de trabajo. No para charlas largas con muchas slides (el historial no cabe) ni para las que necesitan todo el ancho en cada pantalla.",
+  "fuentes": ["Bricolage Grotesque", "JetBrains Mono"]
+}

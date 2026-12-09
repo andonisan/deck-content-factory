@@ -1,0 +1,7 @@
+{
+  "titulo": "Anillos",
+  "idea": "Un solo dibujo de anillos concéntricos con el guion en el centro y lo que se escapa fuera, en discontinuo; la cámara es el viewBox y cada slide se acerca o se aleja del centro.",
+  "origen": "Portado de la propuesta «Anillos» de una charla",
+  "cuando": "Para una charla que cuenta capas alrededor de una idea central (prácticas, comprobaciones, un proceso que crece hacia fuera), con pocas palabras por slide. No encaja con tablas, listas largas ni bloques de código de más de cuatro líneas: el texto va escrito sobre los anillos.",
+  "fuentes": ["Syne", "JetBrains Mono"]
+}

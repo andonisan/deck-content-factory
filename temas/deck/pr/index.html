@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El guion manda · tema petición de cambios</title>
+<style>
+/* Tema «petición de cambios»: no hay slides. La charla entera es una petición de cambios que la sala
+   revisa a pantalla completa. La portada es su cabecera; cada slide, un commit con un solo bloque de
+   diferencias a sangre: en rojo y con «−», lo de siempre; en verde y con «+», la mejora. Lo que llega
+   con un clic es una línea que se inserta en el diff o un comentario de revisión.
+   Una sola idea de movimiento: la línea que se escribe, de izquierda a derecha.
+   Es el dibujo de una petición genérica: ni la interfaz, ni los colores, ni los iconos de ningún producto. */
+@font-face{font-family:Brico;font-weight:400;src:url(../assets/bricolage-grotesque-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Brico;font-weight:800;src:url(../assets/bricolage-grotesque-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Mono;font-weight:400;src:url(../assets/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Mono;font-weight:800;src:url(../assets/jetbrains-mono-latin-800-normal.woff2) format("woff2")}
+/* Noche: el fondo. Tiza: la tinta. Lila: números de línea y metadatos. Quita: lo que sale.
+   Suma: lo que entra. Nota: los comentarios de revisión. */
+:root{--noche:#17122b;--hondo:#100c20;--barra:#231b40;--tiza:#f3f0ff;--lila:#a59cd0;--quita:#ff6b86;--suma:#45e3a4;--nota:#ffd447;
+  --banda-q:#3d1530;--banda-s:#0f3a33;--f:Brico,system-ui,sans-serif;--mono:Mono,ui-monospace,monospace;--suave:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--hondo);overflow:hidden}
+#escena{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;font-family:var(--f);color:var(--tiza);background:var(--noche);overflow:hidden}
+.s{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .35s ease}
+.s.on{visibility:visible;opacity:1}
+
+/* la línea que se escribe: lo que llega con un clic entra barriendo de izquierda a derecha */
+[data-at]{clip-path:inset(0 100% 0 0);transition:clip-path .7s var(--suave)}
+[data-at].visto{clip-path:inset(0 0 0 0)}
+
+/* el raíl del historial: una vía que baja por la izquierda de cada commit */
+.rail{position:absolute;left:0;top:0;width:120px;height:1080px}
+.rail line{stroke:var(--lila);stroke-opacity:.45;stroke-width:6}
+.rail circle{fill:var(--noche);stroke:var(--suma);stroke-width:8}
+
+/* el commit: su hash y su mensaje, que es el título */
+.commit{position:absolute;left:120px;right:80px;top:48px;height:110px;display:flex;align-items:center;gap:34px;white-space:nowrap}
+.commit code{font:400 32px var(--mono);color:var(--lila)}
+.commit h2{font:800 70px/1 var(--f);letter-spacing:-.02em;margin:0}
+
+/* la cabecera del fichero */
+.fichero{position:absolute;left:120px;right:0;top:186px;height:84px;display:flex;align-items:center;gap:30px;padding:0 60px 0 40px;
+  background:var(--barra);font:400 34px var(--mono);color:var(--tiza);white-space:nowrap}
+.fichero .nuevo{color:var(--lila)}
+.fichero .cuenta{margin-left:auto;display:flex;gap:26px;font-weight:800}
+.mas{color:var(--suma)}.menos{color:var(--quita)}
+
+/* el bloque de diferencias, a sangre */
+.hunk{position:absolute;left:120px;right:0;top:270px}
+.l{display:grid;grid-template-columns:96px 96px 76px 1fr;align-items:center;height:104px;font:400 50px var(--mono);white-space:nowrap}
+.l i{font:400 30px var(--mono);font-style:normal;color:var(--lila);text-align:right;padding-right:22px}
+.l s{text-decoration:none;font-weight:800;text-align:center}
+.l.ctx{color:var(--lila)}
+.l.ctx span{color:#d6d0f2}
+.l.del{background:var(--banda-q);box-shadow:inset 12px 0 0 var(--quita)}
+.l.del s{color:var(--quita)}
+.l.add{background:var(--banda-s);box-shadow:inset 12px 0 0 var(--suma)}
+.l.add s{color:var(--suma)}
+.l b{font-weight:800}
+.l + .l{border-top:2px solid var(--noche)}
+
+/* el comentario de revisión, colgado de una línea */
+.coment{position:relative;margin:26px 60px 0 192px;background:var(--nota);color:var(--hondo);padding:30px 44px 34px}
+.coment::before{content:"";position:absolute;left:54px;top:-24px;border:12px solid transparent;border-bottom-color:var(--nota);border-width:0 24px 24px}
+.coment .quien{font:400 30px var(--mono);margin-bottom:10px;display:flex;gap:24px;align-items:center}
+.coment .quien em{font-style:normal;font-weight:800;border:3px solid var(--hondo);padding:2px 14px}
+.coment p{font:800 56px/1.1 var(--f);margin:0;letter-spacing:-.01em}
+
+/* 1 · la cabecera de la petición */
+.cab{position:absolute;left:180px;right:120px}
+.estado-pr{top:96px;display:flex;align-items:center;gap:36px;font:400 34px var(--mono);color:var(--lila)}
+.estado-pr .abierta{display:inline-flex;align-items:center;gap:16px;font-weight:800;color:var(--suma);border:4px solid var(--suma);padding:10px 26px}
+.estado-pr .abierta svg{width:34px;height:34px}
+.portada-t{top:200px;font:800 196px/.95 var(--f);letter-spacing:-.04em;margin:0}
+.ramas{top:470px;height:240px;width:1620px}
+.ramas svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ramas .via{fill:none;stroke-width:10;stroke-linecap:round}
+.ramas .via.main{stroke:var(--lila);stroke-opacity:.6}
+.ramas .via.guion{stroke:var(--suma)}
+.ramas .pt{fill:var(--noche);stroke-width:8}
+.ramas .pt.m{stroke:var(--lila)}.ramas .pt.g{stroke:var(--suma)}
+.ramas .chip{position:absolute;font:800 46px var(--mono);padding:8px 26px;background:var(--noche)}
+.ramas .chip.g{left:420px;top:0;color:var(--suma);border:4px solid var(--suma)}
+.ramas .chip.m{left:1290px;top:150px;color:var(--tiza);border:4px solid var(--lila)}
+.ramas .dice{position:absolute;left:0;top:10px;font:400 36px var(--f);color:var(--lila)}
+.desc{top:780px;font:400 50px/1.3 var(--f);color:var(--tiza);border-left:10px solid var(--lila);padding-left:40px}
+.desc small{display:block;font:400 32px var(--mono);color:var(--lila);margin-top:22px}
+
+/* 2 · la pregunta: un hilo con tres respuestas */
+.respuestas{margin:0 60px 0 192px;border-left:6px solid var(--nota);padding:10px 0 0 40px}
+.respuestas div{display:flex;align-items:center;gap:26px;height:74px;font:400 42px var(--f)}
+.respuestas div::before{content:"";width:34px;height:34px;border-radius:50%;border:5px solid var(--lila);flex:none}
+.respuestas .remate{font-weight:800;color:var(--nota);margin-top:8px}
+.respuestas .remate::before{border-color:var(--nota);background:var(--nota)}
+
+/* 4 · la cifra: el resumen del cambio, en enorme */
+.resumen{position:absolute;left:180px;right:120px;top:300px;bottom:130px;display:grid;grid-template-columns:auto 1fr;gap:90px;align-items:center}
+.resumen .num{font:800 330px/.85 var(--mono);letter-spacing:-.06em;display:flex;flex-direction:column;gap:30px}
+.resumen .num .menos{font-size:200px;position:relative;width:max-content}
+.resumen .num .menos::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:16px;background:var(--quita)}
+.resumen .lista .l{grid-template-columns:76px 1fr;height:92px;font-size:42px}
+.resumen .lista p{font:400 42px/1.3 var(--f);color:var(--tiza);margin:40px 0 0}
+.espera{position:absolute;left:180px;top:420px;font:800 330px/.85 var(--mono);color:var(--barra);letter-spacing:-.06em;transition:opacity .3s ease}
+.s[data-ov="cifra"][data-at="1"] .espera{opacity:0}
+
+/* 5 · el bucle: cuatro comprobaciones que pasan de pendiente a correcto */
+.checks{position:absolute;left:120px;right:0;top:270px}
+.ck{display:grid;grid-template-columns:150px 130px 1fr auto;align-items:center;height:172px;padding-right:60px;border-bottom:2px solid var(--barra)}
+.ck svg{width:76px;height:76px;justify-self:center}
+.ck .anillo{fill:none;stroke:var(--lila);stroke-width:7;stroke-dasharray:14 11}
+.ck .tic{fill:none;stroke:var(--hondo);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .5s ease .35s}
+.ck .lleno{fill:var(--suma);transform:scale(0);transform-origin:38px 38px;transition:transform .45s var(--suave)}
+.ck .n{font:800 56px var(--mono);color:var(--lila)}
+.ck b{display:block;font:800 64px/1 var(--f)}
+.ck span{display:block;font:400 34px var(--mono);color:var(--lila);margin-top:12px}
+.ck em{font:800 36px var(--mono);font-style:normal;color:var(--lila);transition:color .4s ease}
+.ck em::after{content:"pendiente"}
+/* aquí lo revelado no se oculta: cambia de estado */
+.checks [data-at]{clip-path:none}
+.ck:is(.hecho,.visto){background:linear-gradient(90deg,var(--banda-s),transparent 75%)}
+.ck:is(.hecho,.visto) .lleno{transform:scale(1)}
+.ck:is(.hecho,.visto) .tic{stroke-dashoffset:0}
+.ck:is(.hecho,.visto) .anillo{stroke:var(--suma);stroke-dasharray:none}
+.ck:is(.hecho,.visto) .n{color:var(--suma)}
+.ck:is(.hecho,.visto) em{color:var(--suma)}
+.ck:is(.hecho,.visto) em::after{content:"correcto"}
+
+/* 6 · el código: un fichero nuevo entero, y su comprobación */
+.s[data-ov="codigo"] .hunk{right:740px}
+.s[data-ov="codigo"] .l{height:84px;font-size:38px;grid-template-columns:20px 96px 64px 1fr}
+.s[data-ov="codigo"] .l .a{color:#9fdcff}
+.s[data-ov="codigo"] .l .k{color:var(--lila)}
+.prueba{position:absolute;right:60px;top:300px;width:640px;background:var(--hondo);border-top:10px solid var(--nota);padding:30px 36px 36px;font:400 32px/1.45 var(--mono)}
+.prueba .t{font:800 36px var(--f);color:var(--nota);margin-bottom:18px}
+.prueba div{white-space:pre-wrap}
+.prueba .k{color:var(--lila)}
+.prueba .ok{color:var(--suma)}.prueba .ko{color:var(--quita)}
+
+/* 7 · la frase: un comentario de revisión, sin resolver */
+.s[data-ov="frase"] .coment{margin-top:40px;padding:44px 60px 56px}
+.s[data-ov="frase"] .coment p{font-size:124px;line-height:1;letter-spacing:-.03em}
+.s[data-ov="frase"] .coment .pie{font:400 40px/1.3 var(--f);margin-top:34px}
+
+/* 8 · lo vivo: la vista previa del despliegue */
+.despliegue{position:absolute;left:120px;right:0;top:186px;height:84px;display:flex;align-items:center;gap:30px;padding:0 60px 0 40px;background:var(--barra);font:400 34px var(--mono);white-space:nowrap}
+.despliegue .luz{width:26px;height:26px;border-radius:50%;background:var(--nota);animation:late 1.2s ease-in-out infinite}
+.despliegue .listo{margin-left:auto;color:var(--nota);font-weight:800}
+.despliegue .listo::after{content:"desplegando"}
+.s[data-ov="vivo"][data-at="1"] .despliegue .luz{background:var(--suma);animation:none}
+.s[data-ov="vivo"][data-at="1"] .despliegue .listo{color:var(--suma)}
+.s[data-ov="vivo"][data-at="1"] .despliegue .listo::after{content:"lista"}
+@keyframes late{50%{opacity:.25}}
+.marco{position:absolute;left:180px;right:60px;top:310px;bottom:120px;background:var(--hondo);border:4px solid var(--suma);overflow:hidden}
+.marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.marco .planb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:60px;font:400 40px/1.4 var(--mono);color:var(--tiza)}
+.marco:not(.caido) .planb{display:none}
+.marco.caido{border-color:var(--nota)}
+.marco .estado{position:absolute;left:30px;bottom:22px;font:400 30px var(--mono);color:var(--nota)}
+
+/* 9 · el cierre: fusionar */
+.s[data-ov="cierre"] .l{height:100px;font-size:46px}
+.fusion{position:absolute;left:180px;right:60px;top:640px;height:330px}
+.boton,.hecha{position:absolute;inset:0;display:flex;align-items:center;gap:60px;padding:0 70px}
+.boton{border:5px dashed var(--lila);font:800 84px var(--f);color:var(--lila)}
+.boton small{font:400 34px var(--mono);margin-left:auto}
+.hecha{background:var(--suma);color:var(--hondo)}
+.hecha svg{width:150px;height:150px;flex:none}
+.hecha .gracias{font:800 200px/1 var(--f);letter-spacing:-.04em}
+.hecha small{font:400 36px/1.3 var(--mono);margin-left:auto;text-align:right}
+.s[data-ov="cierre"][data-at="1"] .estado-cierre .abierta{color:var(--lila);border-color:var(--lila)}
+
+#hud{position:absolute;right:60px;bottom:36px;font:400 30px var(--mono);color:var(--lila);display:flex;gap:36px;z-index:5}
+#hud b{color:var(--tiza);font-weight:800}
+body[data-ov="portada"] #hud{display:none}
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:var(--hondo);color:var(--tiza);padding:22px 32px;font:20px/1.5 var(--f);display:none;border-top:6px solid var(--nota);z-index:40}
+#notas h4{font:800 20px var(--mono);color:var(--nota);margin:0 0 8px}
+#notas.on{display:block}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div id="escena">
+
+<section class="s" data-ov="portada">
+  <svg class="rail" viewBox="0 0 120 1080" aria-hidden="true"><line x1="64" y1="0" x2="64" y2="1080"/></svg>
+  <div class="cab estado-pr">
+    <span class="abierta"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="currentColor"/></svg>abierta</span>
+    <span>petición de cambios, la abre quien da la charla</span>
+  </div>
+  <h1 class="cab portada-t">El guion manda.</h1>
+  <div class="cab ramas">
+    <svg viewBox="0 0 1620 240" aria-hidden="true">
+      <path class="via main" d="M0 190 H1620"/>
+      <path class="via guion" d="M150 190 C260 190 260 50 370 50 H1000 C1110 50 1110 190 1220 190"/>
+      <circle class="pt m" cx="150" cy="190" r="18"/>
+      <circle class="pt g" cx="760" cy="50" r="16"/><circle class="pt g" cx="830" cy="50" r="16"/><circle class="pt g" cx="900" cy="50" r="16"/>
+      <circle class="pt m" cx="1220" cy="190" r="24"/>
+    </svg>
+    <span class="chip g">guion</span>
+    <span class="chip m">main</span>
+  </div>
+  <div class="cab desc">Una charla se escribe en un sitio y se enseña en otro.<small>9 commits, de la rama guion a la rama main</small></div>
+</section>
+
+<section class="s" data-ov="pregunta">
+  <svg class="rail" viewBox="0 0 120 1080" aria-hidden="true"><line x1="64" y1="0" x2="64" y2="1080"/><circle cx="64" cy="103" r="20"/></svg>
+  <header class="commit"><code>4e1a07c</code><h2>¿Dónde está el texto de tu última charla?</h2></header>
+  <div class="fichero"><span>charla/ultima.md</span><span class="cuenta"><span class="lila" style="color:var(--lila);font-weight:400">sin cambios</span></span></div>
+  <div class="hunk">
+    <div class="l ctx"><i>13</i><i>13</i><s></s><span>Lo que iba a decir en cada slide</span></div>
+    <div class="coment">
+      <div class="quien"><em>revisión</em>en la línea 13</div>
+      <p>¿Y dónde está ahora?</p>
+    </div>
+    <div class="respuestas" data-at="1">
+      <div>En las notas del deck.</div>
+      <div>En un documento aparte.</div>
+      <div>En mi cabeza.</div>
+      <div class="remate">Tres sitios, y los tres dicen cosas distintas.</div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-ov="cambio">
+  <svg class="rail" viewBox="0 0 120 1080" aria-hidden="true"><line x1="64" y1="0" x2="64" y2="1080"/><circle cx="64" cy="103" r="20"/></svg>
+  <header class="commit"><code>9b3d52f</code><h2>Antes y después</h2></header>
+  <div class="fichero"><span>preparar-charla.md</span><span class="cuenta"><span class="mas">+3</span><span class="menos">−3</span></span></div>
+  <div class="hunk">
+    <div class="l ctx"><i>21</i><i>21</i><s></s><span>## Así se prepara una charla</span></div>
+    <div class="l del" data-at="1"><i>22</i><i></i><s>−</s><span>El texto, en las notas de cada slide</span></div>
+    <div class="l del" data-at="1"><i>23</i><i></i><s>−</s><span>Cambias una frase al ensayar</span></div>
+    <div class="l del" data-at="1"><i>24</i><i></i><s>−</s><span>La nota se queda vieja</span></div>
+    <div class="l add" data-at="2"><i></i><i>22</i><s>+</s><span>El texto, en <b>un guion</b></span></div>
+    <div class="l add" data-at="2"><i></i><i>23</i><s>+</s><span>El deck solo dibuja</span></div>
+    <div class="l add" data-at="2"><i></i><i>24</i><s>+</s><span>Una orden <b>los pone de acuerdo</b></span></div>
+  </div>
+</section>
+
+<section class="s" data-ov="cifra">
+  <svg class="rail" viewBox="0 0 120 1080" aria-hidden="true"><line x1="64" y1="0" x2="64" y2="1080"/><circle cx="64" cy="103" r="20"/></svg>
+  <header class="commit"><code>c07e2aa</code><h2>¿Cuántos sitios tocas para cambiar una frase?</h2></header>
+  <div class="fichero"><span>resumen del cambio</span></div>
+  <div class="espera" aria-hidden="true">+? −?</div>
+  <div class="resumen" data-at="1">
+    <div class="num"><span class="mas">+1</span><span class="menos">−3</span></div>
+    <div class="lista">
+      <div class="l add"><s>+</s><span>el guion</span></div>
+      <div class="l del"><s>−</s><span>las notas del deck</span></div>
+      <div class="l del"><s>−</s><span>un documento aparte</span></div>
+      <div class="l del"><s>−</s><span>tu cabeza</span></div>
+      <p>Un sitio: el guion. Los decks se ponen al día solos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-ov="bucle">
+  <svg class="rail" viewBox="0 0 120 1080" aria-hidden="true"><line x1="64" y1="0" x2="64" y2="1080"/><circle cx="64" cy="103" r="20"/></svg>
+  <header class="commit"><code>5f9c1e8</code><h2>Un bucle de cuatro pasos</h2></header>
+  <div class="fichero"><span>comprobaciones de esta petición</span></div>
+  <div class="checks">
+    <div class="ck hecho"><svg viewBox="0 0 76 76" aria-hidden="true"><circle class="lleno" cx="38" cy="38" r="34"/><circle class="anillo" cx="38" cy="38" r="34"/><path class="tic" d="M22 39 L33 50 L55 27"/></svg><span class="n">01</span><div><b>Escribir</b><span>el guion, en Markdown</span></div><em></em></div>
+    <div class="ck" data-at="1"><svg viewBox="0 0 76 76" aria-hidden="true"><circle class="lleno" cx="38" cy="38" r="34"/><circle class="anillo" cx="38" cy="38" r="34"/><path class="tic" d="M22 39 L33 50 L55 27"/></svg><span class="n">02</span><div><b>Sincronizar</b><span>el guion pasa a las notas de cada deck</span></div><em></em></div>
+    <div class="ck" data-at="2"><svg viewBox="0 0 76 76" aria-hidden="true"><circle class="lleno" cx="38" cy="38" r="34"/><circle class="anillo" cx="38" cy="38" r="34"/><path class="tic" d="M22 39 L33 50 L55 27"/></svg><span class="n">03</span><div><b>Revisar</b><span>puntuar, tachar, cambiar y comentar</span></div><em></em></div>
+    <div class="ck" data-at="3"><svg viewBox="0 0 76 76" aria-hidden="true"><circle class="lleno" cx="38" cy="38" r="34"/><circle class="anillo" cx="38" cy="38" r="34"/><path class="tic" d="M22 39 L33 50 L55 27"/></svg><span class="n">04</span><div><b>La ronda</b><span>lo anotado sale junto, y se aplica</span></div><em></em></div>
+  </div>
+</section>
+
+<section class="s" data-ov="codigo">
+  <svg class="rail" viewBox="0 0 120 1080" aria-hidden="true"><line x1="64" y1="0" x2="64" y2="1080"/><circle cx="64" cy="103" r="20"/></svg>
+  <header class="commit"><code>e2d8b16</code><h2>Así se escribe una slide</h2></header>
+  <div class="fichero"><span>guion/una-idea.md</span><span class="nuevo">fichero nuevo</span><span class="cuenta"><span class="mas">+7</span></span></div>
+  <div class="hunk">
+    <div class="l add"><i></i><i>1</i><s>+</s><span><span class="a">### 2. Una idea</span> <span class="k">&lt;!-- ov=idea --&gt;</span></span></div>
+    <div class="l add"><i></i><i>2</i><s>+</s><span></span></div>
+    <div class="l add"><i></i><i>3</i><s>+</s><span>Lo que dices al entrar. [clic]</span></div>
+    <div class="l add"><i></i><i>4</i><s>+</s><span></span></div>
+    <div class="l add"><i></i><i>5</i><s>+</s><span><b class="a">**El remate**</b></span></div>
+    <div class="l add"><i></i><i>6</i><s>+</s><span></span></div>
+    <div class="l add"><i></i><i>7</i><s>+</s><span>Lo que dices en el segundo paso.</span></div>
+  </div>
+  <div class="prueba" data-at="1">
+    <div class="t">Y se comprueba</div>
+    <div><span class="k">$</span> factory check mi-charla</div>
+    <div class="ok">✓ Al día: 3 slides, 4 pasos</div>
+    <div>&nbsp;</div>
+    <div><span class="k">$</span> factory check mi-charla</div>
+    <div class="ko">✗ «Una idea»: el guion tiene 2 pasos y el diseño 1</div>
+  </div>
+</section>
+
+<section class="s" data-ov="frase">
+  <svg class="rail" viewBox="0 0 120 1080" aria-hidden="true"><line x1="64" y1="0" x2="64" y2="1080"/><circle cx="64" cy="103" r="20"/></svg>
+  <header class="commit"><code>71aa4d0</code><h2>La víspera de la charla</h2></header>
+  <div class="fichero"><span>slides/todas</span><span class="cuenta"><span class="lila" style="color:var(--lila);font-weight:400">sin cambios</span></span></div>
+  <div class="hunk">
+    <div class="l ctx"><i>1</i><i>1</i><s></s><span>Las notas, tal como estaban</span></div>
+    <div class="coment">
+      <div class="quien"><em>sin resolver</em>en la línea 1</div>
+      <p>«Luego lo cambio en las slides.»</p>
+      <div class="pie">La frase que más se oye la víspera de una charla.</div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-ov="vivo">
+  <svg class="rail" viewBox="0 0 120 1080" aria-hidden="true"><line x1="64" y1="0" x2="64" y2="1080"/><circle cx="64" cy="103" r="20"/></svg>
+  <header class="commit"><code>3c6f9e2</code><h2>Algo vivo, dentro de la slide</h2></header>
+  <div class="despliegue"><span class="luz"></span><span>vista previa de esta rama</span><span class="listo"></span></div>
+  <div class="marco app" data-at="1" data-src="../vivo.html?fondo=100c20&amp;tinta=f3f0ff&amp;acento=45e3a4">
+    <div class="planb">Plan B: la vista previa no responde.<br>Aquí iría una página contando segundos.</div>
+    <span class="estado"></span>
+  </div>
+</section>
+
+<section class="s" data-ov="cierre">
+  <svg class="rail" viewBox="0 0 120 1080" aria-hidden="true"><line x1="64" y1="0" x2="64" y2="1080"/><circle cx="64" cy="103" r="20"/></svg>
+  <header class="commit"><code>a8e0f35</code><h2>Para llevar</h2></header>
+  <div class="fichero"><span>para-llevar.md</span><span class="cuenta"><span class="mas">+3</span></span></div>
+  <div class="hunk">
+    <div class="l add"><i></i><i>1</i><s>+</s><span><b>El texto,</b> en un sitio.</span></div>
+    <div class="l add"><i></i><i>2</i><s>+</s><span><b>El dibujo,</b> en otro.</span></div>
+    <div class="l add"><i></i><i>3</i><s>+</s><span><b>Una orden</b> comprueba que cuentan lo mismo.</span></div>
+  </div>
+  <div class="fusion">
+    <div class="boton">Fusionar<small>todas las comprobaciones, correctas</small></div>
+    <div class="hecha" data-at="1">
+      <svg viewBox="0 0 150 150" aria-hidden="true"><path d="M30 20 V130 M30 40 C30 90 120 60 120 110 V130" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/><circle cx="30" cy="130" r="0"/></svg>
+      <span class="gracias">Gracias.</span>
+      <small>fusionada en main<br>¿preguntas?</small>
+    </div>
+  </div>
+</section>
+
+  <div id="hud"><span>commit <b data-hud="slide"></b></span><b data-hud="tiempo"></b></div>
+</div>
+<aside id="notas"></aside>
+
+<script>
+/*GUION:inicio — lo escribe scripts/sync-deck.mjs desde guion-slides.md. No editar a mano.*/
+const CHAPTERS = [{"long":"Apertura","min":0,"short":"Apertura"},{"long":"El problema","min":2,"short":"El problema"},{"long":"El bucle","min":3,"short":"El bucle"},{"long":"Cierre","min":1,"short":"Cierre"}];
+const STEPS = [{"ov":"portada","at":0,"t":"Portada","n":"<p>Portada. El título y de qué va: una charla se escribe en un sitio y se enseña en otro.</p>","ch":-1},{"ov":"pregunta","at":0,"t":"¿Dónde está el texto?","n":"<p>Una pregunta a la sala. El texto de vuestra última charla, lo que ibais a decir en cada slide, ¿dónde está ahora? <b>[clic]</b></p>","ch":1},{"ov":"pregunta","at":1,"t":"¿Dónde está el texto? · En tres sitios","n":"<p>En las notas del deck, en un documento aparte y en vuestra cabeza. Y los tres dicen cosas distintas.</p>","ch":1},{"ov":"cambio","at":0,"t":"Antes y después","n":"<p>Así se prepara casi siempre una charla. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":1,"t":"Antes y después · Lo de siempre","n":"<p>Se escribe en las notas de cada slide. Se ensaya, se cambia de palabra una frase, y la nota se queda vieja. Con dos versiones del deck, se queda vieja dos veces. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":2,"t":"Antes y después · La mejora","n":"<p>El texto vive en un guion, en un fichero. El deck solo dibuja. Una orden lleva el guion a las notas, y otra falla si el dibujo y el guion no cuentan los mismos pasos.</p>","ch":1},{"ov":"cifra","at":0,"t":"Una cifra","n":"<p>¿Cuántos sitios hay que tocar para cambiar una frase? <b>[clic]</b></p>","ch":1},{"ov":"cifra","at":1,"t":"Una cifra · Uno","n":"<p>Uno. El guion. Los decks que haya se ponen al día solos.</p>","ch":1},{"ov":"bucle","at":0,"t":"Cuatro pasos","n":"<p>El trabajo es un bucle de cuatro pasos. Primero, escribir: el guion, en Markdown. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":1,"t":"Cuatro pasos · Sincronizar","n":"<p>Segundo: sincronizar. El guion pasa a las notas de cada deck. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":2,"t":"Cuatro pasos · Revisar","n":"<p>Tercero: revisar. Se abre el deck con un panel encima y se puntúa cada slide, se tacha, se cambia, se comenta. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":3,"t":"Cuatro pasos · La ronda","n":"<p>Cuarto: la ronda. Todo lo anotado sale junto, como datos, y quien lo recibe lo aplica. Y se vuelve a empezar.</p>","ch":2},{"ov":"codigo","at":0,"t":"Así se escribe","n":"<p>Esto es una slide en el guion: un título con su nombre, lo que se dice, y una línea en negrita por cada clic. <b>[clic]</b></p>","ch":2},{"ov":"codigo","at":1,"t":"Así se escribe · Y se comprueba","n":"<p>Y esto es lo que la comprueba. Si el guion dice tres pasos y el dibujo tiene dos, falla, y dice cuál.</p>","ch":2},{"ov":"frase","at":0,"t":"La frase","n":"<p>La frase que más se oye la víspera de una charla: «luego lo cambio en las slides». Y no se cambia.</p>","ch":2},{"ov":"vivo","at":0,"t":"En vivo","n":"<p>Una slide puede llevar dentro algo vivo: una terminal, una página, una aplicación. <b>[clic]</b></p>","ch":2},{"ov":"vivo","at":1,"t":"En vivo · Con su plan B","n":"<p>Aquí hay una página de verdad, contando. Si lo de dentro no responde, la slide enseña su plan B y la charla sigue.</p>","ch":2},{"ov":"cierre","at":0,"t":"Para llevar","n":"<p>Tres cosas para llevar. El texto, en un sitio. El dibujo, en otro. Y una orden que comprueba que cuentan lo mismo. <b>[clic]</b></p>","ch":3},{"ov":"cierre","at":1,"t":"Para llevar · Gracias","n":"<p>Gracias. Preguntas.</p>","ch":3}];
+/*GUION:fin*/
+</script>
+<script src="../motor.js"></script>
+</body>
+</html>

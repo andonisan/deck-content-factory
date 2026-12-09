@@ -1,0 +1,7 @@
+{
+  "titulo": "Petición de cambios",
+  "idea": "No hay slides: la charla entera es una petición de cambios que la sala revisa a pantalla completa, commit a commit, con un diff a sangre por slide y comentarios de revisión en línea.",
+  "origen": "Portado de la propuesta «PR» de una charla",
+  "cuando": "Para charlas de ingeniería, revisión de código, procesos o calidad ante gente que revisa diffs a diario, sobre todo si se cuenta un antes y un después. No para un público no técnico, ni para una charla de historias, fotos o mucho texto corrido.",
+  "fuentes": ["Bricolage Grotesque", "JetBrains Mono"]
+}
