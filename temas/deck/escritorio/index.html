@@ -96,7 +96,10 @@ p{margin:0}
 .busca .campo svg{flex:none}
 .busca .res{margin-top:24px;font-size:38px;transition-delay:0s}
 .busca .c{padding:28px 34px}
+.busca .ando{position:absolute;left:38px;top:214px;font:400 34px/1 var(--mono);color:#5d6480;transition:opacity .2s}
+.s[data-at="1"] .busca .ando{opacity:0}
 .r{width:500px;height:372px}
+.r .b::before{display:none}
 .r .c{font-size:50px;line-height:1.12;font-weight:800;letter-spacing:-.01em}
 .r .c mark{background:var(--coral);color:inherit;padding:0 8px;border-radius:6px}
 .r .c small{display:block;margin-top:26px;font:400 28px/1.2 var(--mono)}
@@ -151,13 +154,14 @@ p{margin:0}
 .p4 .vuelta{display:flex;align-items:center;gap:20px;margin-top:6px;font:400 30px/1 var(--mono)}
 
 /* 6 código: un editor y una terminal */
-.editor{left:80px;top:232px;width:800px;height:640px}
+.editor{left:80px;top:232px;width:800px;height:500px}
+.v pre{font-variant-ligatures:none!important}
 .editor pre{margin:0;padding:30px 0;font:400 30px/1.5 var(--mono);counter-reset:l;white-space:pre}
 .editor pre span.l{display:block;counter-increment:l;min-height:45px}
 .editor pre span.l::before{content:counter(l);display:inline-block;width:58px;margin-right:26px;text-align:right;color:rgba(18,22,46,.45)}
 .editor .k{font-weight:400;background:var(--mostaza);border-radius:5px;padding:2px 4px}
 .editor .g{color:#5d6480}
-.term{left:800px;top:500px;width:850px;height:520px}
+.term{left:800px;top:580px;width:850px;height:440px}
 .term pre{margin:0;padding:30px 34px;font:400 30px/1.5 var(--mono);white-space:pre}
 .term .p{color:var(--gris)}.term .ok{color:var(--menta)}.term .ko{color:#ff9d88}
 
@@ -172,9 +176,9 @@ p{margin:0}
 .s.on .frase{animation:abre .5s var(--muelle) .15s backwards}
 
 /* 8 en vivo: una ventana de navegador de verdad */
-.archivo{position:absolute;left:700px;top:430px;width:360px;text-align:center;font:400 34px/1.2 var(--mono);color:var(--papel)}
+.archivo{position:absolute;left:670px;top:380px;width:400px;text-align:center;font:400 40px/1.2 var(--mono);color:var(--papel)}
 .archivo svg{display:block;margin:0 auto 14px}
-.archivo .cursor{position:absolute;left:214px;top:150px}
+.archivo .cursor{position:absolute;left:290px;top:170px}
 .marco{position:absolute;left:80px;top:232px;width:1580px;height:806px;background:var(--papel);border:4px solid var(--tinta);border-radius:12px;box-shadow:12px 12px 0 rgba(13,17,40,.45);overflow:hidden}
 .marco .dir{position:absolute;left:0;right:0;top:60px;height:76px;display:flex;align-items:center;gap:22px;padding:0 24px;border-bottom:4px solid var(--tinta);background:var(--gris)}
 .marco .dir b{flex:1;font:400 30px/1 var(--mono);background:#fff;border:4px solid var(--tinta);border-radius:30px;padding:10px 26px}
@@ -187,15 +191,15 @@ p{margin:0}
 /* 9 cierre: queda una ventana */
 .llevar{left:80px;top:124px;width:1580px;height:900px}
 .llevar ul{list-style:none;margin:0;padding:40px 54px}
-.llevar li{display:flex;align-items:center;gap:34px;font-size:66px;line-height:1.1;padding:30px 0;border-bottom:4px solid rgba(18,22,46,.16)}
+.llevar li{display:flex;align-items:center;gap:34px;font-size:58px;line-height:1.1;padding:30px 0;border-bottom:4px solid rgba(18,22,46,.16)}
 .llevar li:last-child{border:0}
 .llevar li b{font-weight:800}
 .llevar li::before{content:"";flex:none;width:62px;height:62px;border:4px solid var(--tinta);border-radius:10px;
   background:linear-gradient(-45deg,transparent 42%,var(--tinta) 42% 56%,transparent 56%) 14px 0/50px 50px no-repeat,linear-gradient(45deg,transparent 42%,var(--tinta) 42% 58%,transparent 58%) 2px 20px/26px 26px no-repeat,var(--menta)}
-.gracias{left:820px;top:560px;width:760px}
-.gracias .c{padding:34px 44px 44px}
-.gracias h1{margin:0;font:800 150px/1 var(--f);letter-spacing:-.035em}
-.gracias .boton{display:inline-block;margin-top:30px;font:800 40px/1 var(--f);border:4px solid var(--tinta);border-radius:12px;padding:16px 34px;background:var(--menta);box-shadow:6px 6px 0 var(--tinta)}
+.gracias{left:850px;top:650px;width:740px}
+.gracias .c{padding:22px 44px 36px}
+.gracias h1{margin:0;font:800 122px/1 var(--f);letter-spacing:-.035em}
+.gracias .boton{display:inline-block;margin-top:22px;font:800 40px/1 var(--f);border:4px solid var(--tinta);border-radius:12px;padding:16px 34px;background:var(--menta);box-shadow:6px 6px 0 var(--tinta)}
 
 #notas{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:var(--papel);color:var(--tinta);padding:20px 28px;font:20px/1.5 var(--f);display:none;border-top:6px solid var(--tinta);z-index:40}
 #notas h4{margin:0 0 8px;font:400 18px/1.2 var(--mono)}
@@ -265,6 +269,7 @@ p{margin:0}
     <div class="b"><span>buscar</span></div>
     <div class="c">
       <div class="campo"><svg width="58" height="58" viewBox="0 0 58 58"><circle cx="24" cy="24" r="17" fill="none" stroke="#12162e" stroke-width="7"/><path d="M37 37l16 16" stroke="#12162e" stroke-width="8" stroke-linecap="round"/></svg>¿Dónde está el texto de tu última charla?</div>
+      <span class="ando">buscando en todas partes…</span>
       <p class="res" data-at="1">Tres resultados. Y los tres dicen cosas distintas.</p>
     </div>
   </div>
@@ -335,7 +340,7 @@ p{margin:0}
 <section class="s" data-ov="vivo">
   <h2 class="rot">Algo vivo, dentro de la slide</h2>
   <div class="archivo">
-    <svg width="150" height="180" viewBox="0 0 96 116"><path d="M6 4h58l26 26v82H6z" fill="#f6f3ea" stroke="#12162e" stroke-width="5" stroke-linejoin="round"/><path d="M64 4v26h26" fill="#f9cf4a" stroke="#12162e" stroke-width="5" stroke-linejoin="round"/><circle cx="48" cy="72" r="20" fill="none" stroke="#12162e" stroke-width="5"/><path d="M48 60v13l9 6" fill="none" stroke="#12162e" stroke-width="5" stroke-linecap="round"/></svg>
+    <svg width="200" height="240" viewBox="0 0 96 116"><path d="M6 4h58l26 26v82H6z" fill="#f6f3ea" stroke="#12162e" stroke-width="5" stroke-linejoin="round"/><path d="M64 4v26h26" fill="#f9cf4a" stroke="#12162e" stroke-width="5" stroke-linejoin="round"/><circle cx="48" cy="72" r="20" fill="none" stroke="#12162e" stroke-width="5"/><path d="M48 60v13l9 6" fill="none" stroke="#12162e" stroke-width="5" stroke-linecap="round"/></svg>
     <svg class="cursor" width="70" height="84" viewBox="0 0 70 84"><path d="M6 6v62l17-14 12 26 14-7-12-25h24z" fill="#f6f3ea" stroke="#12162e" stroke-width="6" stroke-linejoin="round"/></svg>
     una página<br>que cuenta
   </div>

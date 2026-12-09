@@ -57,7 +57,7 @@ svg.defs{position:absolute;width:0;height:0}
 .cartela{position:absolute;background:var(--amarillo);border:5px solid var(--tinta);padding:12px 24px;font-size:34px;line-height:1.2;text-transform:uppercase;box-shadow:7px 7px 0 var(--tinta);z-index:2}
 .cartela.roja{background:var(--rojo);color:var(--blanco)}.cartela.cian{background:var(--cian)}.cartela.blanca{background:var(--blanco)}
 .boc{position:absolute;background:var(--blanco);border:5px solid var(--tinta);border-radius:64px;padding:22px 38px;font-size:36px;line-height:1.18;text-transform:uppercase;text-align:center;z-index:2}
-.boc::after{content:"";position:absolute;left:var(--cola,90px);bottom:-25px;width:42px;height:42px;background:var(--blanco);border:solid var(--tinta);border-width:0 5px 5px 0;transform:rotate(45deg) skew(18deg,18deg)}
+.boc::after{content:"";position:absolute;left:var(--cola,90px);bottom:-25px;width:42px;height:42px;background:var(--blanco);border:solid var(--tinta);border-width:0 5px 5px 0;transform:rotate(45deg) skew(18deg,18deg);z-index:-1}
 .boc.cola-der::after{left:auto;right:var(--cola,90px)}
 .boc.cola-no::after{display:none}
 .ono{position:absolute;font:400 88px/0.9 var(--tit);color:var(--amarillo);-webkit-text-stroke:9px var(--tinta);paint-order:stroke fill;letter-spacing:.03em;transform:rotate(-8deg);text-shadow:7px 7px 0 var(--tinta);z-index:2;white-space:nowrap}

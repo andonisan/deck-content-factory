@@ -74,7 +74,7 @@
     const s = document.querySelector('.s.on');
     if (!s) return;
     mundo.dataset.ov = s.dataset.ov;
-    mundo.dataset.at = s.dataset.at;
+    mundo.dataset.paso = s.dataset.at;
     pintar(s.dataset.ov, +s.dataset.at);
     const c = encuadre(s);
     if (!ahora || c.x !== ahora.x || c.y !== ahora.y || c.k !== ahora.k || c.r !== ahora.r) volar(c);

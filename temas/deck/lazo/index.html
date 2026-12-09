@@ -36,7 +36,7 @@ html,body{margin:0;height:100%;background:var(--noche);overflow:hidden}
 .paso-por-encima{stroke:var(--noche);stroke-width:7}
 /* lo que solo existe en un encuadre */
 .w{opacity:0;transition:opacity .3s ease}
-#mundo[data-ov="pregunta"][data-at="1"] .w-pregunta,
+#mundo[data-ov="pregunta"][data-paso="1"] .w-pregunta,
 #mundo[data-ov="bucle"] .w-bucle,
 #mundo[data-ov="frase"] .w-frase,
 #mundo[data-ov="cierre"] .w-cierre{opacity:1;transition:opacity .7s ease .7s}
@@ -47,12 +47,12 @@ html,body{margin:0;height:100%;background:var(--noche);overflow:hidden}
 .est circle{fill:var(--noche);stroke:var(--bruma);stroke-width:5;transition:fill .5s ease .5s,stroke .5s ease .5s}
 .est text{font:700 30px var(--d);fill:var(--bruma);text-anchor:middle;dominant-baseline:central;transition:fill .5s ease .5s}
 .est .onda{fill:none;stroke:var(--hueso);stroke-width:4;opacity:0}
-#mundo[data-at="0"] .est.e0 circle:not(.onda),#mundo[data-at="1"] .est:is(.e0,.e1) circle:not(.onda),
-#mundo[data-at="2"] .est:is(.e0,.e1,.e2) circle:not(.onda),#mundo[data-at="3"] .est circle:not(.onda){fill:var(--hueso);stroke:var(--noche)}
-#mundo[data-at="0"] .est.e0 text,#mundo[data-at="1"] .est:is(.e0,.e1) text,
-#mundo[data-at="2"] .est:is(.e0,.e1,.e2) text,#mundo[data-at="3"] .est text{fill:var(--noche)}
-#mundo[data-ov="bucle"][data-at="0"] .e0 .onda,#mundo[data-ov="bucle"][data-at="1"] .e1 .onda,
-#mundo[data-ov="bucle"][data-at="2"] .e2 .onda,#mundo[data-ov="bucle"][data-at="3"] .e3 .onda{animation:onda 1.1s ease-out .8s 1 both}
+#mundo[data-paso="0"] .est.e0 circle:not(.onda),#mundo[data-paso="1"] .est:is(.e0,.e1) circle:not(.onda),
+#mundo[data-paso="2"] .est:is(.e0,.e1,.e2) circle:not(.onda),#mundo[data-paso="3"] .est circle:not(.onda){fill:var(--hueso);stroke:var(--noche)}
+#mundo[data-paso="0"] .est.e0 text,#mundo[data-paso="1"] .est:is(.e0,.e1) text,
+#mundo[data-paso="2"] .est:is(.e0,.e1,.e2) text,#mundo[data-paso="3"] .est text{fill:var(--noche)}
+#mundo[data-ov="bucle"][data-paso="0"] .e0 .onda,#mundo[data-ov="bucle"][data-paso="1"] .e1 .onda,
+#mundo[data-ov="bucle"][data-paso="2"] .e2 .onda,#mundo[data-ov="bucle"][data-paso="3"] .e3 .onda{animation:onda 1.1s ease-out .8s 1 both}
 @keyframes onda{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.3)}}
 .est .onda{transform-box:fill-box;transform-origin:center}
 .w-frase text{font:700 37px var(--d);fill:var(--noche);dominant-baseline:central;letter-spacing:.01em}
@@ -102,7 +102,7 @@ p{font-size:40px;line-height:1.3;color:var(--bruma)}
 
 /* código: la cámara entra en la banda y el texto va escrito en ella */
 [data-ov="codigo"] h2{position:absolute;left:110px;top:92px;font-size:68px}
-pre{position:absolute;top:540px;translate:0 -50%;margin:0;font:400 34px/1.42 var(--mono);color:var(--hueso);white-space:pre}
+pre{position:absolute;top:540px;translate:0 -50%;margin:0;font:400 34px/1.42 var(--mono);color:var(--hueso);white-space:pre;font-variant-ligatures:none}
 pre.guion{left:110px}pre.orden{left:1040px}
 pre .c{color:var(--bruma)}pre .a{color:var(--ambar)}pre .ok{color:var(--menta)}pre .ko{color:var(--coral)}
 .rotulo{position:absolute;top:868px;font-size:36px;color:var(--bruma)}
