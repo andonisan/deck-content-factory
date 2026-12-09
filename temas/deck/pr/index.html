@@ -26,8 +26,8 @@ html,body{margin:0;height:100%;background:var(--hondo);overflow:hidden}
 .s.on{visibility:visible;opacity:1}
 
 /* la línea que se escribe: lo que llega con un clic entra barriendo de izquierda a derecha */
-[data-at]{clip-path:inset(0 100% 0 0);transition:clip-path .7s var(--suave)}
-[data-at].visto{clip-path:inset(0 0 0 0)}
+.s [data-at]{clip-path:inset(0 100% 0 0);transition:clip-path .7s var(--suave)}
+.s [data-at].visto{clip-path:inset(0 0 0 0)}
 
 /* el raíl del historial: una vía que baja por la izquierda de cada commit */
 .rail{position:absolute;left:0;top:0;width:120px;height:1080px}

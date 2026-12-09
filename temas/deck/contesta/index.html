@@ -142,10 +142,9 @@ body[data-ov=portada] #barra{transform:translateY(-100%)}
 .hilo.apretado{gap:14px}
 
 /* código: un mensaje con su bloque y otro con la salida */
-.bloque,.orden{font-variant-ligatures:none}
 .hilo{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 /* el hilo sube, como sube una conversación cuando llega algo que no cabe */
-.s[data-ov=codigo][data-at="1"] .hilo{transform:translateY(-236px)}
+.s[data-ov=codigo][data-at="1"] .hilo{transform:translateY(-272px)}
 .bloque{font:400 30px/1.42 var(--mono);background:#0a2b2c;padding:22px 30px;margin-top:14px;white-space:pre;color:var(--pino-tinta)}
 .bloque .a{color:var(--mostaza)}.bloque .c{color:#9fc1bd}
 
@@ -171,6 +170,7 @@ body[data-ov=portada] #barra{transform:translateY(-100%)}
 .cierre .gracias .globo{font:800 170px/.95 var(--f);letter-spacing:-.04em;padding:30px 70px 44px}
 .visto-marca{font:400 30px var(--mono);color:var(--gris);text-align:right;margin:4px 96px 6px 0}
 
+.bloque,.orden,.quien,.leido,.caduca{font-variant-ligatures:none}
 #notas{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:var(--noche);color:var(--niebla);padding:22px 30px;font:24px/1.5 var(--f);display:none;border-top:8px solid var(--mostaza);z-index:40}
 #notas.on{display:block}
 #notas h4{margin:0 0 8px;font:400 22px var(--mono);color:var(--mostaza)}

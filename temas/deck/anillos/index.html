@@ -39,7 +39,7 @@ html,body{margin:0;height:100%;background:var(--pozo);overflow:hidden}
 .banda,.lleno{fill:none;stroke:var(--lila);stroke-width:110;stroke-dasharray:100 100;stroke-dashoffset:100;
   transform:rotate(-90deg);transition:stroke-dashoffset 1.2s var(--suave) .5s,stroke .6s ease}
 /* la banda entera, sin la junta del trazo, en cuanto el trazo ha dado la vuelta */
-.lleno{stroke-dasharray:none;opacity:0;transition:opacity .2s ease 1.7s,stroke .6s ease}
+.lleno{stroke-dasharray:none;opacity:0;transition:opacity 0s,stroke .6s ease}
 .nombre{font:400 56px var(--mono);fill:var(--pozo);text-anchor:middle;dominant-baseline:central;opacity:0;transition:opacity .6s ease}
 /* el centro */
 .disco{fill:var(--rosa);stroke:var(--rosa);stroke-width:6;transition:fill .6s ease .4s}
@@ -74,7 +74,7 @@ html,body{margin:0;height:100%;background:var(--pozo);overflow:hidden}
   #mundo[data-ov="bucle"][data-at="3"] .r4,
   #mundo[data-ov="cambio"][data-at="2"] :is(.r1,.r2,.r3),
   #mundo[data-ov="codigo"] .r1,
-  #mundo[data-ov="codigo"][data-at="1"] .r2)>.lleno{opacity:1}
+  #mundo[data-ov="codigo"][data-at="1"] .r2)>.lleno{opacity:1;transition:opacity .2s ease 1.7s,stroke .6s ease}
 #mundo[data-ov="cambio"] :is(.banda,.lleno){stroke:var(--menta)}
 #mundo:is([data-ov="portada"],[data-ov="bucle"],[data-ov="cierre"]) .anillo>.nombre{transition:opacity .6s ease 1.1s}
 :is(#mundo:is([data-ov="portada"],[data-ov="cierre"]) .anillo,
@@ -164,7 +164,7 @@ body:is([data-ov="cambio"],[data-ov="codigo"]) #hud{display:none}
 
 @media (prefers-reduced-motion:reduce){
   .orbita{animation:none}
-  .banda,.nombre,.w,.disco,.disco-txt,.s,.s [data-at],.llevar{transition:none!important}
+  .banda,.lleno,.nombre,.w,.disco,.disco-txt,.s,.s [data-at],.llevar{transition:none!important}
 }
 </style>
 </head>
