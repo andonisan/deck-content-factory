@@ -132,7 +132,7 @@ body[data-ov=portada] #barra{transform:translateY(-100%)}
 /* cifra: una respuesta de un solo carácter */
 .una{display:flex;align-items:flex-end;gap:22px}
 .una .pie{font-size:40px;line-height:1.25;background:var(--pino);color:var(--pino-tinta);padding:26px 34px;max-width:560px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-.uno{font:800 330px/.8 var(--mono);color:var(--mostaza);padding:40px 70px 46px!important;letter-spacing:-.05em}
+.m.maq .uno{font:800 330px/.8 var(--mono);color:var(--mostaza);padding:40px 70px 46px!important;letter-spacing:-.05em}
 
 /* bucle: cuatro mensajes seguidos de la máquina */
 .paso .globo{display:grid;grid-template-columns:90px 1fr;align-items:baseline;column-gap:14px;min-width:1040px;padding:22px 40px 24px}
@@ -142,11 +142,15 @@ body[data-ov=portada] #barra{transform:translateY(-100%)}
 .hilo.apretado{gap:14px}
 
 /* código: un mensaje con su bloque y otro con la salida */
+.bloque,.orden{font-variant-ligatures:none}
+.hilo{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+/* el hilo sube, como sube una conversación cuando llega algo que no cabe */
+.s[data-ov=codigo][data-at="1"] .hilo{transform:translateY(-236px)}
 .bloque{font:400 30px/1.42 var(--mono);background:#0a2b2c;padding:22px 30px;margin-top:14px;white-space:pre;color:var(--pino-tinta)}
 .bloque .a{color:var(--mostaza)}.bloque .c{color:#9fc1bd}
 
 /* frase: un mensaje reenviado */
-.reenviado{margin:80px 0 0 96px}
+.reenviado{margin:90px 0 0 0}
 .reenviado .quien::before{content:"";width:34px;height:22px;border:4px solid var(--gris);border-left:0;border-bottom:0;transform:skewX(-20deg);margin-right:4px;align-self:center}
 .reenviado .globo{font:800 120px/1.04 var(--f);letter-spacing:-.03em;background:var(--papel);padding:60px 80px 70px;max-width:1560px;border-left:14px solid var(--ciruela)}
 .reenviado .debajo{font-size:40px;color:var(--gris);margin-top:34px;max-width:1400px}
@@ -163,7 +167,7 @@ body[data-ov=portada] #barra{transform:translateY(-100%)}
 .envivo{display:inline-block;font:800 28px var(--mono);color:var(--noche);background:var(--mostaza);padding:4px 14px;margin-left:14px}
 
 /* cierre: tres mensajes, visto, y gracias */
-.cierre .globo{font-size:52px;padding:22px 40px 26px}
+.cierre .globo{max-width:1420px;font-size:52px;padding:22px 40px 26px}
 .cierre .gracias .globo{font:800 170px/.95 var(--f);letter-spacing:-.04em;padding:30px 70px 44px}
 .visto-marca{font:400 30px var(--mono);color:var(--gris);text-align:right;margin:4px 96px 6px 0}
 
@@ -172,7 +176,7 @@ body[data-ov=portada] #barra{transform:translateY(-100%)}
 #notas h4{margin:0 0 8px;font:400 22px var(--mono);color:var(--mostaza)}
 
 @media (prefers-reduced-motion:reduce){
-  .s,#barra,.tacha{transition:none!important}
+  .s,#barra,.tacha,.hilo{transition:none!important}
   [data-at].visto,[data-at].visto *,[data-at].visto::after{animation:none!important}
   .m[data-at]::after{display:none}
 }
@@ -331,6 +335,7 @@ Lo que dices en el segundo paso.</div></div>
     <div class="quien">reenviado<span>un compañero</span><time>la víspera, 23:41</time></div>
     <div class="globo">«Luego lo cambio en las slides.»</div>
     <div class="debajo">La frase que más se oye la víspera de una charla.</div>
+    <div class="leido">visto por todos; las slides siguen igual</div>
   </div>
 </section>
 
