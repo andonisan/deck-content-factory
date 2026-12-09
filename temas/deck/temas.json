@@ -10,5 +10,108 @@
    "Outfit",
    "JetBrains Mono"
   ]
+ },
+ {
+  "nombre": "comic",
+  "ruta": "comic/",
+  "titulo": "Cómic",
+  "idea": "Cada slide es una página de tebeo, y lo que aún no ha pasado está dibujado a lápiz hasta que su clic lo entinta.",
+  "origen": "Portado del deck «Cómic» de una charla",
+  "cuando": "Para charlas que cuentan una historia con un antes y un después, con humor y ante un público que viene a pasarlo bien. No para una sala que espera sobriedad, ni para slides con mucho dato o mucho código.",
+  "fuentes": [
+   "Bangers",
+   "Comic Neue",
+   "JetBrains Mono"
+  ]
+ },
+ {
+  "nombre": "concurso",
+  "ruta": "concurso/",
+  "titulo": "Concurso",
+  "idea": "La charla es un concurso de la tele jugado con la sala: cada slide pregunta y la respuesta se destapa en un panel que gira, en un plató de focos y bombillas.",
+  "origen": "Portado de la propuesta «Concurso» de una charla",
+  "cuando": "Para charlas que se apoyan en preguntas a la sala y en revelar la respuesta, con un público con ganas de jugar. No para una charla densa de datos ni para un tono sobrio o institucional.",
+  "fuentes": [
+   "Anton",
+   "Barlow",
+   "JetBrains Mono"
+  ]
+ },
+ {
+  "nombre": "escritorio",
+  "ruta": "escritorio/",
+  "titulo": "Escritorio",
+  "idea": "La charla ocurre en el escritorio de un ordenador: empieza lleno de ventanas y se va ordenando hasta que queda una.",
+  "origen": "Portado de la propuesta «Escritorio» de una charla",
+  "cuando": "Para charlas sobre herramientas, flujo de trabajo u orden, ante gente que vive delante de una pantalla. No para un tema solemne ni para una charla con muchas fotos o gráficas: las ventanas compiten con ellas.",
+  "fuentes": [
+   "Bricolage Grotesque",
+   "JetBrains Mono",
+   "Caveat"
+  ]
+ },
+ {
+  "nombre": "lazo",
+  "ruta": "lazo/",
+  "titulo": "Lazo",
+  "idea": "Una sola cinta en ∞ y una cámara: cada slide es un encuadre de la misma figura, y el contenido cuelga de la cinta.",
+  "origen": "Portado del deck «Lazo» de una charla",
+  "cuando": "Para una charla que cuenta un recorrido o un ciclo, con pocas palabras por slide. No encaja con slides densas, tablas o mucho código: la cinta se come sitio.",
+  "fuentes": [
+   "Unbounded",
+   "Outfit",
+   "JetBrains Mono"
+  ]
+ },
+ {
+  "nombre": "metro",
+  "ruta": "metro/",
+  "titulo": "Metro",
+  "idea": "La charla es la línea 1 de una red inventada: cada slide es una parada del plano, lo que aparece se traza o se enciende, y una tira al pie dice dónde estás y cuál es la próxima.",
+  "origen": "Nuevo",
+  "cuando": "Para charlas con un recorrido claro, de un punto a otro y con etapas: procesos, migraciones, tutoriales. No para una charla de ideas sueltas sin orden, ni cuando no quieres que la sala vea cuánto queda.",
+  "fuentes": [
+   "Barlow",
+   "Doto",
+   "JetBrains Mono"
+  ]
+ },
+ {
+  "nombre": "museo",
+  "ruta": "museo/",
+  "titulo": "Museo",
+  "idea": "La charla es la visita a un museo: cada slide es una sala, lo que se deja atrás se expone como una pieza con su cartela y lo que lo sustituye llega con un sello de «RETIRADA» o como la pieza nueva.",
+  "origen": "Portado del deck «Museo» de una charla",
+  "cuando": "Para una charla que repasa costumbres que se quieren jubilar, con humor y un «antes y después» en cada bloque. No encaja en una charla de muchos datos o de código largo: cada sala enseña una sola pieza.",
+  "fuentes": [
+   "DM Serif Display",
+   "Outfit",
+   "JetBrains Mono"
+  ]
+ },
+ {
+  "nombre": "reescribe",
+  "ruta": "reescribe/",
+  "titulo": "Reescribe",
+  "idea": "Cada slide es una hoja mecanografiada y corregida a boli que, con el clic, pasa a ser una terminal donde lo mismo está en marcha.",
+  "origen": "Portado del deck «Reescribe» de una charla",
+  "cuando": "Para charlas de oficio en las que algo escrito (un guion, una especificación, una regla) acaba ejecutándose. No encaja con una charla sin código ni con una que sea sobre todo imágenes.",
+  "fuentes": [
+   "Courier Prime",
+   "Caveat",
+   "JetBrains Mono"
+  ]
+ },
+ {
+  "nombre": "viaje",
+  "ruta": "viaje/",
+  "titulo": "Viaje",
+  "idea": "Un circuito a oscuras: el contenido son nodos que se encienden, cables que se dibujan y un pulso que los recorre, con dos cursores, persona y agente, señalando lo mismo.",
+  "origen": "Portado del deck «Viaje» de una charla",
+  "cuando": "Para una charla técnica que cuenta un recorrido o un flujo: de dónde sale algo, por dónde pasa y adónde llega. No para una charla de mucho texto o de fotos, ni para una sala con mucha luz.",
+  "fuentes": [
+   "Outfit",
+   "JetBrains Mono"
+  ]
  }
 ]

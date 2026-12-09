@@ -1,0 +1,7 @@
+{
+  "titulo": "Documental",
+  "idea": "La charla montada como un documental: formato panorámico entre bandas negras, cada slide un plano con su rótulo y su subtítulo, y cartelas en blanco sobre negro entre capítulos.",
+  "origen": "Portado de la propuesta «Documental» de una charla",
+  "cuando": "Para charlas que cuentan un caso o una historia con voz de narrador, con pocas palabras en pantalla y una sala a oscuras. No para slides densas, con tablas o mucho código, ni para una sala muy iluminada: el formato se come un cuarto de la altura.",
+  "fuentes": ["Instrument Serif", "Barlow", "JetBrains Mono"]
+}

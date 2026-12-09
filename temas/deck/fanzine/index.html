@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El guion manda · fanzine</title>
+<style>
+/* Fanzine: la charla fotocopiada, recortada y pegada con cinta. Dos tintas: el negro del tóner y un
+   rosa de risografía que se sale del registro. El desorden es de composición, nunca de lectura.
+   Lo que entra con un clic se pega de un manotazo; el rotulador tacha y dibuja las flechas. */
+@font-face{font-family:Anton;font-weight:400;src:url(../assets/anton-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Serif;font-weight:400;src:url(../assets/dm-serif-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Maquina;font-weight:400;src:url(../assets/courier-prime-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Maquina;font-weight:700;src:url(../assets/courier-prime-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Mano;font-weight:700;src:url(../assets/caveat-latin-700-normal.woff2) format("woff2")}
+:root{
+  --papel:#e3e1d9;   /* el folio fotocopiado, gris sucio */
+  --toner:#151515;   /* el negro de la máquina */
+  --riso:#ff3f86;    /* la segunda tinta, rosa flúor */
+  --folio:#f8f7f2;   /* el papel limpio de los recortes */
+  --celo:rgba(236,231,212,.78); /* la cinta adhesiva */
+  --titular:Anton,Impact,sans-serif;--serif:Serif,Georgia,serif;--maquina:Maquina,"Courier New",monospace;--mano:Mano,cursive;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0c0c0c;overflow:hidden}
+#escena{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;font-family:var(--maquina);color:var(--toner);overflow:hidden;background:var(--papel)}
+/* El grano de la fotocopia y la sombra del borde del cristal, encima de todo. */
+#escena::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:30;mix-blend-mode:multiply;opacity:.55;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.55),transparent 26px,transparent calc(100% - 60px),rgba(0,0,0,.28)),
+    linear-gradient(180deg,rgba(0,0,0,.3),transparent 18px,transparent calc(100% - 22px),rgba(0,0,0,.4)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.2 2'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* Las rayas que deja el rodillo. */
+#escena::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:29;opacity:.5;
+  background:linear-gradient(90deg,transparent 311px,rgba(0,0,0,.09) 312px,transparent 315px,transparent 1287px,rgba(0,0,0,.07) 1288px,transparent 1293px,transparent 1604px,rgba(0,0,0,.05) 1605px,transparent 1607px)}
+.s{position:absolute;inset:0;visibility:hidden}
+.s.on{visibility:visible}
+h1,h2,h3,p,ul,pre,blockquote{margin:0;padding:0}
+
+/* El manotazo: lo que entra con un clic cae torcido y se asienta en su sitio. */
+[data-at]{opacity:0;transform:rotate(calc(var(--r,0deg) + 5deg)) scale(1.16);transition:opacity .1s linear,transform .3s cubic-bezier(.2,1.5,.4,1);transition-delay:var(--d,0s)}
+[data-at].visto{opacity:1;transform:rotate(var(--r,0deg))}
+
+/* Titulares recortados: letra a letra o palabra a palabra (lo trocea el script del final). */
+.rec{font-family:var(--titular);line-height:1.12;text-transform:uppercase;font-weight:400}
+.rec .pal{display:inline-block;white-space:nowrap;margin-right:.22em}
+.rec .l,.rec .w{display:inline-block;line-height:1;padding:.04em .1em .02em;margin:.03em .012em;background:var(--folio);color:var(--toner);box-shadow:.02em .03em 0 rgba(0,0,0,.32);transform:rotate(var(--g,0deg)) translateY(var(--y,0));font-size:calc(1em*var(--e,1))}
+.rec .w{padding:.06em .2em .03em;margin:.05em .06em}
+.rec .a{background:var(--toner);color:var(--folio)}
+.rec .c{background:var(--riso);font-family:var(--serif)}
+.rec .d{font-family:var(--maquina);font-weight:700;padding-top:.1em}
+.rec .e{background:var(--folio) radial-gradient(circle,rgba(0,0,0,.5) 26%,transparent 30%) 0 0/9px 9px}
+.rec .f{background:var(--toner);color:var(--folio);font-family:var(--serif)}
+.rec .g{font-family:var(--serif)}
+
+/* Piezas comunes: tira mecanografiada, cinta, nota a mano. */
+.tira{position:absolute;background:var(--folio);font:700 44px/1.3 var(--maquina);padding:20px 34px 14px;box-shadow:3px 5px 0 rgba(0,0,0,.28);transform:rotate(var(--r,0deg))}
+.cinta{position:absolute;width:170px;height:48px;background:var(--celo);border:1px solid rgba(0,0,0,.16);box-shadow:0 2px 3px rgba(0,0,0,.22);transform:rotate(var(--c,-6deg));z-index:3;
+  clip-path:polygon(0 0,3% 12%,0 25%,3% 38%,0 50%,3% 62%,0 75%,3% 88%,0 100%,100% 100%,97% 88%,100% 75%,97% 62%,100% 50%,97% 38%,100% 25%,97% 12%,100% 0)}
+.mano{position:absolute;font:700 58px/1 var(--mano);transform:rotate(var(--r,-3deg))}
+.grapa{position:absolute;width:9px;height:84px;border-radius:4px;background:linear-gradient(90deg,#555,#bbb 45%,#333);box-shadow:3px 2px 0 rgba(0,0,0,.35)}
+svg.trazo{position:absolute;overflow:visible;fill:none;stroke:var(--toner);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+svg.trazo path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s ease .25s}
+.visto svg.trazo path,svg.trazo.visto path,.s.on svg.trazo.fijo path{stroke-dashoffset:0}
+svg.trazo path+path{transition-delay:.7s;transition-duration:.2s}
+
+/* 1 · Portada: la cubierta del fanzine, con su número y sus grapas. */
+.cabecera{position:absolute;left:150px;top:66px;--r:-1.2deg;font-size:46px}
+.sol{position:absolute;left:1130px;top:250px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,var(--riso) 44%,transparent 47%) 0 0/22px 22px,rgba(255,63,134,.38)}
+.sol::after{content:"";position:absolute;inset:0;border-radius:50%;border:7px solid var(--toner);transform:translate(-26px,20px)}
+.numero{position:absolute;right:120px;top:52px;width:250px;height:250px;border-radius:50%;background:var(--riso);display:grid;place-items:center;font:400 104px/1 var(--titular);transform:rotate(11deg);box-shadow:-12px 9px 0 var(--toner)}
+.s[data-ov="portada"] h1{position:absolute;left:140px;top:215px;font-size:262px}
+.s[data-ov="portada"] h1 span{display:block}
+.s[data-ov="portada"] .tira{left:150px;top:868px;--r:-1deg}
+.s[data-ov="portada"] .mano{right:150px;top:985px;--r:-4deg}
+
+/* 2 · Pregunta: un titular recortado y tres recortes de respuesta, cada uno de un papel. */
+.s[data-ov="pregunta"] h2{position:absolute;left:110px;top:70px;width:1700px;font-size:124px}
+.recorte{position:absolute;top:560px;height:250px;display:grid;place-items:center;text-align:center;padding:0 40px;box-shadow:5px 7px 0 rgba(0,0,0,.3)}
+.recorte.uno{left:120px;width:520px;--r:-4deg;background:var(--folio);font:700 54px/1.15 var(--maquina);background-image:repeating-linear-gradient(transparent 0 60px,rgba(0,0,0,.25) 60px 62px)}
+.recorte.dos{left:700px;width:540px;top:600px;--r:2.5deg;background:var(--toner);color:var(--folio);font:400 68px/1.05 var(--serif)}
+.recorte.tres{left:1300px;width:480px;top:550px;--r:-2deg;background:var(--riso);font:400 96px/1 var(--titular);text-transform:uppercase;clip-path:polygon(0 4%,8% 0,22% 5%,41% 0,60% 4%,80% 0,100% 6%,97% 50%,100% 96%,82% 100%,60% 95%,40% 100%,18% 96%,0 100%,3% 50%);box-shadow:none}
+.s[data-ov="pregunta"] .mano{left:330px;top:900px;font-size:84px;--r:-2deg}
+.s[data-ov="pregunta"] .mano u{text-decoration:none;background:linear-gradient(transparent 62%,var(--riso) 62% 92%,transparent 92%)}
+
+/* 3 · Antes y después: una página doblada por la mitad; lo viejo, tachado con rotulador. */
+.s[data-ov="cambio"]{background:linear-gradient(90deg,rgba(0,0,0,.1),rgba(0,0,0,.03) 40%,rgba(0,0,0,.3) 49.7%,rgba(0,0,0,.55) 50%,rgba(255,255,255,.5) 50.2%,transparent 56%)}
+.s[data-ov="cambio"] h2{position:absolute;left:0;right:0;top:44px;text-align:center;font-size:92px;z-index:2}
+.media{position:absolute;top:250px;width:800px}
+.media.antes{left:90px;--r:-1.3deg}
+.media.despues{left:1040px;--r:1deg}
+.media h3{font-size:112px;margin-bottom:34px}
+.media li{list-style:none;position:relative;font:700 44px/1.25 var(--maquina);background:var(--folio);padding:20px 28px 14px;margin:0 0 26px;box-shadow:3px 5px 0 rgba(0,0,0,.28);width:fit-content;max-width:780px}
+.media li:nth-child(2){margin-left:40px;transform:rotate(1deg)}
+.media li:nth-child(3){margin-left:12px;transform:rotate(-.8deg)}
+.media.despues li{border-left:22px solid var(--riso)}
+/* El tachón: entra cuando llega la mejora (la slide lleva data-at con su paso). */
+.media.antes li::after{content:"";position:absolute;left:-18px;right:-18px;top:50%;height:17px;margin-top:-10px;background:var(--toner);border-radius:9px 3px 12px 4px;transform:rotate(-1.4deg) scaleX(0);transform-origin:0 50%;transition:transform .35s ease-out}
+.media.antes li:nth-child(2)::after{transition-delay:.25s;transform:rotate(1deg) scaleX(0)}
+.media.antes li:nth-child(3)::after{transition-delay:.5s}
+.s[data-at="2"] .media.antes li::after{transform:rotate(-1.4deg) scaleX(1)}
+.s[data-at="2"] .media.antes li:nth-child(2)::after{transform:rotate(1deg) scaleX(1)}
+.s[data-at="2"] .media.antes h3{opacity:.55}
+.media.antes h3{transition:opacity .4s .3s}
+
+/* 4 · Cifra: un número ampliado en la fotocopiadora hasta que se le ve el grano. */
+.s[data-ov="cifra"] h2{position:absolute;left:110px;top:90px;width:1050px;font-size:112px}
+.ampliado{position:absolute;left:1180px;top:-40px;width:640px;height:1120px}
+.ampliado i{position:absolute;inset:0;font:400 1080px/1120px var(--titular);text-align:center;font-style:normal}
+.ampliado i.r{color:var(--riso);transform:translate(-44px,26px)}
+.ampliado i.n{filter:url(#grano)}
+.s[data-ov="cifra"] .tira{left:120px;top:690px;--r:-1.5deg;font-size:48px;width:900px}
+.s[data-ov="cifra"] .mano{left:520px;top:940px;--r:-3deg}
+.pie{position:absolute;inset:0}
+
+/* 5 · Proceso: «hazlo tú», instrucciones en cuatro viñetas con flechas a mano. */
+.s[data-ov="bucle"] h2{position:absolute;left:110px;top:50px;font-size:150px}
+.s[data-ov="bucle"] .tira.sub{left:900px;top:108px;--r:1.5deg}
+.vineta{position:absolute;top:350px;width:390px;height:470px;background:var(--folio);border:6px solid var(--toner);padding:28px 28px 0;box-shadow:8px 9px 0 var(--toner)}
+.vineta:nth-of-type(1){left:100px;transform:rotate(-1.5deg)}
+.vineta:nth-of-type(2){left:545px;top:372px;--r:1.2deg}
+.vineta:nth-of-type(3){left:990px;top:344px;--r:-1deg}
+.vineta:nth-of-type(4){left:1435px;top:366px;--r:1.6deg}
+.vineta em{position:absolute;left:-34px;top:-44px;width:112px;height:112px;border-radius:50%;background:var(--riso);border:6px solid var(--toner);display:grid;place-items:center;font:400 72px/1 var(--titular);font-style:normal}
+.vineta svg.dib{display:block;width:150px;height:130px;margin:0 0 10px 150px;fill:none;stroke:var(--toner);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.vineta b{display:block;font:400 66px/1 var(--titular);text-transform:uppercase;margin-bottom:16px}
+.vineta span{font:700 31px/1.25 var(--maquina)}
+.vineta svg.trazo{left:-150px;top:-92px;width:200px;height:90px}
+.vuelta{position:absolute;left:260px;top:850px;width:1400px;height:200px}
+.vuelta svg.trazo{left:0;top:0;width:1400px;height:130px;stroke:var(--riso);stroke-width:12}
+.vuelta .mano{left:470px;top:108px;--r:-1.5deg;font-size:64px;background:var(--papel);padding:0 18px}
+
+/* 6 · Código: una hoja mecanografiada pegada con cinta, y el resguardo que la comprueba. */
+.s[data-ov="codigo"] h2{position:absolute;left:110px;top:54px;font-size:104px}
+.hoja{position:absolute;background:var(--folio);box-shadow:6px 9px 0 rgba(0,0,0,.3);padding:64px 56px 48px}
+.hoja pre{font:400 34px/1.5 var(--maquina);white-space:pre-wrap}
+.hoja pre b{font-weight:700}
+.hoja.guion{left:120px;top:270px;width:860px;height:700px;transform:rotate(-1.6deg);background-image:linear-gradient(90deg,transparent 28px,rgba(255,63,134,.55) 28px 31px,transparent 31px)}
+.hoja.guion pre .t{font-weight:700;background:linear-gradient(transparent 12%,rgba(255,63,134,.5) 12% 88%,transparent 88%)}
+.hoja.guion pre .c{opacity:.7}
+.hoja.check{left:1040px;top:330px;width:760px;--r:2.2deg;padding:58px 44px 40px;clip-path:polygon(0 0,100% 0,100% 97%,96% 100%,92% 97%,88% 100%,84% 97%,80% 100%,76% 97%,72% 100%,68% 97%,64% 100%,60% 97%,56% 100%,52% 97%,48% 100%,44% 97%,40% 100%,36% 97%,32% 100%,28% 97%,24% 100%,20% 97%,16% 100%,12% 97%,8% 100%,4% 97%,0 100%)}
+.hoja.check pre{font-weight:700;font-size:35px}
+.hoja.check .mal{background:var(--riso);box-shadow:0 0 0 8px var(--riso);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hoja.check hr{border:0;border-top:4px dashed var(--toner);margin:26px 0}
+.hoja .cinta{top:-22px}
+.s[data-ov="codigo"] .mano{left:1210px;top:880px;--r:-4deg;font-size:76px}
+
+/* 7 · Frase: la página en negativo y una pegatina encima. */
+.s[data-ov="frase"]{background:var(--toner) radial-gradient(circle,rgba(255,255,255,.13) 22%,transparent 26%) 0 0/14px 14px}
+.pegatina{position:absolute;left:150px;top:130px;width:1500px;padding:70px 90px 60px;background:var(--riso);border-radius:70px;border:10px solid var(--folio);transform:rotate(-3.5deg);font:400 196px/1.04 var(--titular);text-transform:uppercase;box-shadow:16px 20px 0 rgba(0,0,0,.6)}
+.pegatina::after{content:"";position:absolute;right:-10px;bottom:-10px;width:150px;height:150px;border-radius:70px 0 60px 0;background:linear-gradient(135deg,#fff 0 50%,transparent 50%);box-shadow:-8px -8px 12px rgba(0,0,0,.3)}
+.s[data-ov="frase"] .tira{left:330px;top:800px;--r:1.5deg}
+.s[data-ov="frase"] .mano{left:1240px;top:940px;color:var(--folio);font-size:84px;--r:-5deg}
+
+/* 8 · En vivo: una foto pegada con cinta. Lo de dentro se mueve de verdad. */
+.s[data-ov="vivo"] h2{position:absolute;left:110px;top:54px;width:640px;font-size:124px}
+.marco{position:absolute;left:800px;top:90px;width:1010px;height:850px;background:var(--folio);box-shadow:9px 12px 0 rgba(0,0,0,.32);--r:2deg}
+.marco iframe,.marco .planb{position:absolute;left:38px;top:38px;width:934px;height:640px;border:0;background:var(--toner)}
+.marco .planb{display:grid;place-items:center;text-align:center;padding:0 80px;color:var(--folio);font:700 44px/1.3 var(--maquina)}
+.marco:not(.caido) .planb{display:none}
+.marco .pie-foto{position:absolute;left:44px;right:44px;bottom:36px;font:700 76px/1 var(--mano);transform:rotate(-1.5deg)}
+.marco .estado{position:absolute;left:44px;bottom:8px;font:700 28px/1 var(--maquina)}
+.marco .cinta.a{left:-60px;top:-12px;--c:-38deg}
+.marco .cinta.b{right:-58px;top:-10px;--c:36deg}
+.marco .cinta.c{left:420px;bottom:-26px;--c:3deg}
+.marco.max{left:40px;top:30px;width:1840px;height:1020px;--r:0deg;z-index:20}
+.marco.max iframe,.marco.max .planb{width:1764px;height:820px}
+.s[data-ov="vivo"] .tira{left:120px;top:640px;width:590px;--r:-2deg;font-size:40px}
+
+/* 9 · Cierre: la contraportada, con las grapas al otro lado. */
+.s[data-ov="cierre"] .tira{font-size:64px;padding:24px 40px 16px}
+.s[data-ov="cierre"] .tira b{font:400 76px/1 var(--titular);text-transform:uppercase;background:var(--riso);padding:6px 16px 0;margin-right:10px}
+.s[data-ov="cierre"] .t1{left:130px;top:80px;--r:-1.5deg}
+.s[data-ov="cierre"] .t2{left:260px;top:240px;--r:1.2deg}
+.s[data-ov="cierre"] .t3{left:130px;top:400px;--r:-.8deg}
+.gracias{position:absolute;left:120px;top:610px;font-size:300px;--r:-2deg}
+.s[data-ov="cierre"] .mano{left:1330px;top:720px;font-size:120px;--r:-7deg}
+.barras{position:absolute;right:130px;bottom:70px;width:330px;height:150px;background:var(--folio) repeating-linear-gradient(90deg,var(--toner) 0 6px,transparent 6px 10px,var(--toner) 10px 13px,transparent 13px 22px,var(--toner) 22px 32px,transparent 32px 37px);border:16px solid var(--folio);transform:rotate(-2deg);box-shadow:3px 5px 0 rgba(0,0,0,.28)}
+
+#hud{position:absolute;left:70px;bottom:26px;font:700 44px/1 var(--mano);display:flex;gap:26px;align-items:baseline;z-index:31;transform:rotate(-2deg)}
+#hud [data-hud="tiempo"]{font:700 28px var(--maquina)}
+body[data-ov="frase"] #hud{color:var(--folio)}
+body[data-ov="portada"] #hud{display:none}
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:var(--folio);color:var(--toner);padding:20px 28px;font:20px/1.5 var(--maquina);display:none;border-top:8px solid var(--riso);z-index:40}
+#notas.on{display:block}
+#notas h4{margin:0 0 8px;font:400 24px var(--titular);text-transform:uppercase}
+
+@media (prefers-reduced-motion:reduce){
+  [data-at],svg.trazo path,.media.antes li::after,.media.antes h3{transition:none!important}
+}
+</style>
+</head>
+<body>
+<!-- El grano del número ampliado: motas que se comen la tinta y un borde que tiembla. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="grano" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="3" seed="4" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -14 6.1" result="motas"/>
+    <feComposite in="SourceGraphic" in2="motas" operator="out" result="comido"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="9" result="onda"/>
+    <feDisplacementMap in="comido" in2="onda" scale="14"/>
+  </filter>
+</svg>
+<div id="escena">
+
+<section class="s" data-ov="portada">
+  <div class="grapa" style="left:44px;top:250px"></div>
+  <div class="grapa" style="left:44px;top:760px"></div>
+  <div class="sol"></div>
+  <p class="tira cabecera">fanzine de charlas · se fotocopia y se pasa</p>
+  <div class="numero">Nº 1</div>
+  <h1 class="rec"><span data-recorte>El guion</span><span data-recorte>manda</span></h1>
+  <p class="tira"><span class="cinta" style="left:-70px;top:-18px"></span><span class="cinta" style="right:-64px;bottom:-16px;--c:-9deg"></span>Una charla se escribe en un sitio y se enseña en otro.</p>
+  <p class="mano">hecho a mano y con prisa</p>
+</section>
+
+<section class="s" data-ov="pregunta">
+  <h2 class="rec" data-recorte="palabras">¿Dónde está el texto de tu última charla?</h2>
+  <div class="recorte uno" data-at="1"><span class="cinta" style="left:170px;top:-26px;--c:4deg"></span>las notas del deck</div>
+  <div class="recorte dos" data-at="1" style="--d:.14s"><span class="cinta" style="left:-56px;top:-8px;--c:-40deg"></span>un documento aparte</div>
+  <div class="recorte tres" data-at="1" style="--d:.28s">tu cabeza</div>
+  <p class="mano" data-at="1" style="--d:.5s">tres sitios… ¡y los tres dicen <u>cosas distintas</u>!</p>
+</section>
+
+<section class="s" data-ov="cambio">
+  <h2 class="rec" data-recorte="palabras">Antes y después</h2>
+  <div class="media antes" data-at="1">
+    <h3 class="rec" data-recorte>Lo de siempre</h3>
+    <ul><li>El texto, en las notas de cada slide</li><li>Cambias una frase al ensayar</li><li>La nota se queda vieja</li></ul>
+  </div>
+  <div class="media despues" data-at="2">
+    <h3 class="rec" data-recorte>La mejora</h3>
+    <ul><li>El texto, en un guion</li><li>El deck solo dibuja</li><li>Una orden los pone de acuerdo</li></ul>
+  </div>
+</section>
+
+<section class="s" data-ov="cifra">
+  <h2 class="rec" data-recorte="palabras">¿Cuántos sitios tocas para cambiar una frase?</h2>
+  <div class="pie" data-at="1">
+    <div class="ampliado"><i class="r">1</i><i class="n">1</i></div>
+    <p class="tira"><span class="cinta" style="left:-66px;top:-20px;--c:-12deg"></span>El guion. Los decks se ponen al día solos.</p>
+    <p class="mano">ampliado en la fotocopiadora, hasta el grano</p>
+  </div>
+</section>
+
+<section class="s" data-ov="bucle">
+  <h2 class="rec" data-recorte>Hazlo tú</h2>
+  <p class="tira sub">un bucle, en cuatro viñetas</p>
+  <div class="vineta"><em>1</em>
+    <svg class="dib" viewBox="0 0 150 130"><path d="M20 112l12-40 70-62 28 28-70 62z M32 72l28 28 M92 20l28 28 M20 112l14-4"/></svg>
+    <b>Escribir</b><span>El guion, en Markdown</span></div>
+  <div class="vineta" data-at="1"><em>2</em>
+    <svg class="trazo" viewBox="0 0 200 90"><path pathLength="1" d="M8 78C40 14 130 4 186 62"/><path pathLength="1" d="M150 58l38 6 2-40"/></svg>
+    <svg class="dib" viewBox="0 0 150 130"><path d="M8 16h50v70H8z M92 44h50v70H92z M18 34h30 M18 50h30 M18 66h20 M102 62h30 M102 78h30 M102 94h20 M64 40c16-14 30-12 40-2 M96 26l8 12-14 4"/></svg>
+    <b>Sincronizar</b><span>El guion pasa a las notas de cada deck</span></div>
+  <div class="vineta" data-at="2"><em>3</em>
+    <svg class="trazo" viewBox="0 0 200 90"><path pathLength="1" d="M8 78C40 14 130 4 186 62"/><path pathLength="1" d="M150 58l38 6 2-40"/></svg>
+    <svg class="dib" viewBox="0 0 150 130"><path d="M10 12h96v82H10z M24 34h66 M24 54h66 M20 58l74-8 M24 74h40 M112 70l28 44 M96 122l44-8-14-22z"/></svg>
+    <b>Revisar</b><span>Puntuar, tachar, cambiar y comentar sobre la slide</span></div>
+  <div class="vineta" data-at="3"><em>4</em>
+    <svg class="trazo" viewBox="0 0 200 90"><path pathLength="1" d="M8 78C40 14 130 4 186 62"/><path pathLength="1" d="M150 58l38 6 2-40"/></svg>
+    <svg class="dib" viewBox="0 0 150 130"><path d="M118 40A50 50 0 1 0 125 82 M96 36l24 6 6-26 M50 54h50 M50 72h50 M50 90h30"/></svg>
+    <b>La ronda</b><span>Lo anotado sale junto, y se aplica</span></div>
+  <div class="vuelta" data-at="3" style="--d:.5s">
+    <svg class="trazo" viewBox="0 0 1400 130"><path pathLength="1" d="M1380 10C1250 120 300 150 30 24" style="transition-delay:.9s;transition-duration:.8s"/><path pathLength="1" d="M84 18L28 22l22 52" style="transition-delay:1.7s"/></svg>
+    <p class="mano">…y se vuelve a empezar</p>
+  </div>
+</section>
+
+<section class="s" data-ov="codigo">
+  <h2 class="rec" data-recorte="palabras">Así se escribe una slide</h2>
+  <div class="hoja guion"><span class="cinta" style="left:60px;--c:-8deg"></span><span class="cinta" style="right:50px;--c:6deg"></span>
+<pre><span class="t">### 2. Una idea</span> <span class="c">&lt;!-- ov=idea --&gt;</span>
+
+Lo que dices al entrar. [clic]
+
+<span class="t">**El remate**</span>
+
+Lo que dices en el segundo paso.</pre></div>
+  <div class="hoja check" data-at="1"><span class="cinta" style="left:290px;--c:3deg"></span>
+<pre>$ factory check mi-charla
+✓ Al día: 3 slides, 4 pasos</pre><hr><pre>$ factory check mi-charla
+<span class="mal">✗ «Una idea»: el guion tiene
+  2 pasos y el diseño 1</span></pre>
+    </div>
+  <p class="mano" data-at="1" style="--d:.35s">falla, ¡y dice cuál!</p>
+</section>
+
+<section class="s" data-ov="frase">
+  <blockquote class="pegatina">«Luego lo cambio en las slides.»</blockquote>
+  <p class="tira"><span class="cinta" style="left:-70px;top:-16px;--c:-10deg"></span>La frase que más se oye la víspera de una charla.</p>
+  <p class="mano">(y no se cambia)</p>
+</section>
+
+<section class="s" data-ov="vivo">
+  <h2 class="rec" data-recorte="palabras">Algo vivo, dentro de la slide</h2>
+  <p class="tira">Una terminal, una página, una aplicación.</p>
+  <div class="marco app" data-at="1" data-src="../vivo.html?fondo=151515&amp;tinta=f8f7f2&amp;acento=ff3f86">
+    <div class="planb">Plan B: aquí iría una página contando segundos</div>
+    <span class="cinta a"></span><span class="cinta b"></span><span class="cinta c"></span>
+    <p class="pie-foto">esto no es una foto: está contando</p>
+    <span class="estado"></span>
+  </div>
+</section>
+
+<section class="s" data-ov="cierre">
+  <div class="grapa" style="right:44px;top:250px"></div>
+  <div class="grapa" style="right:44px;top:760px"></div>
+  <p class="tira t1"><span class="cinta" style="left:-70px;top:-14px;--c:-14deg"></span><b>El texto,</b> en un sitio.</p>
+  <p class="tira t2"><span class="cinta" style="right:-70px;top:-10px;--c:12deg"></span><b>El dibujo,</b> en otro.</p>
+  <p class="tira t3"><span class="cinta" style="left:-70px;bottom:-12px;--c:8deg"></span><b>Una orden</b> comprueba que cuentan lo mismo.</p>
+  <h1 class="rec gracias" data-at="1" data-recorte>Gracias</h1>
+  <p class="mano" data-at="1" style="--d:.3s">¿preguntas?</p>
+  <div class="barras"></div>
+</section>
+
+  <div id="hud"><span>pág. <b data-hud="slide"></b></span><b data-hud="tiempo"></b></div>
+</div>
+<aside id="notas"></aside>
+
+<script>
+// Las tijeras: trocea cada titular en recortes (letra a letra, o palabra a palabra) y da a cada uno
+// su papel, su giro y su tamaño. Siempre igual: el desorden está compuesto, no sale al azar.
+{
+  const LETRAS = ['a', 'b', 'c', 'a', 'd', 'b', 'f', 'e', 'a', 'b', 'c', 'd'];
+  const PALABRAS = ['a', 'b', 'g', 'a', 'c', 'b', 'd'];
+  let k = 0;
+  const recorte = (texto, clase, papeles) => {
+    k++;
+    const r = document.createElement('span');
+    r.className = clase + ' ' + papeles[k % papeles.length];
+    r.textContent = texto;
+    r.style.setProperty('--g', (((k * 7919) % 7) - 3) * 0.8 + 'deg');
+    r.style.setProperty('--y', (((k * 31) % 5) - 2) * 0.02 + 'em');
+    r.style.setProperty('--e', 1 + (((k * 13) % 5) - 2) * 0.035);
+    return r;
+  };
+  for (const el of document.querySelectorAll('[data-recorte]')) {
+    const texto = el.textContent.trim();
+    const porPalabras = el.dataset.recorte === 'palabras';
+    el.setAttribute('aria-label', texto);
+    el.textContent = '';
+    for (const palabra of texto.split(/\s+/)) {
+      if (porPalabras) { el.append(recorte(palabra, 'w', PALABRAS), ' '); continue; }
+      const p = document.createElement('span');
+      p.className = 'pal';
+      for (const letra of palabra) p.append(recorte(letra, 'l', LETRAS));
+      el.append(p, ' ');
+    }
+  }
+}
+</script>
+<script>
+/*GUION:inicio — lo escribe scripts/sync-deck.mjs desde guion-slides.md. No editar a mano.*/
+const CHAPTERS = [{"long":"Apertura","min":0,"short":"Apertura"},{"long":"El problema","min":2,"short":"El problema"},{"long":"El bucle","min":3,"short":"El bucle"},{"long":"Cierre","min":1,"short":"Cierre"}];
+const STEPS = [{"ov":"portada","at":0,"t":"Portada","n":"<p>Portada. El título y de qué va: una charla se escribe en un sitio y se enseña en otro.</p>","ch":-1},{"ov":"pregunta","at":0,"t":"¿Dónde está el texto?","n":"<p>Una pregunta a la sala. El texto de vuestra última charla, lo que ibais a decir en cada slide, ¿dónde está ahora? <b>[clic]</b></p>","ch":1},{"ov":"pregunta","at":1,"t":"¿Dónde está el texto? · En tres sitios","n":"<p>En las notas del deck, en un documento aparte y en vuestra cabeza. Y los tres dicen cosas distintas.</p>","ch":1},{"ov":"cambio","at":0,"t":"Antes y después","n":"<p>Así se prepara casi siempre una charla. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":1,"t":"Antes y después · Lo de siempre","n":"<p>Se escribe en las notas de cada slide. Se ensaya, se cambia de palabra una frase, y la nota se queda vieja. Con dos versiones del deck, se queda vieja dos veces. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":2,"t":"Antes y después · La mejora","n":"<p>El texto vive en un guion, en un fichero. El deck solo dibuja. Una orden lleva el guion a las notas, y otra falla si el dibujo y el guion no cuentan los mismos pasos.</p>","ch":1},{"ov":"cifra","at":0,"t":"Una cifra","n":"<p>¿Cuántos sitios hay que tocar para cambiar una frase? <b>[clic]</b></p>","ch":1},{"ov":"cifra","at":1,"t":"Una cifra · Uno","n":"<p>Uno. El guion. Los decks que haya se ponen al día solos.</p>","ch":1},{"ov":"bucle","at":0,"t":"Cuatro pasos","n":"<p>El trabajo es un bucle de cuatro pasos. Primero, escribir: el guion, en Markdown. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":1,"t":"Cuatro pasos · Sincronizar","n":"<p>Segundo: sincronizar. El guion pasa a las notas de cada deck. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":2,"t":"Cuatro pasos · Revisar","n":"<p>Tercero: revisar. Se abre el deck con un panel encima y se puntúa cada slide, se tacha, se cambia, se comenta. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":3,"t":"Cuatro pasos · La ronda","n":"<p>Cuarto: la ronda. Todo lo anotado sale junto, como datos, y quien lo recibe lo aplica. Y se vuelve a empezar.</p>","ch":2},{"ov":"codigo","at":0,"t":"Así se escribe","n":"<p>Esto es una slide en el guion: un título con su nombre, lo que se dice, y una línea en negrita por cada clic. <b>[clic]</b></p>","ch":2},{"ov":"codigo","at":1,"t":"Así se escribe · Y se comprueba","n":"<p>Y esto es lo que la comprueba. Si el guion dice tres pasos y el dibujo tiene dos, falla, y dice cuál.</p>","ch":2},{"ov":"frase","at":0,"t":"La frase","n":"<p>La frase que más se oye la víspera de una charla: «luego lo cambio en las slides». Y no se cambia.</p>","ch":2},{"ov":"vivo","at":0,"t":"En vivo","n":"<p>Una slide puede llevar dentro algo vivo: una terminal, una página, una aplicación. <b>[clic]</b></p>","ch":2},{"ov":"vivo","at":1,"t":"En vivo · Con su plan B","n":"<p>Aquí hay una página de verdad, contando. Si lo de dentro no responde, la slide enseña su plan B y la charla sigue.</p>","ch":2},{"ov":"cierre","at":0,"t":"Para llevar","n":"<p>Tres cosas para llevar. El texto, en un sitio. El dibujo, en otro. Y una orden que comprueba que cuentan lo mismo. <b>[clic]</b></p>","ch":3},{"ov":"cierre","at":1,"t":"Para llevar · Gracias","n":"<p>Gracias. Preguntas.</p>","ch":3}];
+/*GUION:fin*/
+</script>
+<script src="../motor.js"></script>
+</body>
+</html>

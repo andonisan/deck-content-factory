@@ -29,22 +29,25 @@
   // 0 es el extremo izquierdo; 250 y 750, el cruce; 500, el extremo derecho.
   const PINTA = {
     portada: [{ a: [0, 1000] }],
-    cambio: [{}, { c: [750, 1250] }, { c: [750, 1250], m: [250, 750] }],
+    cambio: [{}, { c: [767.2, 1250] }, { c: [767.2, 1250], m: [250, 767.2] }],
     cifra: [{}, { a: [845.7, 1154.3] }],
     bucle: [{}, { a: [0, 202] }, { a: [0, 500] }, { a: [0, 1000] }],
     frase: [{ a: [500, 845.7] }],
     vivo: [{}, { a: [345.7, 654.3] }],
     cierre: [{}, { a: [0, 1000] }],
   };
-  const capas = { a: mundo.querySelector('.pinta.a'), c: mundo.querySelector('.pinta.c'), m: mundo.querySelector('.pinta.m') };
+  // Cada color tiene dos capas: la cinta entera y, encima, el tramo de vuelta en el cruce (empieza en 654.3).
+  const VUELTA = 654.3;
+  const capas = Object.fromEntries(['a', 'c', 'm'].map((k) => [k, [...mundo.querySelectorAll('.pinta.' + k)]]));
   function pintar(ov, at) {
     const tramos = (PINTA[ov] || [])[at] || {};
-    for (const [k, capa] of Object.entries(capas)) {
+    for (const [k, [entera, encima]] of Object.entries(capas)) {
       const t = tramos[k];
-      if (!t) { capa.style.strokeDasharray = '0 1000'; continue; }
-      const largo = t[1] - t[0];
-      capa.style.strokeDasharray = largo + ' ' + (1000 - largo);
-      capa.style.strokeDashoffset = -t[0];
+      const largo = t ? t[1] - t[0] : 0;
+      entera.style.strokeDasharray = encima.style.strokeDasharray = largo + ' ' + (1000 - largo);
+      if (!t) continue;
+      entera.style.strokeDashoffset = -t[0];
+      encima.style.strokeDashoffset = VUELTA - t[0];
     }
   }
 

@@ -1,0 +1,7 @@
+{
+  "titulo": "Plano",
+  "idea": "La charla es un juego de planos: cada slide es una lámina con sus cotas, sus vistas y su cajetín, y lo que llega con un clic se delinea trazo a trazo.",
+  "origen": "Nuevo",
+  "cuando": "Para charlas de ingeniería, arquitectura de software o proceso, donde gusta la precisión y cada cosa lleva su medida. No para una charla emotiva o de producto, ni para slides con fotos o mucho texto corrido.",
+  "fuentes": ["Jura", "Share Tech Mono", "Caveat"]
+}

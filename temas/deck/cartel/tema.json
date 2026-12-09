@@ -1,0 +1,7 @@
+{
+  "titulo": "Cartel",
+  "idea": "Cada slide es un cartel tipográfico de la misma campaña: letra enorme que sangra por los bordes, una retícula de doce columnas y tres tintas planas que se sobreimprimen como en serigrafía.",
+  "origen": "Nuevo",
+  "cuando": "Para una charla de ideas rotundas y pocas palabras por slide, en una sala grande. No para una charla con tablas, mucho código o capturas: aquí no cabe nada que no sea letra.",
+  "fuentes": ["Big Shoulders Display", "Barlow", "JetBrains Mono"]
+}
