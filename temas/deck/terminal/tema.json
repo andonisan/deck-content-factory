@@ -1,0 +1,7 @@
+{
+  "titulo": "Terminal",
+  "idea": "La charla es un programa de interfaz de texto a pantalla completa: pestañas, paneles con borde, una línea de órdenes con el cursor y una barra de atajos, todo en una rejilla de 100 por 27 caracteres.",
+  "origen": "Nuevo",
+  "cuando": "Para charlas de herramientas, línea de órdenes y oficio ante gente que vive en una terminal, sobre todo si hay código o una demo. No para un público no técnico, ni para una charla que necesite fotos, ilustración o calidez.",
+  "fuentes": ["JetBrains Mono"]
+}

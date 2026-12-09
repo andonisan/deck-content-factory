@@ -31,14 +31,15 @@ html,body{margin:0;height:100%;background:var(--banda);overflow:hidden}
 .s.on{visibility:visible;opacity:1}
 
 /* el revelado: una toma que entra quemada y se asienta */
-[data-at]{opacity:0;filter:brightness(4) saturate(.2);transition:opacity .18s linear,filter 1.1s cubic-bezier(.2,.7,.2,1)}
-[data-at].visto{opacity:1;filter:none}
+[data-at]{opacity:0;transition:opacity .25s linear}
+[data-at].visto{opacity:1;animation:revelado 1.1s cubic-bezier(.2,.7,.2,1)}
+@keyframes revelado{from{filter:brightness(4) saturate(.2)}to{filter:brightness(1) saturate(1)}}
 
 /* ---- el cuadro: 1920 × 800 entre las dos bandas (2,4:1) */
 .cuadro{position:absolute;left:0;top:110px;width:1920px;height:800px;overflow:hidden;background:#0b0c10}
 .cuadro>svg.plano{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cuadro::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:8;
-  background:radial-gradient(ellipse at 50% 48%,transparent 50%,rgba(0,0,4,.62) 100%)}
+  background:radial-gradient(ellipse at 50% 48%,transparent 58%,rgba(0,0,4,.5) 100%)}
 #grano{position:absolute;left:0;top:110px;width:1920px;height:800px;opacity:.2;mix-blend-mode:overlay;pointer-events:none;z-index:20}
 
 /* ---- las bandas: arriba, la claqueta; abajo, el subtítulo */
@@ -46,9 +47,6 @@ html,body{margin:0;height:100%;background:var(--banda);overflow:hidden}
   font:400 28px var(--mono);color:var(--gris);z-index:30}
 #hud b{font-weight:400;color:var(--cartela)}
 #hud .tc{font-variant-numeric:tabular-nums}
-#hud .dir{display:none;align-items:center;gap:14px;color:var(--cartela);font:700 30px var(--f);letter-spacing:.08em}
-#hud .dir::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--piloto);animation:piloto 1.4s steps(2,jump-none) infinite}
-body[data-ov="vivo"] #hud .dir{display:flex}
 @keyframes piloto{50%{opacity:.15}}
 .sub{position:absolute;left:0;right:0;bottom:0;height:170px;display:grid;place-items:center;margin:0;padding:0 120px}
 .sub span{grid-area:1/1;font:500 42px/1.25 var(--f);color:var(--cartela);text-align:center;opacity:0;transition:opacity .5s ease .2s}
@@ -68,10 +66,8 @@ body[data-ov="vivo"] #hud .dir{display:flex}
 .cartela p{font:500 38px/1.3 var(--f);color:var(--gris);margin:0}
 
 /* ---- pregunta: la cartela sube y entran tres testimonios */
-.s[data-ov="pregunta"] .cartela{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.s[data-ov="pregunta"] .cartela h2{transition:font-size .9s cubic-bezier(.2,.7,.2,1)}
-.s[data-ov="pregunta"][data-at="1"] .cartela{transform:translateY(-290px)}
-.s[data-ov="pregunta"][data-at="1"] .cartela h2{font-size:78px}
+.s[data-ov="pregunta"] .cartela h2{transition:font-size .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.s[data-ov="pregunta"][data-at="1"] .cartela h2{font-size:78px;transform:translateY(-290px)}
 .testigos{position:absolute;left:80px;right:80px;top:230px;height:520px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;z-index:5}
 .testigo{position:relative;overflow:hidden;background:#111}
 .testigo svg{position:absolute;inset:0;width:100%;height:100%}
@@ -111,7 +107,7 @@ body[data-ov="vivo"] #hud .dir{display:flex}
 
 /* ---- código: material de archivo */
 .archivo{position:absolute;top:46px;width:850px;height:540px;z-index:4}
-.archivo pre{position:absolute;inset:0;margin:0;padding:40px 44px;font:400 30px/1.5 var(--mono);white-space:pre-wrap;overflow:hidden}
+.archivo pre{position:absolute;inset:0;margin:0;padding:40px 44px;font:400 30px/1.5 var(--mono);white-space:pre-wrap;overflow:hidden;font-variant-ligatures:none}
 .archivo.papel{left:80px;transform:rotate(-1.2deg)}
 .archivo.papel pre{background:#e8dec4;color:#231c12;box-shadow:0 24px 60px rgba(0,0,0,.6);
   background-image:linear-gradient(90deg,rgba(120,90,40,.13),transparent 30%,rgba(120,90,40,.1))}
@@ -131,7 +127,7 @@ body[data-ov="vivo"] #hud .dir{display:flex}
 
 /* ---- vivo: imágenes en directo */
 .marco{position:absolute;inset:0;background:#0b0f18;z-index:6}
-.marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.marco iframe{position:absolute;left:0;top:0;width:100%;height:620px;border:0}
 .marco .planb{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;font:400 84px/1.1 var(--serif);color:var(--cartela);
   background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 3px,transparent 3px 9px),#0b0f18}
 .marco .planb small{font:500 34px var(--f);color:var(--gris)}
@@ -150,9 +146,9 @@ body[data-ov="vivo"] #hud .dir{display:flex}
 .marco .rot{left:80px;bottom:54px}
 
 /* ---- cierre: los créditos */
-.creditos{position:absolute;left:0;right:0;top:215px;display:grid;grid-template-columns:1fr 1fr;gap:34px 50px;align-items:baseline;transition:transform 1.4s cubic-bezier(.3,.6,.2,1)}
-.creditos span{text-align:right;font:500 34px var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
-.creditos b{font:400 84px/1 var(--serif)}
+.creditos{position:absolute;left:0;right:0;display:grid;grid-template-columns:40% 1fr;gap:34px 50px;align-items:baseline;top:240px;transition:transform 1.4s cubic-bezier(.3,.6,.2,1)}
+.creditos span{text-align:right;white-space:nowrap;font:500 34px var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.creditos b{font:400 78px/1 var(--serif);text-align:left;white-space:nowrap}
 .s[data-ov="cierre"][data-at="1"] .creditos{transform:translateY(-170px)}
 .fin{position:absolute;left:0;right:0;top:440px;text-align:center;font:400 270px/1 var(--serif);margin:0}
 
@@ -162,7 +158,6 @@ body[data-ov="vivo"] #hud .dir{display:flex}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
-  [data-at]{filter:none}
 }
 </style>
 </head>
@@ -260,7 +255,7 @@ body[data-ov="vivo"] #hud .dir{display:flex}
 </section>
 
 <section class="s" data-ov="bucle">
-  <div class="cuadro" style="background:#221a14">
+  <div class="cuadro" style="background:linear-gradient(#3b2a1d,#241a13)">
     <h2>Un bucle de cuatro pasos</h2>
     <div class="tira"></div>
     <div class="fotogramas">
@@ -321,10 +316,9 @@ Lo que dices en el segundo paso.</pre></div>
       <linearGradient id="fp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a0c12"/><stop offset="1" stop-color="#1c1f2b"/></linearGradient></defs>
       <rect width="1920" height="800" fill="url(#fp)"/>
       <rect x="1290" y="60" width="520" height="620" fill="url(#fv)"/><path d="M1550 60v620M1290 330h520" stroke="#1c1f2b" stroke-width="14"/>
-      <path d="M1250 60l-380 740h1000l-60-120h-520z" fill="#f1c88e" opacity=".06"/>
       <ellipse cx="1500" cy="330" rx="118" ry="140" fill="#040507"/><path d="M1440 440h120v70c150 26 250 110 270 290h-660c20-180 120-264 270-290z" fill="#040507"/>
     </svg>
-    <blockquote class="cita">«Luego lo cambio en las slides.»</blockquote>
+    <blockquote class="cita">«Luego lo cambio<br>en las slides.»</blockquote>
     <div class="rot"><b>Alguien, la víspera</b><i>Testimonio anónimo. La frase que más se oye antes de una charla</i></div>
   </div>
   <p class="sub"></p>
@@ -359,7 +353,7 @@ Lo que dices en el segundo paso.</pre></div>
 </section>
 
   <svg id="grano" aria-hidden="true"><filter id="ruido"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#ruido)"/></svg>
-  <div id="hud"><span>PLANO <b data-hud="slide"></b></span><span class="dir">EN DIRECTO</span><span class="tc">TC <b id="tc">00:00:00:00</b></span></div>
+  <div id="hud"><span>PLANO <b data-hud="slide"></b></span><span class="tc">TC <b id="tc">00:00:00:00</b></span></div>
 </div>
 <aside id="notas"></aside>
 

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El guion manda · tema terminal</title>
+<style>
+/* Tema «terminal»: la charla es un programa de interfaz de texto a pantalla completa, llamado «guion».
+   Toda la escena es una rejilla de 100 columnas por 27 filas (celda de 19,2 × 40 px, la de la
+   monoespaciada a 32 px): fila 0, las pestañas; filas 1 a 24, los paneles; fila 25, la línea de
+   órdenes con el cursor; fila 26, la barra de estado. Los bordes se dibujan por el centro de la
+   celda, como los caracteres de caja, y los bloques (letras grandes, barras) son celdas rellenas. */
+@font-face{font-family:Mono;font-weight:400;src:url(../assets/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Mono;font-weight:800;src:url(../assets/jetbrains-mono-latin-800-normal.woff2) format("woff2")}
+:root{
+  --tubo:#1d1b2f;      /* el fondo: añil de tubo apagado */
+  --fosa:#12111f;      /* la sombra de los diálogos */
+  --barra:#2e2a4a;     /* pestañas y barra de estado */
+  --ambar:#ffb347;     /* el fósforo principal */
+  --bajo:#c2925a;      /* el ámbar a media luz: bordes y texto secundario */
+  --menta:#7de8cf;     /* el segundo fósforo: lo que está bien, lo vivo, lo elegido */
+  --coral:#ff8273;     /* lo que se quita y lo que falla */
+  --c:19.2px;--r:40px;
+  --mono:Mono,ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--tubo);overflow:hidden}
+#escena{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;font:400 32px/40px var(--mono);color:var(--ambar);background:var(--tubo);overflow:hidden;font-variant-ligatures:none;text-shadow:0 0 14px rgba(255,179,71,.28)}
+.s{position:absolute;inset:0;visibility:hidden}
+.s.on{visibility:visible}
+#escena *{font-variant-ligatures:none}
+b,h2{font-weight:800}
+h2{position:absolute;left:calc(3*var(--c));top:calc(2*var(--r));margin:0;font-size:64px;line-height:80px;white-space:nowrap}
+.menta{color:var(--menta)}.coral{color:var(--coral)}.bajo{color:var(--bajo)}
+.inv{background:var(--ambar);color:var(--tubo);text-shadow:none}
+
+/* Lo que llega con un clic se imprime de arriba abajo, fila a fila. */
+[data-at]{visibility:hidden}
+[data-at].visto{visibility:visible;animation:imprime .5s steps(8,jump-none) both}
+@keyframes imprime{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -10% 0)}}
+
+/* Posición en la rejilla: --x, --y, --w, --h en celdas. */
+.g{position:absolute;left:calc(var(--x)*var(--c));top:calc(var(--y)*var(--r));width:calc(var(--w)*var(--c));white-space:nowrap}
+.p{position:absolute;left:calc(var(--x)*var(--c));top:calc(var(--y)*var(--r));width:calc(var(--w)*var(--c));height:calc(var(--h)*var(--r));padding:var(--r) calc(2*var(--c))}
+.p::before{content:"";position:absolute;inset:19px 8.6px;border:2px solid var(--bajo);pointer-events:none}
+.p>.t{position:absolute;top:0;left:calc(3*var(--c));padding:0 var(--c);background:var(--tubo);color:var(--bajo);white-space:nowrap}
+.p>.t.d{left:auto;right:calc(3*var(--c))}
+
+/* Fila 0: el nombre del programa y las pestañas. */
+#pest{position:absolute;left:0;top:0;width:100%;height:var(--r);background:var(--barra);display:flex;white-space:nowrap;text-shadow:none}
+#pest .prog{background:var(--menta);color:var(--tubo);padding:0 calc(2*var(--c));font-weight:800}
+#pest span{padding:0 var(--c);color:var(--bajo);border-right:2px solid var(--tubo)}
+#pest span.act{background:var(--ambar);color:var(--tubo);font-weight:800}
+/* Fila 25: la línea de órdenes. Es donde vive el cursor. */
+.orden{position:absolute;left:var(--c);top:calc(25*var(--r));height:var(--r);white-space:nowrap;display:flex}
+.orden span{display:inline-block;overflow:hidden;width:calc(var(--n)*1ch)}
+.s.on .orden span{animation:teclea calc(var(--n)*32ms) steps(var(--n)) both}
+@keyframes teclea{from{width:0}}
+.cur{display:inline-block;width:var(--c);height:34px;margin-top:3px;background:var(--ambar);animation:parpadea 1.1s steps(1) infinite}
+@keyframes parpadea{50%{opacity:0}}
+/* Fila 26: la barra de estado con los atajos. */
+#estado{position:absolute;left:0;top:calc(26*var(--r));width:100%;height:var(--r);background:var(--barra);display:flex;gap:calc(2*var(--c));padding:0 var(--c);white-space:nowrap;color:var(--bajo);text-shadow:none}
+#estado kbd{font:inherit;background:var(--menta);color:var(--tubo);padding:0 9.6px;margin-right:9.6px;font-weight:800}
+#estado .der{margin-left:auto;color:var(--ambar)}
+#estado .der b{color:var(--menta)}
+#escena.fuera #pest,#escena.fuera #estado{display:none}
+
+/* Letras y cifras de bloques: una rejilla de celdas rellenas con su sombra de trama. */
+.blq{position:absolute;left:calc(var(--x)*var(--c));top:calc(var(--y)*var(--r));display:grid;grid-auto-columns:var(--px);grid-auto-rows:var(--py)}
+.blq i{background:currentColor;box-shadow:0 0 18px rgba(255,179,71,.25)}
+.blq i.sb{background:radial-gradient(circle,var(--bajo) 2.2px,transparent 2.6px) 0 0/8.4px 8.57px;box-shadow:none;opacity:.8}
+/* La trama de puntos, que hace de carácter de sombreado. */
+.trama{background:radial-gradient(circle,var(--bajo) 1.6px,transparent 2px) 0 0/9.6px 10px;opacity:.5}
+/* Una barra de celdas: el fondo es trama y lo hecho, bloques llenos. */
+.celdas{position:relative;height:28px;margin:6px 0;background:radial-gradient(circle,var(--bajo) 1.6px,transparent 2px) 0 0/9.6px 9.33px}
+.celdas i{position:absolute;left:0;top:0;bottom:0;width:100%;background:repeating-linear-gradient(90deg,currentColor 0 15.2px,var(--tubo) 15.2px 19.2px)}
+/* El molinillo y el visto. */
+.spin::before{content:"|";animation:gira .56s steps(1) infinite}
+@keyframes gira{25%{content:"/"}50%{content:"-"}75%{content:"\\"}}
+svg.ok{width:.78em;height:.67em;fill:currentColor;stroke:currentColor;stroke-width:.45;display:inline-block;overflow:visible}
+
+/* 1 · Portada: la pantalla de bienvenida. */
+.sub{font-size:48px;line-height:60px}
+.carga{display:flex;gap:calc(2*var(--c))}
+.carga .celdas{width:calc(30*var(--c));color:var(--menta)}
+.tabla{display:grid;grid-template-columns:1fr auto;column-gap:calc(2*var(--c))}
+.tabla b{color:var(--menta);text-align:right}
+
+/* 2 · Pregunta: un diálogo modal encima de lo que hubiera. */
+.fondo-trama{position:absolute;inset:calc(2*var(--r)) calc(2*var(--c)) calc(3*var(--r))}
+.modal{background:var(--tubo);box-shadow:calc(2*var(--c)) var(--r) 0 var(--fosa);padding:calc(2*var(--r)) calc(4*var(--c))}
+.modal::before{border:6px double var(--ambar);inset:17px 6.6px}
+.modal>.t{color:var(--ambar)}
+.modal .q{font-size:64px;line-height:80px;font-weight:800;margin:0}
+.ops{margin-top:var(--r)}
+.op{font-size:48px;line-height:80px;display:flex;white-space:pre}
+.op i{font-style:normal;color:var(--bajo)}
+.op i::before{content:"[ ] "}
+.op u{text-decoration:none;padding:0 var(--c)}
+.s[data-at="1"] .op i{color:var(--menta)}
+.s[data-at="1"] .op i::before{content:"[x] "}
+.s[data-at="1"] .op u{background:var(--menta);color:var(--tubo);text-shadow:none;font-weight:800}
+.s[data-at="1"] .op:nth-child(2) :is(i,u){transition:all 0s .18s}
+.s[data-at="1"] .op:nth-child(3) :is(i,u){transition:all 0s .36s}
+.veredicto{margin-top:var(--r);font-size:40px;line-height:80px}
+
+/* 3 · Antes y después: un diff en dos paneles. */
+.dif{font-size:56px;line-height:70px;margin:0;padding:0;list-style:none}
+.dif li{position:relative;padding-left:calc(3*var(--c));margin-bottom:var(--r)}
+.dif li::before{position:absolute;left:0;font-weight:800}
+.menos li::before{content:"-"}.mas li::before{content:"+"}
+.menos{color:var(--coral);text-shadow:0 0 14px rgba(255,130,115,.25)}
+.mas{color:var(--menta);text-shadow:0 0 14px rgba(125,232,207,.25)}
+.p.rojo::before{border-color:var(--coral)}.p.rojo>.t{color:var(--coral)}
+.p.verde::before{border-color:var(--menta)}.p.verde>.t{color:var(--menta)}
+.resumen{display:flex;gap:calc(2*var(--c))}
+.resumen .celdas{width:calc(3*var(--c));background:none}
+
+/* 4 · Cifra: un dígito de bloques y la tabla que lo explica. */
+.contando{font-size:64px;line-height:80px}
+.contando .celdas{width:calc(40*var(--c));margin-top:26px}
+.contando .celdas i{animation:avanza 4s steps(40) infinite}
+.hueco{position:absolute;left:calc(4*var(--c));top:calc(6*var(--r));width:384px;height:560px}
+.s[data-at="1"] .hueco{visibility:hidden}
+.s[data-at="1"] .contando{visibility:hidden}
+.tb{display:grid;grid-template-columns:auto 1fr;column-gap:calc(3*var(--c));font-size:40px;line-height:60px}
+.tb .cab{color:var(--bajo);border-bottom:2px solid var(--bajo);margin-bottom:10px}
+.pie{font-size:48px;line-height:60px;font-weight:800;margin-top:var(--r)}
+
+/* 5 · Proceso: una lista de tareas; la que está en marcha gira, las hechas llevan visto. */
+.tarea{position:absolute;left:calc(3*var(--c));top:calc(var(--y)*var(--r));width:calc(94*var(--c));display:grid;grid-template-columns:calc(8*var(--c)) calc(24*var(--c)) 1fr calc(13*var(--c));align-items:center;white-space:nowrap}
+.tarea .caja{font-size:64px;line-height:80px;font-weight:800}
+.tarea .caja svg{display:none}
+.tarea b{font-size:64px;line-height:80px}
+.tarea .d{font-size:40px;line-height:80px;grid-column:3/5}
+.tarea .celdas{grid-column:2/4}
+.tarea .celdas i{animation:avanza 5s steps(36) infinite}
+@keyframes avanza{from{width:0}to{width:100%}}
+.tarea .fin{text-align:right;color:var(--bajo)}
+.tarea .fin::before{content:"en curso"}
+.s[data-at="1"] .t0,.s[data-at="2"] :is(.t0,.t1),.s[data-at="3"] :is(.t0,.t1,.t2){color:var(--menta);text-shadow:0 0 14px rgba(125,232,207,.25)}
+:is(.s[data-at="1"] .t0,.s[data-at="2"] :is(.t0,.t1),.s[data-at="3"] :is(.t0,.t1,.t2)) .spin{display:none}
+:is(.s[data-at="1"] .t0,.s[data-at="2"] :is(.t0,.t1),.s[data-at="3"] :is(.t0,.t1,.t2)) .caja svg{display:inline-block}
+:is(.s[data-at="1"] .t0,.s[data-at="2"] :is(.t0,.t1),.s[data-at="3"] :is(.t0,.t1,.t2)) .celdas i{animation:none;width:100%}
+:is(.s[data-at="1"] .t0,.s[data-at="2"] :is(.t0,.t1),.s[data-at="3"] :is(.t0,.t1,.t2)) .fin{color:var(--menta)}
+:is(.s[data-at="1"] .t0,.s[data-at="2"] :is(.t0,.t1),.s[data-at="3"] :is(.t0,.t1,.t2)) .fin::before{content:"hecho"}
+.t3 .fin::before{content:"y vuelta a 1"}
+
+/* 6 · Código: el editor con sus números de línea y, al lado, el panel de salida. */
+.ed{margin:0;font:400 40px/60px var(--mono);counter-reset:ln}
+.ed div{counter-increment:ln;white-space:pre;min-height:60px}
+.ed div::before{content:counter(ln);display:inline-block;width:2ch;margin-right:2ch;text-align:right;color:var(--bajo)}
+.ed div.act{background:var(--barra)}
+.ed .a{color:var(--menta);font-weight:800}.ed .c{color:var(--bajo)}
+.modo{position:absolute;left:calc(2*var(--c));right:calc(2*var(--c));bottom:var(--r);background:var(--bajo);color:var(--tubo);padding:0 var(--c);display:flex;justify-content:space-between;text-shadow:none}
+.sal{margin:0;font:400 40px/60px var(--mono);white-space:pre}
+
+/* 7 · Frase: la última línea del registro, en vídeo inverso. */
+.reg{font-size:40px;line-height:60px;white-space:pre;color:var(--bajo)}
+.cita{font-size:80px;line-height:120px;font-weight:800;padding:0 calc(2*var(--c))}
+.fin-reg{background:var(--bajo);color:var(--tubo);padding:0 var(--c);text-shadow:none}
+
+/* 8 · En vivo: un panel más, al que se adjunta una página. */
+.lista{font-size:40px;line-height:60px;white-space:pre}
+.lista div{padding:0 var(--c)}
+.s[data-at="1"] .lista .el{background:var(--menta);color:var(--tubo);text-shadow:none;font-weight:800}
+.marco::before{border-color:var(--menta)}
+.marco>.t{color:var(--menta)}
+.marco iframe{position:absolute;left:calc(2*var(--c));top:var(--r);width:calc(100% - 4*var(--c));height:calc(100% - 2*var(--r));border:0}
+.marco .planb{position:absolute;inset:var(--r) calc(2*var(--c));display:grid;place-items:center;text-align:center;font-size:40px;line-height:60px;color:var(--coral)}
+.marco:not(.caido) .planb{display:none}
+.marco .estado{position:absolute;bottom:0;left:calc(3*var(--c));padding:0 var(--c);background:var(--tubo);color:var(--coral);white-space:nowrap}
+.marco .estado:empty{display:none}
+.marco.max{left:0;top:var(--r);width:100%;height:calc(24*var(--r));background:var(--tubo);z-index:5}
+
+/* 9 · Cierre: el programa termina y devuelve la terminal. */
+.llevar{font-size:64px;line-height:100px;font-weight:800;white-space:nowrap}
+.llevar span{font-weight:400}
+.llevar svg{color:var(--menta);margin-right:var(--c)}
+.s[data-ov="cierre"][data-at="1"] .orden{display:none}
+.shell{font-size:48px;line-height:60px;display:flex;gap:var(--c)}
+.shell .cur{height:52px;width:28.8px;margin-top:4px}
+
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:var(--fosa);color:#ffe2b3;padding:18px 28px;font:400 20px/1.5 var(--mono);display:none;border-top:4px double var(--ambar);z-index:40}
+#notas.on{display:block}
+#notas h4{margin:0 0 8px;color:var(--menta)}
+
+@media (prefers-reduced-motion:reduce){
+  [data-at].visto,.s.on .orden span,.cur{animation:none}
+  .spin::before{animation:none;content:"*"}
+  .tarea .celdas i,.contando .celdas i{animation:none;width:50%}
+  .s[data-at="1"] .op:nth-child(n) :is(i,u){transition:none}
+}
+</style>
+</head>
+<body>
+<div id="escena">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ok" viewBox="0 0 7 6"><path d="M6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM0 2h1v1H0zM1 3h1v1H1zM3 3h1v1H3zM2 4h1v1H2z"/></symbol></svg>
+
+<section class="s" data-ov="portada">
+  <h1 class="blq" data-txt="EL GUION" aria-label="El guion" style="--x:4;--y:3;--px:33.6px;--py:34.2857px;margin:0"></h1>
+  <div class="blq" data-txt="MANDA" aria-label="manda" style="--x:4;--y:10;--px:33.6px;--py:34.2857px"></div>
+  <div class="p" style="--x:62;--y:11;--w:34;--h:5"><span class="t">sesión</span>
+    <div class="tabla"><span>slides</span><b>9</b><span>pasos</span><b>19</b><span>capítulos</span><b>4</b></div>
+  </div>
+  <p class="g sub" style="--x:4;--y:18;--w:90;margin:0">Una charla se escribe en un sitio y se enseña en otro.</p>
+  <div class="g carga" style="--x:4;--y:21;--w:90"><span>guion-slides.md</span><span class="celdas"><i></i></span><span class="menta">cargado</span></div>
+  <div class="g bajo" style="--x:4;--y:23;--w:90">Pulsa <span class="inv">&nbsp;Espacio&nbsp;</span> para empezar</div>
+  <div class="orden" style="--n:22"><span>:abrir guion-slides.md</span><i class="cur"></i></div>
+</section>
+
+<section class="s" data-ov="pregunta">
+  <div class="fondo-trama trama"></div>
+  <div class="p modal" style="--x:12;--y:4;--w:76;--h:18"><span class="t">pregunta a la sala</span>
+    <h2 class="q" style="position:static">¿Dónde está el texto<br>de tu última charla?</h2>
+    <div class="ops">
+      <div class="op"><i></i><u>las notas del deck</u></div>
+      <div class="op"><i></i><u>un documento aparte</u></div>
+      <div class="op"><i></i><u>tu cabeza</u></div>
+    </div>
+    <div class="veredicto" data-at="1"><b>En los tres.</b> Y los tres dicen cosas distintas.</div>
+  </div>
+  <div class="orden" style="--n:13"><span>:buscar texto</span><i class="cur"></i></div>
+</section>
+
+<section class="s" data-ov="cambio">
+  <h2>Antes y después</h2>
+  <div class="p rojo" style="--x:1;--y:5;--w:49;--h:17"><span class="t">--- lo de siempre</span>
+    <ul class="dif menos" data-at="1"><li>El texto, en las notas de cada slide</li><li>Cambias una frase al ensayar</li><li>La nota se queda vieja</li></ul>
+  </div>
+  <div class="p verde" style="--x:50;--y:5;--w:49;--h:17"><span class="t">+++ la mejora</span>
+    <ul class="dif mas" data-at="2"><li>El texto, en un guion</li><li>El deck solo dibuja</li><li>Una orden los pone de acuerdo</li></ul>
+  </div>
+  <div class="g resumen" data-at="2" style="--x:3;--y:22;--w:94"><span>3 líneas fuera, 3 dentro</span><span class="celdas coral"><i></i></span><span class="celdas menta"><i></i></span></div>
+  <div class="orden" style="--n:17"><span>:diff notas guion</span><i class="cur"></i></div>
+</section>
+
+<section class="s" data-ov="cifra">
+  <h2>¿Cuántos sitios tocas para cambiar una frase?</h2>
+  <div class="hueco trama"></div>
+  <div class="g contando bajo" style="--x:34;--y:11;--w:50">contando sitios <i class="spin" style="font-style:normal"></i><div class="celdas"><i></i></div></div>
+  <div data-at="1" style="position:absolute;inset:0">
+    <div class="blq menta" data-txt="1" aria-label="1" style="--x:4;--y:6;--px:76.8px;--py:80px"></div>
+    <div class="p" style="--x:32;--y:6;--w:66;--h:7"><span class="t">sitios</span>
+      <div class="tb"><span class="cab">FICHERO</span><span class="cab">¿LO TOCAS?</span><span>guion-slides.md</span><b class="menta">sí</b><span>las notas de cada deck</span><span class="bajo">no: las trae el sync</span></div>
+    </div>
+    <div class="g pie" style="--x:34;--y:15;--w:62">El guion.<br>Los decks se ponen al día solos.</div>
+  </div>
+  <div class="orden" style="--n:14"><span>:contar sitios</span><i class="cur"></i></div>
+</section>
+
+<section class="s" data-ov="bucle">
+  <h2>Un bucle de cuatro pasos</h2>
+  <div class="tarea t0" style="--y:5"><span class="caja">[<i class="spin" style="font-style:normal"></i><svg class="ok"><use href="#ok"/></svg>]</span><b>Escribir</b><span class="d">El guion, en Markdown</span><span></span><span class="celdas"><i></i></span><span class="fin"></span></div>
+  <div class="tarea t1" style="--y:10" data-at="1"><span class="caja">[<i class="spin" style="font-style:normal"></i><svg class="ok"><use href="#ok"/></svg>]</span><b>Sincronizar</b><span class="d">El guion pasa a las notas de cada deck</span><span></span><span class="celdas"><i></i></span><span class="fin"></span></div>
+  <div class="tarea t2" style="--y:15" data-at="2"><span class="caja">[<i class="spin" style="font-style:normal"></i><svg class="ok"><use href="#ok"/></svg>]</span><b>Revisar</b><span class="d">Puntuar, tachar, cambiar y comentar la slide</span><span></span><span class="celdas"><i></i></span><span class="fin"></span></div>
+  <div class="tarea t3" style="--y:20" data-at="3"><span class="caja">[<i class="spin" style="font-style:normal"></i><svg class="ok"><use href="#ok"/></svg>]</span><b>La ronda</b><span class="d">Lo anotado sale junto, y se aplica</span><span></span><span class="celdas"><i></i></span><span class="fin"></span></div>
+  <div class="orden" style="--n:6"><span>:bucle</span><i class="cur"></i></div>
+</section>
+
+<section class="s" data-ov="codigo">
+  <h2>Así se escribe una slide</h2>
+  <div class="p" style="--x:1;--y:5;--w:54;--h:19"><span class="t">guion-slides.md</span>
+    <div class="ed"><div class="act"><span class="a">### 2. Una idea</span> <span class="c">&lt;!-- ov=idea --&gt;</span></div><div></div><div>Lo que dices al entrar. [clic]</div><div></div><div><span class="a">**El remate**</span></div><div></div><div>Lo que dices en el segundo paso.</div></div>
+    <div class="modo"><span>markdown</span><span>1 slide, 2 pasos</span></div>
+  </div>
+  <div class="p verde" data-at="1" style="--x:55;--y:5;--w:44;--h:19"><span class="t">salida</span>
+<pre class="sal"><span class="bajo">$</span> factory check mi-charla
+<span class="menta"><svg class="ok"><use href="#ok"/></svg> Al día: 3 slides, 4 pasos</span>
+
+<span class="bajo">$</span> factory check mi-charla
+<span class="coral">x «Una idea»: el guion tiene
+  2 pasos y el diseño 1</span></pre>
+  </div>
+  <div class="orden" style="--n:23"><span>:editar guion-slides.md</span><i class="cur"></i></div>
+</section>
+
+<section class="s" data-ov="frase">
+  <div class="p" style="--x:1;--y:1;--w:98;--h:24"><span class="t">registro: la víspera de una charla</span>
+    <div class="reg" style="margin-top:40px">info   ensayas en voz alta
+info   cambias una frase al decirla
+<span class="coral">aviso  la nota del deck sigue con la vieja</span>
+tú     dices:</div>
+  </div>
+  <blockquote class="g cita inv" style="--x:3;--y:11;--w:94;margin:0">«Luego lo cambio en las slides.»</blockquote>
+  <p class="g sub" style="--x:5;--y:16;--w:90;margin:0">La frase que más se oye la víspera de una charla.</p>
+  <div class="g" style="--x:5;--y:20;--w:20"><span class="fin-reg">(fin del registro)</span></div>
+  <div class="orden" style="--n:16"><span>:registro --fin</span><i class="cur"></i></div>
+</section>
+
+<section class="s" data-ov="vivo">
+  <h2>Algo vivo, dentro de la slide</h2>
+  <div class="p" style="--x:1;--y:5;--w:30;--h:19"><span class="t">puede ser</span>
+    <div class="lista"><div>una terminal</div><div class="el">una página</div><div>una aplicación</div></div>
+  </div>
+  <div class="p marco app" data-at="1" data-src="../vivo.html?fondo=1d1b2f&amp;tinta=ffb347&amp;acento=7de8cf" style="--x:31;--y:5;--w:68;--h:19">
+    <span class="t">adjunto: una página de verdad</span>
+    <div class="planb">Plan B: aquí iría una página<br>contando segundos.<br>La charla sigue.</div>
+    <span class="estado"></span>
+  </div>
+  <div class="orden" style="--n:16"><span>:adjuntar página</span><i class="cur"></i></div>
+</section>
+
+<section class="s" data-ov="cierre">
+  <div class="g bajo" style="--x:3;--y:2;--w:90">guion: sesión cerrada. Para llevar:</div>
+  <div class="g llevar" style="--x:3;--y:4;--w:94">
+    <div><svg class="ok"><use href="#ok"/></svg>El texto, <span>en un sitio.</span></div>
+    <div><svg class="ok"><use href="#ok"/></svg>El dibujo, <span>en otro.</span></div>
+    <div><svg class="ok"><use href="#ok"/></svg>Una orden <span>comprueba que cuentan lo mismo.</span></div>
+  </div>
+  <div data-at="1" style="position:absolute;inset:0">
+    <div class="blq" data-txt="GRACIAS" aria-label="Gracias" style="--x:3;--y:13;--px:33.6px;--py:34.2857px"></div>
+    <div class="g shell" style="--x:3;--y:21;--w:90"><span class="menta">$</span><span>¿Preguntas?</span><i class="cur"></i></div>
+  </div>
+  <div class="orden" style="--n:6"><span>:salir</span><i class="cur"></i></div>
+</section>
+
+  <nav id="pest"><b class="prog">guion</b><span data-t="portada">portada</span><span data-t="pregunta">pregunta</span><span data-t="cambio">diff</span><span data-t="cifra">cifra</span><span data-t="bucle">tareas</span><span data-t="codigo">editor</span><span data-t="frase">registro</span><span data-t="vivo">vivo</span><span data-t="cierre">salir</span></nav>
+  <footer id="estado"><span><kbd>Espacio</kbd>sigue</span><span><kbd>Retroceso</kbd>vuelve</span><span><kbd>N</kbd>notas</span><span><kbd>F</kbd>pantalla</span><span class="der">slide <b data-hud="slide"></b> &nbsp;<b data-hud="tiempo"></b></span></footer>
+</div>
+<aside id="notas"></aside>
+
+<script>
+/*GUION:inicio — lo escribe scripts/sync-deck.mjs desde guion-slides.md. No editar a mano.*/
+const CHAPTERS = [{"long":"Apertura","min":0,"short":"Apertura"},{"long":"El problema","min":2,"short":"El problema"},{"long":"El bucle","min":3,"short":"El bucle"},{"long":"Cierre","min":1,"short":"Cierre"}];
+const STEPS = [{"ov":"portada","at":0,"t":"Portada","n":"<p>Portada. El título y de qué va: una charla se escribe en un sitio y se enseña en otro.</p>","ch":-1},{"ov":"pregunta","at":0,"t":"¿Dónde está el texto?","n":"<p>Una pregunta a la sala. El texto de vuestra última charla, lo que ibais a decir en cada slide, ¿dónde está ahora? <b>[clic]</b></p>","ch":1},{"ov":"pregunta","at":1,"t":"¿Dónde está el texto? · En tres sitios","n":"<p>En las notas del deck, en un documento aparte y en vuestra cabeza. Y los tres dicen cosas distintas.</p>","ch":1},{"ov":"cambio","at":0,"t":"Antes y después","n":"<p>Así se prepara casi siempre una charla. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":1,"t":"Antes y después · Lo de siempre","n":"<p>Se escribe en las notas de cada slide. Se ensaya, se cambia de palabra una frase, y la nota se queda vieja. Con dos versiones del deck, se queda vieja dos veces. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":2,"t":"Antes y después · La mejora","n":"<p>El texto vive en un guion, en un fichero. El deck solo dibuja. Una orden lleva el guion a las notas, y otra falla si el dibujo y el guion no cuentan los mismos pasos.</p>","ch":1},{"ov":"cifra","at":0,"t":"Una cifra","n":"<p>¿Cuántos sitios hay que tocar para cambiar una frase? <b>[clic]</b></p>","ch":1},{"ov":"cifra","at":1,"t":"Una cifra · Uno","n":"<p>Uno. El guion. Los decks que haya se ponen al día solos.</p>","ch":1},{"ov":"bucle","at":0,"t":"Cuatro pasos","n":"<p>El trabajo es un bucle de cuatro pasos. Primero, escribir: el guion, en Markdown. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":1,"t":"Cuatro pasos · Sincronizar","n":"<p>Segundo: sincronizar. El guion pasa a las notas de cada deck. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":2,"t":"Cuatro pasos · Revisar","n":"<p>Tercero: revisar. Se abre el deck con un panel encima y se puntúa cada slide, se tacha, se cambia, se comenta. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":3,"t":"Cuatro pasos · La ronda","n":"<p>Cuarto: la ronda. Todo lo anotado sale junto, como datos, y quien lo recibe lo aplica. Y se vuelve a empezar.</p>","ch":2},{"ov":"codigo","at":0,"t":"Así se escribe","n":"<p>Esto es una slide en el guion: un título con su nombre, lo que se dice, y una línea en negrita por cada clic. <b>[clic]</b></p>","ch":2},{"ov":"codigo","at":1,"t":"Así se escribe · Y se comprueba","n":"<p>Y esto es lo que la comprueba. Si el guion dice tres pasos y el dibujo tiene dos, falla, y dice cuál.</p>","ch":2},{"ov":"frase","at":0,"t":"La frase","n":"<p>La frase que más se oye la víspera de una charla: «luego lo cambio en las slides». Y no se cambia.</p>","ch":2},{"ov":"vivo","at":0,"t":"En vivo","n":"<p>Una slide puede llevar dentro algo vivo: una terminal, una página, una aplicación. <b>[clic]</b></p>","ch":2},{"ov":"vivo","at":1,"t":"En vivo · Con su plan B","n":"<p>Aquí hay una página de verdad, contando. Si lo de dentro no responde, la slide enseña su plan B y la charla sigue.</p>","ch":2},{"ov":"cierre","at":0,"t":"Para llevar","n":"<p>Tres cosas para llevar. El texto, en un sitio. El dibujo, en otro. Y una orden que comprueba que cuentan lo mismo. <b>[clic]</b></p>","ch":3},{"ov":"cierre","at":1,"t":"Para llevar · Gracias","n":"<p>Gracias. Preguntas.</p>","ch":3}];
+/*GUION:fin*/
+</script>
+<script>
+// Las letras de bloques: una fuente de 5×7 dibujada a mano. Cada celda encendida es un bloque,
+// y la que queda abajo a la derecha de una encendida, su sombra de trama.
+(() => {
+  const F = {
+    A: '01110 10001 10001 11111 10001 10001 10001', C: '01111 10000 10000 10000 10000 10000 01111',
+    D: '11110 10001 10001 10001 10001 10001 11110', E: '11111 10000 10000 11110 10000 10000 11111',
+    G: '01111 10000 10000 10111 10001 10001 01111', I: '111 010 010 010 010 010 111',
+    L: '10000 10000 10000 10000 10000 10000 11111', M: '10001 11011 10101 10101 10001 10001 10001',
+    N: '10001 11001 10101 10101 10011 10001 10001', O: '01110 10001 10001 10001 10001 10001 01110',
+    R: '11110 10001 10001 11110 10100 10010 10001', S: '01111 10000 10000 01110 00001 00001 11110',
+    U: '10001 10001 10001 10001 10001 10001 01110', 1: '00100 01100 10100 00100 00100 00100 11111',
+    ' ': '00 00 00 00 00 00 00',
+  };
+  for (const el of document.querySelectorAll('.blq')) {
+    const filas = Array.from({ length: 7 }, () => '');
+    for (const ch of el.dataset.txt) F[ch].split(' ').forEach((f, i) => { filas[i] += f + '0'; });
+    const on = (x, y) => filas[y]?.[x] === '1';
+    for (let y = 0; y < 8; y++) for (let x = 0; x < filas[0].length; x++) {
+      const sombra = !on(x, y) && on(x - 1, y - 1);
+      if (!on(x, y) && !sombra) continue;
+      const c = document.createElement('i');
+      if (sombra) c.className = 'sb';
+      c.style.gridColumn = x + 1; c.style.gridRow = y + 1;
+      el.appendChild(c);
+    }
+  }
+  // La pestaña activa, y el programa que se va en el último paso: sin pestañas ni barra de estado.
+  const escena = document.getElementById('escena');
+  addEventListener('paso', () => {
+    const ov = document.body.dataset.ov;
+    for (const t of document.querySelectorAll('#pest [data-t]')) t.classList.toggle('act', t.dataset.t === ov);
+    escena.classList.toggle('fuera', ov === 'cierre' && document.querySelector('.s.on').dataset.at === '1');
+  });
+})();
+</script>
+<script src="../motor.js"></script>
+</body>
+</html>

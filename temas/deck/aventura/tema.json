@@ -1,0 +1,7 @@
+{
+  "titulo": "Aventura",
+  "idea": "La charla se juega como una aventura conversacional: cada slide es una sala dibujada a píxel, y cada clic es la orden que teclea quien juega y lo que el juego le contesta.",
+  "origen": "Portado de la propuesta «Aventura» de una charla",
+  "cuando": "Para charlas que enseñan un recorrido o una herramienta paso a paso, ante un público técnico con ganas de jugar. No para una sala que espera sobriedad, ni para slides con mucho dato o con texto largo.",
+  "fuentes": ["Pixelify Sans", "VT323", "JetBrains Mono"]
+}

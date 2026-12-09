@@ -54,20 +54,20 @@
 <section class="s" data-ov="bucle">
   <ol class="pasos">
     <li>
-      <span class="t hueca" data-ancho="1100">Escribir</span>
-      <div class="tinta k1"><span class="t" data-ancho="1100">Escribir</span><p><b>1</b>El guion,<br>en Markdown.</p></div>
+      <span class="t hueca" data-ancho="1010">Escribir</span>
+      <div class="tinta k1"><span class="t" data-ancho="1010">Escribir</span><p><b>1</b>El guion,<br>en Markdown.</p></div>
     </li>
     <li>
-      <span class="t hueca" data-ancho="1100">Sincronizar</span>
-      <div class="tinta k2" data-at="1"><span class="t" data-ancho="1100">Sincronizar</span><p><b>2</b>El guion pasa a las<br>notas de cada deck.</p></div>
+      <span class="t hueca" data-ancho="1010">Sincronizar</span>
+      <div class="tinta k2" data-at="1"><span class="t" data-ancho="1010">Sincronizar</span><p><b>2</b>El guion pasa a las<br>notas de cada deck.</p></div>
     </li>
     <li>
-      <span class="t hueca" data-ancho="1100">Revisar</span>
-      <div class="tinta k3" data-at="2"><span class="t" data-ancho="1100">Revisar</span><p><b>3</b>Puntuar, tachar, cambiar<br>y comentar sobre la slide.</p></div>
+      <span class="t hueca" data-ancho="1010">Revisar</span>
+      <div class="tinta k3" data-at="2"><span class="t" data-ancho="1010">Revisar</span><p><b>3</b>Puntuar, tachar, cambiar<br>y comentar sobre la slide.</p></div>
     </li>
     <li>
-      <span class="t hueca" data-ancho="1100">La ronda</span>
-      <div class="tinta k4" data-at="3"><span class="t" data-ancho="1100">La ronda</span><p><b>4</b>Lo anotado sale junto,<br>y se aplica.</p></div>
+      <span class="t hueca" data-ancho="1010">La ronda</span>
+      <div class="tinta k4" data-at="3"><span class="t" data-ancho="1010">La ronda</span><p><b>4</b>Lo anotado sale junto,<br>y se aplica.</p></div>
     </li>
   </ol>
 </section>
@@ -88,26 +88,26 @@ Lo que dices en el segundo paso.</pre>
 <mark class="bien">✓ Al día: 3 slides, 4 pasos</mark>
 
 $ factory check mi-charla
-<mark class="mal">✗ «Una idea»:            </mark>
-<mark class="mal">  el guion tiene 2 pasos</mark>
-<mark class="mal">  y el diseño 1          </mark></pre>
+<mark class="mal">✗ «Una idea»:
+  el guion tiene 2 pasos
+  y el diseño 1</mark></pre>
   </div>
 </section>
 
 <section class="s" data-ov="frase">
   <blockquote>
-    <span class="t" data-ancho="1500">«Luego</span>
-    <span class="t" data-ancho="1500">lo cambio</span>
-    <span class="t" data-ancho="1500">en las slides.»</span>
+    <span class="t" data-ancho="1240">«Luego</span>
+    <span class="t" data-ancho="1240">lo cambio</span>
+    <span class="t" data-ancho="1240">en las slides.»</span>
   </blockquote>
   <p class="oida">La frase que más se oye<br>la víspera de una charla.</p>
 </section>
 
 <section class="s" data-ov="vivo">
   <h2 class="lleno">
-    <span class="t" data-ancho="1760">Algo vivo</span>
-    <span class="t" data-ancho="1760">dentro de</span>
-    <span class="t" data-ancho="1760">la slide</span>
+    <span class="t" data-ancho="1467">Algo vivo</span>
+    <span class="t" data-ancho="1467">dentro de</span>
+    <span class="t" data-ancho="1467">la slide</span>
   </h2>
   <div class="marco app" data-at="1" data-src="../vivo.html?fondo=EEF1EE&amp;tinta=1C0F66&amp;acento=FF4A8D">
     <div class="planb">Plan B: aquí iría una página<br>contando segundos.</div>
@@ -131,8 +131,8 @@ $ factory check mi-charla
 
 <script>
 /*GUION:inicio — lo escribe scripts/sync-deck.mjs desde guion-slides.md. No editar a mano.*/
-const CHAPTERS = [];
-const STEPS = [];
+const CHAPTERS = [{"long":"Apertura","min":0,"short":"Apertura"},{"long":"El problema","min":2,"short":"El problema"},{"long":"El bucle","min":3,"short":"El bucle"},{"long":"Cierre","min":1,"short":"Cierre"}];
+const STEPS = [{"ov":"portada","at":0,"t":"Portada","n":"<p>Portada. El título y de qué va: una charla se escribe en un sitio y se enseña en otro.</p>","ch":-1},{"ov":"pregunta","at":0,"t":"¿Dónde está el texto?","n":"<p>Una pregunta a la sala. El texto de vuestra última charla, lo que ibais a decir en cada slide, ¿dónde está ahora? <b>[clic]</b></p>","ch":1},{"ov":"pregunta","at":1,"t":"¿Dónde está el texto? · En tres sitios","n":"<p>En las notas del deck, en un documento aparte y en vuestra cabeza. Y los tres dicen cosas distintas.</p>","ch":1},{"ov":"cambio","at":0,"t":"Antes y después","n":"<p>Así se prepara casi siempre una charla. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":1,"t":"Antes y después · Lo de siempre","n":"<p>Se escribe en las notas de cada slide. Se ensaya, se cambia de palabra una frase, y la nota se queda vieja. Con dos versiones del deck, se queda vieja dos veces. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":2,"t":"Antes y después · La mejora","n":"<p>El texto vive en un guion, en un fichero. El deck solo dibuja. Una orden lleva el guion a las notas, y otra falla si el dibujo y el guion no cuentan los mismos pasos.</p>","ch":1},{"ov":"cifra","at":0,"t":"Una cifra","n":"<p>¿Cuántos sitios hay que tocar para cambiar una frase? <b>[clic]</b></p>","ch":1},{"ov":"cifra","at":1,"t":"Una cifra · Uno","n":"<p>Uno. El guion. Los decks que haya se ponen al día solos.</p>","ch":1},{"ov":"bucle","at":0,"t":"Cuatro pasos","n":"<p>El trabajo es un bucle de cuatro pasos. Primero, escribir: el guion, en Markdown. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":1,"t":"Cuatro pasos · Sincronizar","n":"<p>Segundo: sincronizar. El guion pasa a las notas de cada deck. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":2,"t":"Cuatro pasos · Revisar","n":"<p>Tercero: revisar. Se abre el deck con un panel encima y se puntúa cada slide, se tacha, se cambia, se comenta. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":3,"t":"Cuatro pasos · La ronda","n":"<p>Cuarto: la ronda. Todo lo anotado sale junto, como datos, y quien lo recibe lo aplica. Y se vuelve a empezar.</p>","ch":2},{"ov":"codigo","at":0,"t":"Así se escribe","n":"<p>Esto es una slide en el guion: un título con su nombre, lo que se dice, y una línea en negrita por cada clic. <b>[clic]</b></p>","ch":2},{"ov":"codigo","at":1,"t":"Así se escribe · Y se comprueba","n":"<p>Y esto es lo que la comprueba. Si el guion dice tres pasos y el dibujo tiene dos, falla, y dice cuál.</p>","ch":2},{"ov":"frase","at":0,"t":"La frase","n":"<p>La frase que más se oye la víspera de una charla: «luego lo cambio en las slides». Y no se cambia.</p>","ch":2},{"ov":"vivo","at":0,"t":"En vivo","n":"<p>Una slide puede llevar dentro algo vivo: una terminal, una página, una aplicación. <b>[clic]</b></p>","ch":2},{"ov":"vivo","at":1,"t":"En vivo · Con su plan B","n":"<p>Aquí hay una página de verdad, contando. Si lo de dentro no responde, la slide enseña su plan B y la charla sigue.</p>","ch":2},{"ov":"cierre","at":0,"t":"Para llevar","n":"<p>Tres cosas para llevar. El texto, en un sitio. El dibujo, en otro. Y una orden que comprueba que cuentan lo mismo. <b>[clic]</b></p>","ch":3},{"ov":"cierre","at":1,"t":"Para llevar · Gracias","n":"<p>Gracias. Preguntas.</p>","ch":3}];
 /*GUION:fin*/
 </script>
 <script src="cartel.js"></script>
