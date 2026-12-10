@@ -119,6 +119,24 @@
   </div>
 </section>
 
+<section class="s" data-ov="seccion">
+  <!-- El alto en el camino: se despliega otra vez la carta entera, se traza la frontera entre lo andado
+       y lo que queda, y se rotula la parte nueva. -->
+  <svg viewBox="0 0 1920 1080">
+    <path d="M727,23C722,90 712,180 700,215S650,300 643,400L642,600S650,770 703,853" fill="none" stroke="#b01f2e" stroke-width="22" opacity=".22" mask="url(#raya)"/>
+    <path d="M727,23C722,90 712,180 700,215S650,300 643,400L642,600S650,770 703,853" fill="none" stroke="#1e2a35" stroke-width="6" stroke-dasharray="30 12 4 12" mask="url(#raya)"/>
+    <mask id="raya" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path class="traza" pathLength="1" d="M727,23C722,90 712,180 700,215S650,300 643,400L642,600S650,770 703,853" fill="none" stroke="#fff" stroke-width="40"/></mask>
+  </svg>
+  <p class="aca halo">Hasta aquí,<br>el problema.</p>
+  <div class="cartela parte">
+    <span class="cual">segunda parte</span>
+    <h1>El bucle.</h1>
+    <svg class="filete" viewBox="0 0 640 26"><path d="M0,13H280M360,13H640" stroke="#1e2a35" stroke-width="3"/><path d="M320,1l14,12l-14,12l-14,-12z" fill="#b01f2e" stroke="#1e2a35" stroke-width="3"/><path d="M290,13h-14M350,13h14" stroke="#1e2a35" stroke-width="7"/></svg>
+    <p class="sub">Desde aquí, cómo se trabaja.</p>
+  </div>
+  <div class="pliegues" style="opacity:.55"></div>
+</section>
+
 <section class="s" data-ov="bucle">
   <h2>Un bucle de cuatro etapas</h2>
   <svg viewBox="0 0 1920 1080">
@@ -151,6 +169,19 @@
     <text class="rot" x="150" y="440">Escribir</text>
     <text class="txt" x="150" y="488">El guion, en Markdown</text>
   </svg>
+</section>
+
+<section class="s" data-ov="columnas">
+  <h2>Qué va en cada sitio</h2>
+  <!-- Las dos orillas del río de los Llanos: ninguna es mejor, cada una tiene sus pueblos. -->
+  <div class="orilla">
+    <h3 class="halo">En el guion</h3><span class="halo">lo que se dice</span>
+    <ul class="halo"><li>El texto de cada slide</li><li>Los clics</li><li>Los minutos de cada parte</li></ul>
+  </div>
+  <div class="orilla otra" data-at="1">
+    <h3 class="halo">En el deck</h3><span class="halo">lo que se ve</span>
+    <ul class="halo"><li>El dibujo</li><li>El orden de las slides</li><li>Lo que aparece con cada clic</li></ul>
+  </div>
 </section>
 
 <section class="s" data-ov="codigo">
