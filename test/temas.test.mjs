@@ -59,6 +59,8 @@ test('sin --tema, la charla nueva es la plantilla y trae las órdenes que pide l
     assert.equal(factory('new', join(carpeta, 'charla')).status, 0);
     const ordenes = JSON.parse(readFileSync(join(carpeta, 'charla', 'package.json'), 'utf8')).scripts;
     for (const orden of ['review:wait', 'sync', 'check']) assert.ok(ordenes[orden], `falta la orden ${orden}`);
+    // Ninguna orden usa sintaxis de una shell concreta: tienen que valer en cmd, en PowerShell y en bash.
+    for (const [orden, texto] of Object.entries(ordenes)) assert.doesNotMatch(texto, /[$`|;&<>]|\bif\b|\bfor\b/, `la orden ${orden} depende de una shell`);
     assert.equal(factory('check', join(carpeta, 'charla')).status, 0);
   } finally {
     rmSync(carpeta, { recursive: true, force: true });
