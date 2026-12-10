@@ -42,6 +42,17 @@ Antes de tocar nada, lee las reglas de la charla (`AGENTS.md` o `CLAUDE.md`): ma
 - **Lo que no se inventa:** cifras, datos o citas que no estén en la ronda o en la charla. Si una marca pide un dato que no tienes, márcalo como pendiente según las reglas de la charla.
 - Si una marca no se puede aplicar (no aparece el texto, choca con una regla de la charla), no la fuerces: dilo.
 
+### Si la charla lleva un tema
+
+Una charla creada con `factory new --tema <nombre>` lo dice en su `talk.json` (`"tema"`). Su deck nació con la charla de muestra: nueve slides, una de cada tipo (`portada`, `pregunta`, `cambio`, `cifra`, `bucle`, `codigo`, `frase`, `vivo`, `cierre`), dibujadas con los recursos de ese tema. Esas nueve son el patrón.
+
+- **Una slide nueva, o rehacer una, se hace copiando el patrón de su tipo.** Elige el tipo que más se parezca a lo que pide la ronda (una comparación es `cambio`, un dato es `cifra`, una secuencia es `bucle`…), copia su `<section>`, cámbiale el `data-ov` y pon el contenido de la charla. Si la ronda dice «como la de antes y después», es eso.
+- **Si el patrón ya no está en el deck** porque se quitó, está en la factory: `temas/deck/<tema>/index.html`, en `../deck-content-factory` o en la ruta de `DECK_FACTORY`. Al copiarlo de allí, las rutas `../assets/`, `../motor.js` y `../vivo.html` pierden el `../`.
+- **Los clics van con el guion.** El patrón trae sus `data-at`; si la slide de la charla tiene otros pasos, ajusta los dos: una línea en negrita en el guion por cada clic y el `data-at` que le toca en el deck.
+- **Dentro del vocabulario del tema.** Usa sus clases, sus colores y sus fuentes; no añadas una caja o un color que el tema no tiene. Si lo que pide la ronda no cabe en ningún patrón, propón cómo lo resolvería el tema y deja la decisión.
+- **En los temas que son un solo dibujo** (un plano de metro, un mapa, unos anillos, una cinta), una slide nueva suele pedir un trozo nuevo de ese dibujo: dilo en el resumen, porque es más trabajo que cambiar un texto.
+- **Las slides de muestra se quitan cuando ya no hacen falta,** del deck y del guion a la vez, para que `check` siga pasando.
+
 Después:
 
 1. `npm run -s sync` y `npm run -s check`. Si `check` falla porque los clics del guion y del deck no coinciden, arréglalo antes de seguir.

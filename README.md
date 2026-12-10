@@ -26,6 +26,8 @@ node bin/factory.mjs sync <charla>            # el guion pasa al deck
 node bin/factory.mjs check <charla>           # falla si el deck y el guion no coinciden
 node bin/factory.mjs steps <charla>           # las slides y los pasos que ve el review
 node bin/factory.mjs new <carpeta> --name "…" # una charla nueva desde template/
+node bin/factory.mjs new <carpeta> --tema comic  # lo mismo, con el aspecto de un tema de temas/
+node bin/factory.mjs temas                    # los temas que hay, con su idea en una línea
 ```
 
 El review abre el navegador solo, como Plannotator (`open` en macOS, `xdg-open` en Linux, `start` en Windows). No lo abre con `--no-open`, con `DECK_FACTORY_NO_OPEN=1` ni si está definida `CI`. El puerto de `--port` o de `reviewPort` es el preferido: si está ocupado (otro review, otra charla), usa el siguiente libre hasta 20 más allá y, si no, el que dé el sistema. La URL de verdad sale siempre por la salida de error; con `--wait`, stdout queda solo para la ronda.
@@ -34,7 +36,7 @@ Con `npm link` (o `pnpm link --global`) en este repo, `factory` queda como orden
 
 ### Como paquete, con npx
 
-No tiene dependencias, así que el paquete es solo esto: `bin/`, `lib/`, el review, `template/` y este README (unos 70 kB; `examples/` no va). Las dos órdenes, `deck-content-factory` y `factory`, son la misma.
+No tiene dependencias, así que el paquete es solo esto: `bin/`, `lib/`, el review, `template/`, `temas/` y este README (cerca de 1 MB, casi todo las fuentes de los temas; `examples/` no va). Las dos órdenes, `deck-content-factory` y `factory`, son la misma.
 
 ```bash
 npm pack                                                                 # deck-content-factory-0.3.0.tgz
@@ -66,7 +68,14 @@ Claude Code instala una copia, no el repo: un cambio en la skill no llega hasta 
 node bin/factory.mjs review temas          # y en el navegador, /galeria.html
 ```
 
-La galería enseña la misma slide en todos los temas a la vez. Para puntuar uno con el panel, `--deck deck/<nombre>/index.html`. Los temas son ejemplos de lo que se puede hacer con un deck, no plantillas cerradas: para usar uno, copia su carpeta al `deck/` de tu charla y cambia el contenido.
+La galería enseña la misma slide en todos los temas a la vez. Para puntuar uno con el panel, `--deck deck/<nombre>/index.html`. Para empezar una charla con uno:
+
+```bash
+node bin/factory.mjs temas                                   # cuáles hay
+node bin/factory.mjs new ../mi-charla --name "Mi charla" --tema metro
+```
+
+La charla nueva lleva el deck del tema, sus fuentes y la charla de muestra entera, guion incluido, así que `check` pasa desde el primer momento. Las nueve slides de muestra son el patrón de cada tipo: para una slide tuya, copia la `<section>` del tipo que más se le parezca, cámbiale el `data-ov` y el contenido, y escribe su texto en el guion. Un tema da el aspecto y un ejemplo de cada tipo de slide; el dibujo de cada slide de tu charla sigue siendo trabajo de diseño, sobre todo en los temas que son un solo dibujo (metro, mapa, anillos, lazo).
 
 ## El bucle
 

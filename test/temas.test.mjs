@@ -1,0 +1,66 @@
+// `factory new --tema`: una charla nueva con cada tema tiene que quedar entera y al día.
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const raiz = fileURLToPath(new URL('..', import.meta.url));
+const factory = (...args) => spawnSync(process.execPath, [join(raiz, 'bin/factory.mjs'), ...args], { encoding: 'utf8' });
+const temas = JSON.parse(readFileSync(join(raiz, 'temas/deck/temas.json'), 'utf8')).map((t) => t.nombre);
+
+test('hay temas, y el base es uno de ellos', () => {
+  assert.ok(temas.length > 1);
+  assert.ok(temas.includes('base'));
+});
+
+for (const tema of temas) {
+  test(`una charla nueva con el tema «${tema}» pasa su check y no depende de nada de fuera`, () => {
+    const carpeta = mkdtempSync(join(tmpdir(), 'factory-tema-'));
+    const charla = join(carpeta, 'charla');
+    try {
+      const nueva = factory('new', charla, '--name', 'Prueba', '--tema', tema);
+      assert.equal(nueva.status, 0, nueva.stderr);
+      const deck = join(charla, 'deck');
+      for (const fichero of readdirSync(deck).filter((f) => /\.(html|css|js|mjs)$/.test(f))) {
+        const texto = readFileSync(join(deck, fichero), 'utf8');
+        // Nada apunta fuera de deck/: ni al nivel de arriba ni a la red.
+        assert.doesNotMatch(texto, /["'(]\.\.\//, `${fichero} sigue apuntando a ../`);
+        assert.doesNotMatch(texto.replaceAll('http://www.w3.org/', ''), /(?:src|href|url\()\s*=?\s*["']?https?:\/\//, `${fichero} carga algo de la red`);
+        for (const [, fuente] of texto.matchAll(/assets\/([\w.-]+\.woff2)/g)) assert.ok(existsSync(join(deck, 'assets', fuente)), `falta la fuente ${fuente}`);
+      }
+      for (const fichero of ['index.html', 'motor.js', 'vivo.html']) assert.ok(existsSync(join(deck, fichero)), `falta deck/${fichero}`);
+      assert.equal(JSON.parse(readFileSync(join(charla, 'talk.json'), 'utf8')).tema, tema);
+      const check = factory('check', charla);
+      assert.equal(check.status, 0, check.stdout + check.stderr);
+    } finally {
+      rmSync(carpeta, { recursive: true, force: true });
+    }
+  });
+}
+
+test('un tema que no existe no crea nada y dice cuáles hay', () => {
+  const carpeta = mkdtempSync(join(tmpdir(), 'factory-tema-'));
+  try {
+    const nueva = factory('new', join(carpeta, 'charla'), '--tema', 'no-existe');
+    assert.equal(nueva.status, 1);
+    assert.match(nueva.stderr, /Los que hay: base/);
+    assert.ok(!existsSync(join(carpeta, 'charla')));
+  } finally {
+    rmSync(carpeta, { recursive: true, force: true });
+  }
+});
+
+test('sin --tema, la charla nueva es la plantilla y trae las órdenes que pide la skill', () => {
+  const carpeta = mkdtempSync(join(tmpdir(), 'factory-tema-'));
+  try {
+    assert.equal(factory('new', join(carpeta, 'charla')).status, 0);
+    const ordenes = JSON.parse(readFileSync(join(carpeta, 'charla', 'package.json'), 'utf8')).scripts;
+    for (const orden of ['review:wait', 'sync', 'check']) assert.ok(ordenes[orden], `falta la orden ${orden}`);
+    assert.equal(factory('check', join(carpeta, 'charla')).status, 0);
+  } finally {
+    rmSync(carpeta, { recursive: true, force: true });
+  }
+});

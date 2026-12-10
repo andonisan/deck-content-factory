@@ -1,0 +1,11 @@
+{
+  "name": "mi-charla",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "review": "node ${DECK_FACTORY:-../deck-content-factory}/bin/factory.mjs review .",
+    "review:wait": "node ${DECK_FACTORY:-../deck-content-factory}/bin/factory.mjs review . --wait",
+    "sync": "node scripts/sync-deck.mjs",
+    "check": "node scripts/sync-deck.mjs --check"
+  }
+}

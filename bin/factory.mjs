@@ -8,7 +8,10 @@
 //   factory sync <charla>                          el guion pasa al deck, con el sync de la charla
 //   factory check <charla>                         falla si el deck y el guion no coinciden
 //   factory steps <charla>                         las slides y los pasos que ve el review
-//   factory new <carpeta> [--name "Nombre"]        una charla nueva desde template/
+//   factory new <carpeta> [--name "Nombre"] [--tema <tema>]
+//                                                  una charla nueva desde template/; con --tema, con el
+//                                                  aspecto de uno de los temas de temas/ (factory temas)
+//   factory temas                                  los temas que hay, con su idea en una línea
 //
 // Cada charla dice lo suyo en talk.json (todo opcional):
 //   { "name": "…", "deck": "deck/index.html", "sync": "scripts/sync-deck.mjs",
@@ -16,7 +19,7 @@
 // reviewPort es el puerto preferido. DECK_FACTORY_NO_OPEN=1 o CI no abren el navegador.
 
 import { spawn } from 'node:child_process';
-import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadSteps } from '../lib/steps.mjs';
@@ -26,12 +29,12 @@ const [cmd, target, ...rest] = process.argv.slice(2);
 
 const fail = (msg) => { console.error('✗ ' + msg); process.exit(1); };
 const usage = () => {
-  console.error(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 16).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+  console.error(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 19).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
   process.exit(2);
 };
-if (!cmd || !target) usage();
+if (!cmd || (!target && cmd !== 'temas')) usage();
 
-const talk = resolve(target);
+const talk = resolve(target ?? '.');
 const config = () => (existsSync(join(talk, 'talk.json')) ? JSON.parse(readFileSync(join(talk, 'talk.json'), 'utf8')) : {});
 // La señal que reciba factory (kill, Ctrl-C, un agente que corta la espera) pasa al hijo: si no, el
 // servidor del review se queda vivo y con el puerto cogido.
@@ -40,6 +43,42 @@ const run = (args) => {
   for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => child.kill(sig));
   child.on('exit', (code, signal) => process.exit(code ?? (signal ? 128 + ({ SIGINT: 2, SIGTERM: 15, SIGHUP: 1 }[signal] ?? 0) : 1)));
 };
+
+// Los temas de temas/: la misma charla de muestra, dibujada de cada manera (temas/README.md).
+function temas() {
+  const lista = join(HOME, 'temas', 'deck', 'temas.json');
+  if (!existsSync(lista)) fail('Esta copia de deck-content-factory no trae los temas (temas/).');
+  return JSON.parse(readFileSync(lista, 'utf8'));
+}
+
+// Deja una charla recién creada con el aspecto de un tema: su deck pasa a ser el del tema, con su
+// CSS y su JS, las fuentes que usa y la página de ejemplo de la slide en vivo; y su guion, el de la
+// charla de muestra, para que el deck y el guion cuenten lo mismo desde el primer momento. En temas/
+// un tema vive en deck/<nombre>/ y lo común un nivel más arriba; en la charla todo queda en deck/.
+function vestir(charla, tema) {
+  const origen = join(HOME, 'temas', 'deck');
+  const carpeta = tema === 'base' ? origen : join(origen, tema);
+  const deck = join(charla, 'deck');
+  const TEXTO = /\.(html|css|js|mjs)$/;
+  const fuentes = new Set();
+  // Del tema base solo es suyo index.html: lo demás de esa carpeta es lo común o son otros temas.
+  const ficheros = readdirSync(carpeta, { withFileTypes: true }).filter((f) => f.isFile() && f.name !== 'tema.json' && (tema !== 'base' || f.name === 'index.html'));
+  for (const { name: fichero } of ficheros) {
+    if (!TEXTO.test(fichero)) { copyFileSync(join(carpeta, fichero), join(deck, fichero)); continue; }
+    let texto = readFileSync(join(carpeta, fichero), 'utf8');
+    if (tema !== 'base') texto = texto.replaceAll('../assets/', 'assets/').replaceAll('../motor.js', 'motor.js').replaceAll('../vivo.html', 'vivo.html');
+    for (const [, fuente] of texto.matchAll(/assets\/([\w.-]+\.woff2)/g)) fuentes.add(fuente);
+    writeFileSync(join(deck, fichero), texto);
+  }
+  mkdirSync(join(deck, 'assets'), { recursive: true });
+  // Las fuentes de la plantilla que el tema no usa no se quedan.
+  for (const f of readdirSync(join(deck, 'assets'))) if (f.endsWith('.woff2') && !fuentes.has(f)) rmSync(join(deck, 'assets', f));
+  for (const fuente of fuentes) copyFileSync(join(origen, 'assets', fuente), join(deck, 'assets', fuente));
+  copyFileSync(join(origen, 'assets', 'FUENTES.md'), join(deck, 'assets', 'FUENTES.md'));
+  copyFileSync(join(origen, 'vivo.html'), join(deck, 'vivo.html'));
+  copyFileSync(join(origen, 'motor.js'), join(deck, 'motor.js'));
+  copyFileSync(join(HOME, 'temas', 'guion-slides.md'), join(charla, 'guion-slides.md'));
+}
 
 switch (cmd) {
   case 'review':
@@ -60,12 +99,23 @@ switch (cmd) {
     console.log(`\n${slides.length} slides, ${steps.length} pasos.`);
     break;
   }
+  case 'temas': {
+    const ancho = Math.max(...temas().map((t) => t.nombre.length));
+    for (const t of temas()) console.log(`${t.nombre.padEnd(ancho)}  ${t.idea}`);
+    console.log(`\n${temas().length} temas. Para verlos: factory review ${join(HOME, 'temas')} y, en el navegador, /galeria.html`);
+    break;
+  }
   case 'new': {
     if (existsSync(talk)) fail(`${talk} ya existe.`);
+    const tema = rest.includes('--tema') ? rest[rest.indexOf('--tema') + 1] : null;
+    if (tema !== null && !temas().some((t) => t.nombre === tema)) fail(`No hay ningún tema «${tema ?? ''}». Los que hay: ${temas().map((t) => t.nombre).join(', ')}.`);
     cpSync(join(HOME, 'template'), talk, { recursive: true });
     const name = rest.includes('--name') ? rest[rest.indexOf('--name') + 1] : basename(talk);
-    writeFileSync(join(talk, 'talk.json'), JSON.stringify({ name, hashBase: 1, jump: 'hash' }, null, 2) + '\n');
-    console.log(`✓ ${name} en ${talk}.\n  Escribe el guion en guion-slides.md, el diseño en deck/index.html y luego:\n  factory sync ${target}\n  factory review ${target}`);
+    if (tema) vestir(talk, tema);
+    writeFileSync(join(talk, 'talk.json'), JSON.stringify({ name, hashBase: 1, jump: 'hash', ...(tema ? { tema } : {}) }, null, 2) + '\n');
+    console.log(tema
+      ? `✓ ${name} en ${talk}, con el tema «${tema}».\n  Trae la charla de muestra: nueve slides, una de cada tipo, para copiar la que haga falta.\n  Cambia el guion en guion-slides.md y las slides en deck/index.html, y luego:\n  factory sync ${target}\n  factory review ${target}`
+      : `✓ ${name} en ${talk}.\n  Escribe el guion en guion-slides.md, el diseño en deck/index.html y luego:\n  factory sync ${target}\n  factory review ${target}`);
     break;
   }
   default:

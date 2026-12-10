@@ -24,6 +24,19 @@ node temas/scripts/galeria.mjs                                     # rehace la l
 | `vivo` | Algo vivo dentro de la slide, con su plan B | 2 |
 | `cierre` | Tres cosas para llevar, y gracias | 2 |
 
+## Usar un tema en una charla
+
+```bash
+node bin/factory.mjs temas                                              # cuáles hay
+node bin/factory.mjs new ../mi-charla --name "Mi charla" --tema plano   # una charla nueva con ese aspecto
+```
+
+La charla nueva lleva el deck del tema en `deck/index.html`, con su CSS y su JS, solo las fuentes que usa, la página de ejemplo de la slide en vivo y el guion de la charla de muestra. No depende de este repo para verse.
+
+Las nueve slides son el patrón de cada tipo. Para una slide de tu charla, copia la `<section>` del tipo que toque, cámbiale el `data-ov` y el contenido, y escribe en el guion lo que dices en ella. Cuando ya no hagan falta, las de muestra se quitan del deck y del guion a la vez.
+
+Lo que un tema no da: el dibujo de cada slide de tu charla. En los temas hechos de piezas sueltas (cómic, museo, cartel, terminal) copiar y cambiar el texto suele bastar. En los que son un solo dibujo (metro, mapa, anillos, lazo, constelación, barro) una slide nueva pide dibujar su parte.
+
 ## Un tema nuevo
 
 1. Copia `deck/index.html` a `deck/<nombre>/index.html` y cambia el dibujo. Las rutas a lo común suben un nivel: `../motor.js`, `../assets/…`, `../vivo.html`.

@@ -1,6 +1,6 @@
 {
   "name": "deck-content-factory",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Guion, deck y review en rondas para charlas: el panel de review se inyecta en el deck y la ronda vuelve en JSON.",
   "license": "MIT",
   "author": "Andoni Santamaria",
@@ -23,10 +23,11 @@
     "review/client.js",
     "review/server.mjs",
     "template/",
+    "temas/",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "check": "node bin/factory.mjs check template && node bin/factory.mjs check temas && node temas/scripts/galeria.mjs --check && for t in examples/*/; do if [ -f \"$t/talk.json\" ]; then node bin/factory.mjs check \"$t\" || exit 1; fi; done"
+    "check": "node --test test/*.test.mjs && node bin/factory.mjs check template && node bin/factory.mjs check temas && node temas/scripts/galeria.mjs --check && for t in examples/*/; do if [ -f \"$t/talk.json\" ]; then node bin/factory.mjs check \"$t\" || exit 1; fi; done"
   }
 }
