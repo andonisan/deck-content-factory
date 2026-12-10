@@ -133,8 +133,8 @@
   // Cada tramo se anda al llegar a la slide que nombra. Quién habla, la sección y la figura no son
   // paradas: son vistas de la carta (el margen, la carta entera, la cuenca del río).
   const tramos = [
-    ['lista', [[1560, 2490], [1690, 2440], [1790, 2330]]],                                              // pregunta → la encrucijada
-    ['cambio', [[1790, 2330], [1885, 2060], [1880, 1810], [1700, 1750]]],                               // encrucijada → cambio
+    ['lista', [[1560, 2490], [1700, 2440], [1810, 2310], [1870, 2140]]],                                              // pregunta → la encrucijada
+    ['cambio', [[1870, 2140], [1890, 1960], [1880, 1810], [1700, 1750]]],                               // encrucijada → cambio
     ['cifra', [[1700, 1750], [1850, 1520], [1845, 1180], [1810, 900], [1760, 640]]],                    // cambio → cifra
     ['bucle', [[1760, 640], [1960, 628], [2220, 632], [2480, 610]]],                                    // cifra → bucle
     ['codigo', [[2480, 610], [2260, 760], [2030, 950], [1975, 1250], [1970, 1700], [1985, 2060]]],      // bucle → leyenda
@@ -197,7 +197,7 @@
   // Por slide: dónde mira (x, y, escala) y qué hojas quedan cartografiadas al llegar.
   const orden = ['portada', 'ponente', 'pregunta', 'lista', 'cambio', 'cifra', 'seccion', 'bucle', 'columnas', 'codigo', 'pasos', 'figura', 'frase', 'sangre', 'vivo', 'cierre'];
   const vista = {
-    portada: [0, 0, 1 / 3], ponente: [0, 2690, 1], pregunta: [0, 2160, 1], lista: [865, 1570, 1], cambio: [0, 1080, 1], cifra: [0, 0, 1],
+    portada: [0, 0, 1 / 3], ponente: [0, 2690, 1], pregunta: [0, 2160, 1], lista: [945, 1230, 1], cambio: [0, 1080, 1], cifra: [0, 0, 1],
     seccion: [0, 0, 1 / 3], bucle: [1920, 0, 1], columnas: [2040, 1120, 1], codigo: [1920, 1080, 1], pasos: [1920, 1600, 1], figura: [0, 640, .55],
     frase: [1920, 2690, 1], sangre: [3796, 2524, 2.5], vivo: [3840, 2160, 1], cierre: [0, 0, 1 / 3],
   };
