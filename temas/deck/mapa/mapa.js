@@ -198,7 +198,7 @@
   const orden = ['portada', 'ponente', 'pregunta', 'lista', 'cambio', 'cifra', 'seccion', 'bucle', 'columnas', 'codigo', 'pasos', 'figura', 'frase', 'sangre', 'vivo', 'cierre'];
   const vista = {
     portada: [0, 0, 1 / 3], ponente: [0, 2690, 1], pregunta: [0, 2160, 1], lista: [945, 1230, 1], cambio: [0, 1080, 1], cifra: [0, 0, 1],
-    seccion: [0, 0, 1 / 3], bucle: [1920, 0, 1], columnas: [2040, 1120, 1], codigo: [1920, 1080, 1], pasos: [1920, 1600, 1], figura: [0, 640, .55],
+    seccion: [0, 0, 1 / 3], bucle: [1920, 0, 1], columnas: [2000, 1120, 1], codigo: [1920, 1080, 1], pasos: [1920, 1600, 1], figura: [0, 640, .55],
     frase: [1920, 2690, 1], sangre: [3796, 2524, 2.5], vivo: [3840, 2160, 1], cierre: [0, 0, 1 / 3],
   };
   // Qué hojas quedan cartografiadas al llegar a cada slide.
