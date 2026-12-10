@@ -1,6 +1,8 @@
 // La escena del tema «Barro»: un grafo de 64 nodos pintado en #lienzo, detrás de todas las slides.
 // Cada slide (y cada paso dentro de ella) le da una forma: un ovillo, tres nudos encendidos, una mitad
-// ordenada, un solo nodo, un ciclo, una fila por línea de código, un hueco para el marco, un grafo limpio.
+// ordenada, un solo nodo, un ciclo, una fila por línea de código, un hueco para el marco, un grafo limpio;
+// y también un anillo alrededor del retrato, nudos sacados del ovillo, una línea de pausa, dos hilos
+// iguales y el camino del guion a los decks.
 // Los nodos y las aristas no saltan: persiguen su forma nueva con un suavizado, así que el cambio de
 // slide se ve como el grafo desenredándose. Escucha el evento «paso» del motor y lee body[data-ov].
 (() => {
