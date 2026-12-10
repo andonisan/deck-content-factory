@@ -38,10 +38,10 @@ a{color:var(--marca)}
 </header>
 <main id="temas"></main>
 <script type="module">
-// Las nueve slides de la charla de muestra y el último paso de cada una (el dibujo completo).
-const SLIDES = [['portada', 'Portada', 1], ['pregunta', 'Pregunta', 3], ['cambio', 'Antes y después', 6], ['cifra', 'Cifra', 8], ['bucle', 'Proceso', 12], ['codigo', 'Código', 14], ['frase', 'Frase', 15], ['vivo', 'En vivo', 17], ['cierre', 'Cierre', 19]];
+// Las dieciséis slides de la charla de muestra y el último paso de cada una (el dibujo completo).
+const SLIDES = [['portada', 'Portada', 1], ['ponente', 'Ponente', 2], ['pregunta', 'Pregunta', 4], ['lista', 'Lista', 7], ['cambio', 'Antes y después', 10], ['cifra', 'Cifra', 12], ['seccion', 'Sección', 13], ['bucle', 'Proceso', 17], ['columnas', 'Columnas', 19], ['codigo', 'Código', 21], ['pasos', 'Código por pasos', 24], ['figura', 'Figura', 26], ['frase', 'Frase', 27], ['sangre', 'Imagen a sangre', 28], ['vivo', 'En vivo', 30], ['cierre', 'Cierre', 32]];
 const q = new URLSearchParams(location.search);
-let elegida = SLIDES.find(([ov]) => ov === q.get('slide')) ?? SLIDES[2];
+let elegida = SLIDES.find(([ov]) => ov === q.get('slide')) ?? SLIDES[4];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const temas = await (await fetch('temas.json', { cache: 'no-store' })).json();
 const main = document.getElementById('temas'), barra = document.getElementById('slides');
