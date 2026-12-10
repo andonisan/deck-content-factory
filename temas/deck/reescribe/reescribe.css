@@ -237,8 +237,8 @@ p,h1,h2,h3,ul,ol,pre{margin:0;padding:0}
 [data-ov="seccion"] .separador p{margin-top:110px;font-size:52px;line-height:1.35}
 
 /* ---------- columnas: una sola hoja apaisada a dos columnas, cada una con su letra ---------- */
-[data-ov="columnas"] .papel{left:150px;top:220px;width:1620px;height:720px;--giro:.6deg;padding:70px 0 0 130px}
-[data-ov="columnas"] .dos{display:grid;grid-template-columns:700px 700px;gap:0 90px}
+[data-ov="columnas"] .papel{left:150px;top:230px;width:1620px;height:650px;--giro:.6deg;padding:70px 0 0 130px}
+[data-ov="columnas"] .dos{display:grid;grid-template-columns:640px 760px;gap:0 90px}
 [data-ov="columnas"] .dos>div+div{border-left:3px solid #c3c9d2;padding-left:60px;margin-left:-60px}
 [data-ov="columnas"] .dos .mano{display:block;font-size:72px;transform:rotate(-2deg);transform-origin:left}
 [data-ov="columnas"] .dos h3{font:700 54px/1 var(--maq);letter-spacing:.06em;margin:26px 0 30px;text-decoration:underline;text-underline-offset:10px;text-decoration-thickness:3px}
@@ -256,7 +256,7 @@ p,h1,h2,h3,ul,ol,pre{margin:0;padding:0}
   clip-path:inset(0 100% 0 0 round 10px);transition:clip-path .6s cubic-bezier(.6,0,.2,1)}
 .s[data-ov="pasos"][data-at="1"] .l:not(.f1),.s[data-ov="pasos"][data-at="2"] .l:not(.f2){opacity:.3}
 .s[data-ov="pasos"][data-at="1"] .l.f1::before,.s[data-ov="pasos"][data-at="2"] .l.f2::before{clip-path:inset(0 0 0 0 round 10px)}
-.s[data-ov="pasos"][data-at="1"] .l.f1,.s[data-ov="pasos"][data-at="2"] .l.f2{color:var(--luz);font-family:var(--mono)}
+.s[data-ov="pasos"][data-at="1"] .l.f1,.s[data-ov="pasos"][data-at="2"] .l.f2{color:var(--luz);font-family:var(--mono);font-variant-ligatures:none}
 .s[data-ov="pasos"][data-at="1"] .l.f1 .c,.s[data-ov="pasos"][data-at="2"] .l.f2 .c{color:var(--tenue)}
 .s[data-ov="pasos"][data-at="1"] .l.f1 b,.s[data-ov="pasos"][data-at="2"] .l.f2 b{font-weight:400;color:var(--ambar)}
 [data-ov="pasos"] .glosa{position:absolute;left:1070px;width:560px;white-space:normal;font-size:58px;line-height:1.05}
