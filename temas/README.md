@@ -60,6 +60,7 @@ Lo que un tema no da: el dibujo de cada slide de tu charla. En los temas hechos 
 - **El texto de quien habla no va en el deck.** Va en el guion; el `sync` lo lleva a las notas.
 - **Una terminal en la slide** es el mismo `.marco` con `data-src="../terminal.html?orden=<nombre>"`: lanza una orden de `talk.json` y vale en Windows, macOS y Linux (README de la factory, «Una terminal en la slide»). La charla de muestra declara `version`.
 - **La slide `vivo` lleva un `.marco` con `data-src`** a `../vivo.html` (acepta `?fondo=&tinta=&acento=` en hexadecimal, sin almohadilla) y un `.planb` dentro, que se ve si lo de dentro no responde.
+- **La sección también lleva `data-at`.** El motor pone en cada `.s` el paso en el que está. Un tema que esconde o desplaza lo que lleva `[data-at]` lo limita a lo de dentro (`.s [data-at]`), o moverá la slide entera.
 - **Código por pasos.** En la slide `pasos` cada línea del bloque es un `.l`, y las que se quedan encendidas con el clic N llevan `.fN`. El motor deja el paso en la sección (`data-at`), así que el tema las enciende con `.s[data-at="N"] .l.fN`. No hace falta JS.
 - **Las imágenes se cambian.** `ponente` lleva un `.retrato` y `sangre` un `.foto`, con un dibujo de muestra dentro. El tema encaja y trata igual un `<img>` puesto en su lugar (`object-fit:cover` y su filtro, si lo tiene), y el rótulo se lee sobre cualquier foto.
 - **Un tema, una idea.** Lo que lo distingue tiene que verse en la portada y sostenerse en todas las slides.

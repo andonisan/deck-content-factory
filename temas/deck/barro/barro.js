@@ -112,6 +112,81 @@
       for (const [k, v] of nudo.aristas) { const [a, b] = k.split('-').map(Number); if (derecha(a) && derecha(b)) aristas.set(k, v); }
       return { nodos, aristas, temblor: 4, temblorDe: (i) => (derecha(i) ? 1 : 0) };
     },
+    ponente: () => {
+      // El barro rodea a quien habla: un anillo flojo, aún de arcilla, alrededor del retrato.
+      const nodos = [], aristas = new Map();
+      for (let i = 0; i < N; i++) {
+        const b = base[i], a = (i / N) * Math.PI * 2, r = 280 + b.t * 50;
+        nodos.push(nodo(410 + Math.cos(a) * r, 540 + Math.sin(a) * r, 5 + b.t * 7));
+        aristas.set(clave(i, (i + 1) % N), { curva: b.ux * 0.6, m: 0 });
+      }
+      return { nodos, aristas, temblor: 3 };
+    },
+    lista: (at) => {
+      // Cada señal es un nudo que se saca del ovillo, todavía atado a él por sus hilos.
+      const f = ovillo(1500, 620, 290);
+      f.temblor = 4; f.tenue = 0.55;
+      const sacados = [[5, 1040, 470], [23, 1040, 640], [41, 1040, 810]].slice(0, at + 1);
+      const fuera = new Set(sacados.map(([i]) => i));
+      for (const [i, x, y] of sacados) f.nodos[i] = nodo(x, y, 16, 0, 1);
+      for (const [a, b, c] of barro) if (fuera.has(a) || fuera.has(b)) f.aristas.set(clave(a, b), { curva: c * 0.4, m: 0, amb: 1 });
+      f.temblorDe = (i) => (fuera.has(i) ? 0 : 1);
+      return f;
+    },
+    seccion: () => {
+      // Una pausa: todo el grafo en una sola línea, que pasa de arcilla a agua de una punta a otra.
+      const nodos = [], aristas = new Map();
+      for (let i = 0; i < N; i++) {
+        const u = i / (N - 1);
+        nodos.push(nodo(150 + u * 1620, 700, i % 9 === 0 ? 11 : 5, u));
+        if (i < N - 1) aristas.set(clave(i, i + 1), { curva: 0, m: u });
+      }
+      return { nodos, aristas, temblor: 0 };
+    },
+    columnas: (at) => {
+      // Dos hilos iguales, uno por sitio: una cabecera, tres puntos y cuentas entre ellos.
+      // El segundo está recogido en su cabecera hasta el clic.
+      const X = [170, 1010], Y = [420, 545, 655, 765], nodos = [], aristas = new Map();
+      for (let c = 0; c < 2; c++) {
+        const recogido = c === 1 && at < 1, hilo = [];
+        for (let k = 0; k < 32; k++) {
+          const y = k < 4 ? Y[k] : Y[0] + ((k - 3) * (800 - Y[0])) / 29;
+          const r = k === 0 ? 20 : k < 4 ? 11 : 4;
+          nodos.push(nodo(X[c], recogido ? Y[0] : y, recogido && k ? 0 : r, recogido ? 0.4 : 1));
+          hilo.push([c * 32 + k, y]);
+        }
+        if (recogido) continue;
+        hilo.sort((p, q) => p[1] - q[1]);
+        for (let k = 0; k < hilo.length - 1; k++) aristas.set(clave(hilo[k][0], hilo[k + 1][0]), { curva: 0, m: 1 });
+      }
+      return { nodos, aristas, temblor: 0 };
+    },
+    pasos: (at) => {
+      // Como en «código», cada línea cuelga de un nodo; con cada clic se encienden las suyas.
+      const vacias = [1, 3, 5], enciende = [[], [0], [4, 6]][at] || [];
+      const nodos = [], aristas = new Map();
+      for (let i = 0; i < N; i++) {
+        const l = i % 7, on = enciende.includes(l);
+        const r = i >= 7 ? 0 : vacias.includes(l) ? 5 : on ? 17 : at ? 8 : 11;
+        nodos.push(nodo(190, 362 + 64 * l, r, 1, on ? 1 : 0));
+      }
+      for (let l = 0; l < 6; l++) aristas.set(clave(l, l + 1), { curva: 0, m: 1 });
+      return { nodos, aristas, temblor: 0 };
+    },
+    figura: () => {
+      // El camino del texto: el guion, un nudo (el sync) y tres decks, con cuentas por los hilos.
+      const G = [360, 620], H = [640, 620], D = [[960, 400], [960, 620], [960, 840]];
+      const nodos = [nodo(G[0], G[1], 54, 1), nodo(H[0], H[1], 15, 1)], aristas = new Map();
+      D.forEach((d, k) => { nodos.push(nodo(d[0], d[1], 34, 1)); aristas.set(clave(1, 2 + k), { curva: 0, m: 1 }); });
+      aristas.set(clave(0, 1), { curva: 0, m: 1 });
+      const tramos = [[G, H], ...D.map((d) => [H, d])];
+      for (let j = 0; nodos.length < N; j++) {
+        const [p, q] = tramos[j % 4], u = (Math.floor(j / 4) + 1) / 16;
+        nodos.push(nodo(p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, 4, 1));
+      }
+      return { nodos, aristas, temblor: 0 };
+    },
+    sangre: () => { const f = ovillo(960, 560, 820, 420); f.temblor = 3; f.tenue = 0.3; return f; },
     frase: () => { const f = ovillo(960, 560, 820, 420); f.temblor = 9; f.tenue = 0.55; return f; },
     vivo: (at, t) => {
       // El grafo hace de orla: un circuito alrededor del hueco donde va el marco.

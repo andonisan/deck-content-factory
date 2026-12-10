@@ -89,6 +89,56 @@ blockquote+p{margin-top:56px;color:var(--hueso)}
 .llevar li span{color:var(--suave);font-weight:400}
 [data-ov="cierre"] h1{margin-top:70px;color:var(--agua)}
 
+/* Las imágenes que se cambian: un <img> en el .retrato o en la .foto se tiñe del color del barro. */
+.foto,.retrato{overflow:hidden}
+.foto>svg,.foto>img,.retrato>svg,.retrato>img{display:block;width:100%;height:100%;object-fit:cover}
+.foto>img,.retrato>img{filter:grayscale(1) sepia(.55) contrast(1.08) brightness(.85)}
+
+/* Ponente: el retrato, dentro de un anillo de barro. */
+.retrato{position:absolute;left:190px;top:320px;width:440px;height:440px;border-radius:50%;box-shadow:0 0 0 4px var(--turba),0 0 0 7px var(--arcilla)}
+.quien{position:absolute;left:840px;top:390px;max-width:930px}
+.quien h2{font-size:120px;margin-bottom:40px}
+.quien p+p{margin-top:16px}
+
+/* Lista: cada señal es un nudo sacado del ovillo; el texto, a su izquierda. */
+.senales{list-style:none;margin:0;padding:0;position:absolute;left:150px;top:439px;width:850px}
+.senales li{height:170px;font-size:56px;line-height:1.1;font-weight:800;letter-spacing:-.02em;text-align:right}
+.senales li span{display:block;font-size:38px;font-weight:400;color:var(--suave);margin-top:6px;letter-spacing:0}
+
+/* Sección: el grafo se tiende en una línea, y el título queda encima, solo. */
+[data-ov="seccion"] .parte{position:absolute;left:150px;top:300px;font:400 38px var(--mono);color:var(--arcilla)}
+[data-ov="seccion"] h1{position:absolute;left:150px;top:380px;font-size:230px}
+[data-ov="seccion"] p{position:absolute;left:150px;top:760px;max-width:1300px;color:var(--hueso)}
+
+/* Columnas: dos hilos iguales, cada uno con su cabecera y sus tres puntos. */
+.hilo{position:absolute;top:388px}
+.hilo.h1{left:220px;width:740px}.hilo.h2{left:1060px;width:710px}
+.hilo h3{font-size:54px;line-height:64px;font-weight:800;letter-spacing:-.02em;margin:0 0 61px;color:var(--agua)}
+.hilo li{font-size:44px;line-height:110px;list-style:none}
+.hilo ul{margin:0;padding:0}
+
+/* Pasos: el bloque de «código», con un nodo por línea; con cada clic se encienden las suyas. */
+pre.pasos{left:230px;top:330px;font-size:36px;line-height:64px}
+pre.pasos .l{display:block;transition:opacity .5s ease,color .5s ease}
+.s[data-at="1"] pre.pasos .l:not(.f1),.s[data-at="2"] pre.pasos .l:not(.f2){opacity:.3}
+.s[data-at="1"] pre.pasos .l.f1,.s[data-at="2"] pre.pasos .l.f2{color:var(--ambar)}
+.glosa{position:absolute;left:230px;right:150px;top:840px}
+.glosa p{position:absolute;left:0;top:0;max-width:1400px;color:var(--hueso)}
+.s[data-at="2"] .glosa p[data-at="1"]{opacity:0}
+
+/* Figura: el grafo dibuja el camino; el SVG pone las flechas, los nombres y la vuelta tachada. */
+.camino{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.camino text{font:400 34px var(--mono);fill:var(--hueso);paint-order:stroke;stroke:var(--turba);stroke-width:8px}
+.figura{position:absolute;left:1250px;top:470px;width:520px;margin:0;font-size:42px;line-height:1.3;color:var(--suave)}
+.figura b{display:block;font-size:64px;line-height:1;font-weight:800;letter-spacing:-.02em;color:var(--ambar);margin-bottom:22px}
+
+/* Sangre: la sala a toda la slide, teñida de barro; el rótulo, sobre un velo de turba. */
+[data-ov="sangre"]{padding:0}
+[data-ov="sangre"] .foto{position:absolute;inset:0}
+[data-ov="sangre"] .rotulo{position:absolute;left:0;right:0;bottom:0;padding:300px 150px 120px;background:linear-gradient(rgba(23,18,13,0),rgba(23,18,13,.82) 45%,var(--turba))}
+[data-ov="sangre"] .rotulo p{font-size:108px;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--hueso)}
+[data-ov="sangre"] .rotulo p span{color:var(--agua)}
+
 #hud{position:absolute;right:90px;bottom:40px;font:400 24px var(--mono);color:var(--suave);display:flex;gap:28px;text-shadow:var(--sombra)}
 #hud b{color:var(--hueso);font-weight:400}
 #notas{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:#0c0906;color:var(--hueso);padding:20px 28px;font:20px/1.5 var(--f);display:none;border-top:4px solid var(--arcilla);z-index:40}

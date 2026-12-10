@@ -16,7 +16,7 @@ html,body{margin:0;height:100%;background:var(--fondo);overflow:hidden}
 #escena{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;font-family:var(--f);color:var(--tinta);overflow:hidden}
 .s{position:absolute;inset:0;padding:140px 160px;visibility:hidden;opacity:0;transition:opacity .4s ease}
 .s.on{visibility:visible;opacity:1}
-[data-at]{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.s [data-at]{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
 [data-at].visto,.s[data-at]{opacity:1;transform:none}
 h1{font-size:150px;line-height:.95;font-weight:900;letter-spacing:-.03em;margin:0}
 h2{font-size:96px;line-height:1;font-weight:900;letter-spacing:-.02em;margin:0 0 60px}
