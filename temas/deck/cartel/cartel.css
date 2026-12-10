@@ -39,7 +39,7 @@ ul,ol{list-style:none}
 .p2{left:calc(var(--m) + 2*var(--c));top:412px;color:var(--rosa);mix-blend-mode:multiply}
 .sub{left:var(--m);bottom:48px;font:700 46px/1.2 var(--txt);color:var(--sobre)}
 
-/* 2 · pregunta: el signo del tamaño de la slide y la pregunta dentro. */
+/* 3 · pregunta: el signo del tamaño de la slide y la pregunta dentro. */
 .s[data-ov=pregunta]{background:var(--amarillo)}
 .interr{left:640px;top:-150px;font-size:1560px;color:var(--rosa);mix-blend-mode:multiply}
 .dentro{left:var(--m);top:44px;font-size:168px;line-height:1.04;color:var(--azul);mix-blend-mode:multiply}
@@ -48,7 +48,7 @@ ul,ol{list-style:none}
 .resp ul{position:absolute;left:calc(var(--m) + 6.5*var(--c));top:50%;translate:0 -50%;font:700 42px/1.25 var(--txt)}
 .resp .remate{color:var(--amarillo)}
 
-/* 3 · antes y después: la slide partida en dos tintas. */
+/* 5 · antes y después: la slide partida en dos tintas. */
 .eti{top:70px}
 .e1{left:var(--m)}.e2{left:1040px}
 .mitad{top:0;bottom:0;width:960px}
@@ -60,13 +60,13 @@ ul,ol{list-style:none}
 .tachado{text-decoration:line-through;text-decoration-thickness:16px;text-decoration-color:var(--papel)}
 .chico{bottom:80px;font:700 40px/1.25 var(--txt)}
 
-/* 4 · cifra: el número llena la slide y se sale. */
+/* 6 · cifra: el número llena la slide y se sale. */
 .s[data-ov=cifra]{background:var(--azul)}
 .cuantos{left:var(--m);top:56px;font-size:140px;line-height:1.04;color:var(--papel)}
 .uno{left:1180px;top:-70px;font-size:1500px;color:var(--amarillo)}
 .pie{left:var(--m);bottom:70px;font:700 46px/1.2 var(--txt);color:var(--amarillo)}
 
-/* 5 · bucle: cuatro palabras apiladas, en hueco, que se entintan de una en una. */
+/* 8 · bucle: cuatro palabras apiladas, en hueco, que se entintan de una en una. */
 .pasos{left:var(--m);top:56px;display:flex;flex-direction:column;gap:26px;counter-reset:n}
 .pasos li{position:relative}
 .pasos .t{line-height:.76}
@@ -79,7 +79,7 @@ ul,ol{list-style:none}
 .k3 b{color:var(--sobre)}
 .k4 .t,.k4 b{color:var(--sobre)}
 
-/* 6 · código: el monoespaciado como bloque, con el título en el lomo. */
+/* 10 · código: el monoespaciado como bloque, con el título en el lomo. */
 .lomo{left:var(--m);top:1040px;transform-origin:0 0;rotate:-90deg;display:flex;flex-direction:column;gap:18px;color:var(--azul)}
 .lomo .t+.t{color:var(--rosa)}
 pre{font:400 40px/1.5 var(--mono);color:var(--sobre);font-variant-ligatures:none}
@@ -93,12 +93,12 @@ pre i{font-style:normal;color:var(--azul)}
 .prueba mark{padding:4px 8px;margin:0 -8px;color:var(--sobre)}
 .prueba .mal{background:var(--rosa);display:inline-block;margin-top:6px}
 
-/* 7 · frase: la frase y nada más, en tres líneas que van de más a menos. */
+/* 13 · frase: la frase y nada más, en tres líneas que van de más a menos. */
 .s[data-ov=frase]{background:var(--rosa)}
 blockquote{left:var(--m);top:60px;display:flex;flex-direction:column;gap:34px;color:var(--azul);mix-blend-mode:multiply}
 .oida{right:var(--m);bottom:64px;font:700 40px/1.2 var(--txt);text-align:right}
 
-/* 8 · vivo: el cartel entero es letra, y lo vivo es un hueco recortado en él. */
+/* 15 · vivo: el cartel entero es letra, y lo vivo es un hueco recortado en él. */
 .s[data-ov=vivo]{background:var(--azul)}
 .lleno{left:270px;top:36px;display:flex;flex-direction:column;gap:30px;color:var(--amarillo)}
 .marco{left:calc(var(--m) + 3*var(--c));top:250px;width:calc(6*var(--c));height:580px;background:var(--papel);overflow:hidden}
@@ -108,14 +108,83 @@ blockquote{left:var(--m);top:60px;display:flex;flex-direction:column;gap:34px;co
 .marco .estado{position:absolute;left:28px;bottom:20px;font:400 28px var(--mono);color:var(--sobre)}
 .marco.max{left:0;top:0;width:1920px;height:1080px;z-index:5}
 
-/* 9 · cierre: tres líneas para llevar, y encima una sola palabra. */
+/* 16 · cierre: tres líneas para llevar, y encima una sola palabra. */
 .llevar{left:var(--m);top:90px;display:flex;flex-direction:column;gap:44px}
 .llevar .a{color:var(--azul)}.llevar .b{color:var(--rosa)}.llevar .c{color:var(--sobre)}
 .fin{inset:0;background:var(--amarillo);display:grid;place-items:center;color:var(--azul)}
 
+/* Las imágenes que se cambian: un .retrato y un .foto con un dibujo de muestra dentro. Lo que haya
+   (svg o img) pasa a una sola tinta, azul, y se sobreimprime en el plano rosa: un duotono de la casa. */
+.foto,.retrato{background:var(--rosa);overflow:hidden}
+.foto>img,.foto>svg,.retrato>img,.retrato>svg{display:block;width:100%;height:100%;object-fit:cover;filter:url(#duotono);mix-blend-mode:multiply}
+
+/* 2 · ponente: el retrato sangra por tres lados y el nombre es el titular. */
+[data-ov=ponente] .banda{left:720px;right:0;bottom:0;height:250px;background:var(--amarillo)}
+.retrato{left:0;top:0;width:720px;height:1080px}
+.nombre{left:800px;top:90px;color:var(--azul)}
+.oficio{left:800px;top:400px;font:700 64px/1.15 var(--txt)}
+.porque{left:800px;bottom:76px;color:var(--rosa);mix-blend-mode:multiply}
+
+/* 4 · lista: tres franjas, una por tinta, que se imprimen de una en una. */
+.senales{left:var(--m);top:52px}
+.franjas{left:0;right:0;top:168px;bottom:0;display:grid;grid-template-rows:repeat(3,1fr)}
+.franjas li{position:relative;overflow:hidden}
+.franjas b{position:absolute;left:70px;top:-36px;font-size:470px}
+.franjas div{position:absolute;left:340px;top:50%;translate:0 -50%}
+.franjas div .t{font-size:128px}
+.franjas p{font:700 48px/1.2 var(--txt);margin-top:14px}
+.n1{background:var(--azul);color:var(--papel)}.n1 b{color:var(--amarillo)}
+.n2{background:var(--rosa)}.n2 b{color:var(--azul);mix-blend-mode:multiply}
+.n3{background:var(--amarillo)}.n3 b{color:var(--rosa);mix-blend-mode:multiply}.n3 div .t{color:var(--azul)}
+
+/* 7 · sección: el único cartel a tinta entera, la sobreimpresión. Es la pausa. */
+.s[data-ov=seccion]{background:var(--sobre)}
+.fondo2{left:-40px;top:-190px;font-size:1750px;color:var(--azul)}
+.parte{left:var(--m);top:86px;font-size:120px;color:var(--rosa)}
+.titulo2{left:var(--m);top:290px;color:var(--amarillo)}
+.hasta{left:var(--m);bottom:90px;font:700 56px/1.2 var(--txt);color:var(--papel)}
+
+/* 9 · columnas: dos palabras del mismo cuerpo, cada una en su esquina y en su tinta. */
+.sitio{left:var(--m);top:60px}
+.fila{left:0;right:0;height:340px}
+.fila>*{position:absolute;margin:0}
+.fila>.t{font-size:400px;top:0}
+.fila h3{font-size:92px;margin:0 0 22px}
+.fila li{font:700 50px/1.26 var(--txt)}
+.fa{top:226px}.fa>.t{left:var(--m);color:var(--azul)}.fa>div{left:1060px;top:8px}.fa h3{color:var(--azul)}
+.fb{top:660px}.fb>.t{right:var(--m);color:var(--rosa)}.fb>div{left:var(--m);top:8px}.fb h3{color:var(--rosa)}
+
+/* 11 · pasos: el bloque línea a línea. La tinta amarilla marca las líneas del clic; las demás
+   se quedan a media tinta. Las glosas son bandas que se imprimen una sobre otra. */
+.lineas{left:380px;top:110px;font-size:54px}
+.lineas .l{display:block;padding:0 16px;margin:0 -16px;transition:opacity .3s linear,background .3s linear}
+.s[data-at="1"] .lineas .l:not(.f1),.s[data-at="2"] .lineas .l:not(.f2){opacity:.3}
+.s[data-at="1"] .lineas .l.f1,.s[data-at="2"] .lineas .l.f2{background:var(--amarillo)}
+.glosa{left:300px;right:0;bottom:0;height:270px}
+.glosa>*{position:absolute;top:50%;translate:0 -50%}
+.glosa .t{left:80px}
+.glosa p{left:640px;font:700 50px/1.2 var(--txt)}
+.g1{background:var(--azul);color:var(--papel)}.g1 .t{color:var(--amarillo)}
+.g2{background:var(--rosa);color:var(--sobre)}.g2 .t{color:var(--azul);mix-blend-mode:multiply}
+.s[data-at="2"] .g1{visibility:hidden;transition:visibility 0s .8s}
+
+/* 12 · figura: el esquema en tintas planas, con las flechas sobreimpresas, y el aviso en su plano. */
+.camino{left:var(--m);top:60px;color:var(--azul)}
+.esquema{left:var(--m);top:270px;width:1140px;height:740px}
+.nunca{left:1320px;right:0;top:0;bottom:0;background:var(--rosa);padding:190px 50px 0 50px}
+.nunca .t{color:var(--azul);mix-blend-mode:multiply;margin-bottom:18px}
+.nunca p{font:700 46px/1.25 var(--txt);margin-top:60px}
+
+/* 14 · sangre: la foto a toda la slide, en duotono, y el rótulo en la banda amarilla de la portada. */
+.s[data-ov=sangre] .foto{inset:0}
+.rotulo{left:0;right:0;bottom:0;height:250px;background:var(--amarillo)}
+.rotulo .t{position:absolute;left:var(--m);top:50%;translate:0 -50%;color:var(--sobre)}
+.rotulo em{font-style:normal;color:var(--azul)}
+
 /* El número de cartel, en el margen derecho, de abajo arriba. */
 #hud{position:absolute;right:22px;bottom:60px;writing-mode:vertical-rl;rotate:180deg;font:400 28px var(--mono);color:var(--sobre);display:flex;gap:36px;z-index:3}
-body[data-ov=cifra] #hud,body[data-ov=vivo] #hud,
+body[data-ov=cifra] #hud,body[data-ov=vivo] #hud,body[data-ov=seccion] #hud,
+#escena:has(.s[data-ov=pasos][data-at="1"]) #hud,
 #escena:has(.s[data-ov=cambio][data-at="2"]) #hud,
 #escena:has(.s[data-ov=codigo][data-at="1"]) #hud,
 #escena:has(.s[data-ov=pregunta][data-at="1"]) #hud{color:var(--papel)}
@@ -126,6 +195,6 @@ body[data-ov=cifra] #hud,body[data-ov=vivo] #hud,
 #notas p{margin:0 0 8px}
 
 @media (prefers-reduced-motion:reduce){
-  .s,.s.on,.s [data-at]{transition:none}
+  .s,.s.on,.s [data-at],.lineas .l{transition:none}
   .s [data-at]{transform:none}
 }

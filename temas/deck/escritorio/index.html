@@ -90,7 +90,7 @@ p{margin:0}
 .doc h1::after{content:"";display:inline-block;width:10px;height:126px;margin-left:14px;background:var(--tinta);vertical-align:-10px}
 .doc p{margin-top:40px;font-size:46px;line-height:1.25;max-width:980px}
 
-/* 2 pregunta: un buscador y tres resultados que no coinciden */
+/* 3 pregunta: un buscador y tres resultados que no coinciden */
 .busca{left:80px;top:124px;width:1540px;height:318px}
 .busca .campo{display:flex;align-items:center;gap:26px;border:4px solid var(--tinta);border-radius:44px;padding:14px 34px;background:#fff;font:800 58px/1.05 var(--f);letter-spacing:-.02em;white-space:nowrap}
 .busca .campo svg{flex:none}
@@ -107,7 +107,7 @@ p{margin:0}
 .r2{left:612px;top:540px;rotate:1.5deg;transition-delay:.1s}
 .r3{left:1144px;top:488px;rotate:-1deg;transition-delay:.2s}
 
-/* 3 antes y después: dos escritorios, el revuelto y el ordenado */
+/* 5 antes y después: dos escritorios, el revuelto y el ordenado */
 .esc{position:absolute;top:268px;width:770px;height:770px;border:4px solid var(--tinta);border-radius:22px;
   background:radial-gradient(rgba(246,243,234,.16) 2.5px,transparent 3px) 0 0/48px 48px,#223180;box-shadow:12px 12px 0 rgba(13,17,40,.45)}
 .esc.antes{left:80px}.esc.despues{left:890px;background-color:#3a50b4}
@@ -125,7 +125,7 @@ p{margin:0}
 .esc .d1 li:last-child{border:0;padding-bottom:6px}.esc .d1 li:first-child{padding-top:6px}
 .esc .orden{position:absolute;left:70px;top:540px;font:400 34px/1 var(--mono);background:var(--tinta);color:var(--menta);border-radius:10px;padding:20px 26px}
 
-/* 4 la cifra: el contador de ventanas abiertas baja a 1 */
+/* 6 la cifra: el contador de ventanas abiertas baja a 1 */
 .cuenta{position:absolute;left:80px;top:330px;width:520px;height:690px;border:4px solid var(--tinta);border-radius:22px;background:var(--tinta);color:var(--papel);box-shadow:12px 12px 0 rgba(13,17,40,.45);overflow:hidden}
 .cuenta h3{margin:0;padding:26px 30px 0;font:400 34px/1.1 var(--mono);color:var(--gris)}
 .cuenta .rueda{height:560px;overflow:hidden}
@@ -142,7 +142,7 @@ p{margin:0}
 .uno h3{margin:0;font:800 124px/1 var(--f);letter-spacing:-.03em}
 .uno p{margin-top:26px;font-size:46px;line-height:1.2}
 
-/* 5 el bucle: cuatro ventanas en cascada; la última que se abre tiene el foco */
+/* 8 el bucle: cuatro ventanas en cascada; la última que se abre tiene el foco */
 .paso{width:820px;height:320px}
 .paso .b{height:76px;font:800 46px/1 var(--f);letter-spacing:-.01em}
 .paso .b em{font:400 34px/1 var(--mono);font-style:normal;background:var(--tinta);color:var(--papel);border-radius:8px;padding:6px 14px;margin-right:18px}
@@ -153,7 +153,7 @@ p{margin:0}
 .p1{left:80px;top:232px}.p2{left:330px;top:392px}.p3{left:580px;top:552px}.p4{left:830px;top:712px}
 .p4 .vuelta{display:flex;align-items:center;gap:20px;margin-top:6px;font:400 30px/1 var(--mono)}
 
-/* 6 código: un editor y una terminal */
+/* 10 código: un editor y una terminal */
 .editor{left:80px;top:232px;width:800px;height:500px}
 .v pre{font-variant-ligatures:none!important}
 .editor pre{margin:0;padding:30px 0;font:400 30px/1.5 var(--mono);counter-reset:l;white-space:pre}
@@ -165,7 +165,7 @@ p{margin:0}
 .term pre{margin:0;padding:30px 34px;font:400 30px/1.5 var(--mono);white-space:pre}
 .term .p{color:var(--gris)}.term .ok{color:var(--menta)}.term .ko{color:#ff9d88}
 
-/* 7 la frase: una nota adhesiva pegada encima del deck */
+/* 13 la frase: una nota adhesiva pegada encima del deck */
 .deck{left:120px;top:140px;width:1480px;height:880px}
 .deck .c{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding:40px}
 .deck .c i{height:220px;border:4px solid rgba(18,22,46,.22);border-radius:10px;padding:26px 22px}
@@ -175,7 +175,7 @@ p{margin:0}
 .frase p{position:absolute;left:70px;right:150px;bottom:54px;font:400 38px/1.2 var(--f)}
 .s.on .frase{animation:abre .5s var(--muelle) .15s backwards}
 
-/* 8 en vivo: una ventana de navegador de verdad */
+/* 15 en vivo: una ventana de navegador de verdad */
 .archivo{position:absolute;left:670px;top:380px;width:400px;text-align:center;font:400 40px/1.2 var(--mono);color:var(--papel)}
 .archivo svg{display:block;margin:0 auto 14px}
 .archivo .cursor{position:absolute;left:290px;top:170px}
@@ -188,7 +188,7 @@ p{margin:0}
 .marco .estado{position:absolute;left:30px;bottom:22px;font:400 28px/1 var(--mono)}
 .marco.max{left:0;top:72px;width:1920px;height:1008px;z-index:9;border-radius:0}
 
-/* 9 cierre: queda una ventana */
+/* 16 cierre: queda una ventana */
 .llevar{left:80px;top:124px;width:1580px;height:900px}
 .llevar ul{list-style:none;margin:0;padding:40px 54px}
 .llevar li{display:flex;align-items:center;gap:34px;font-size:58px;line-height:1.1;padding:30px 0;border-bottom:4px solid rgba(18,22,46,.16)}
@@ -200,6 +200,85 @@ p{margin:0}
 .gracias .c{padding:22px 44px 36px}
 .gracias h1{margin:0;font:800 122px/1 var(--f);letter-spacing:-.035em}
 .gracias .boton{display:inline-block;margin-top:22px;font:800 40px/1 var(--f);border:4px solid var(--tinta);border-radius:12px;padding:16px 34px;background:var(--menta);box-shadow:6px 6px 0 var(--tinta)}
+
+/* Las imágenes se cambian: un <img> en .retrato o en .foto se encaja y se tiñe de añil igual que el dibujo de muestra. */
+.foto,.retrato{position:relative;overflow:hidden;background:var(--tapiz)}
+.foto>svg,.foto>img,.retrato>svg,.retrato>img{display:block;width:100%;height:100%;object-fit:cover}
+.foto>img,.retrato>img{filter:grayscale(1) contrast(1.15)}
+.foto:has(>img)::before,.retrato:has(>img)::before{content:"";position:absolute;inset:0;z-index:1;background:var(--tapiz);mix-blend-mode:color}
+.foto::after,.retrato::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(rgba(246,243,234,.2) 2.5px,transparent 3px) 0 0/48px 48px}
+
+/* 2 quién habla: la ficha de la cuenta que ha abierto la sesión */
+.quien{left:250px;top:232px;width:1400px}
+.quien .c{display:grid;grid-template-columns:420px 1fr;gap:64px;align-items:center;padding:56px 60px 60px}
+.retrato{width:420px;height:420px;border:4px solid var(--tinta);border-radius:22px;box-shadow:8px 8px 0 var(--tinta)}
+.quien h2{margin:0 0 30px;font:800 120px/.95 var(--f);letter-spacing:-.03em}
+.quien p{font-size:44px;line-height:1.25}
+.quien p+p{margin-top:12px}
+.quien .sesion{display:inline-flex;align-items:center;gap:16px;margin-top:40px;font:400 30px/1 var(--mono);background:var(--tinta);color:var(--papel);border-radius:10px;padding:16px 24px}
+.quien .sesion::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--menta)}
+
+/* 4 la lista: tres avisos del sistema, uno encima de otro */
+.senal{width:1100px}
+.senal .c{display:flex;align-items:center;gap:34px;padding:26px 34px 30px}
+.senal svg{flex:none}
+.senal b{display:block;font:800 52px/1.05 var(--f);letter-spacing:-.015em}
+.senal small{display:block;margin-top:10px;font-size:36px;line-height:1.15}
+.senal .boton{flex:none;margin-left:auto;font:800 34px/1 var(--f);border:4px solid var(--tinta);border-radius:12px;padding:14px 26px;background:var(--papel);box-shadow:5px 5px 0 var(--tinta)}
+.se1{left:80px;top:306px;rotate:-1deg}
+.se2{left:470px;top:536px;rotate:1deg}
+.se3{left:230px;top:770px;rotate:-.6deg}
+.senal:has(~ .senal.visto) .b{background:var(--gris)}
+
+/* 7 el cambio de parte: la pantalla se apaga y el escritorio se reinicia. Tapa también la barra. */
+.s[data-ov="seccion"]{z-index:6;background:radial-gradient(rgba(246,243,234,.07) 2.5px,transparent 3px) 0 0/48px 48px,var(--tinta);color:var(--papel);padding:0 160px;display:grid;align-content:center}
+.s[data-ov="seccion"] .parte{font:400 36px/1 var(--mono);color:var(--menta)}
+.s[data-ov="seccion"] h1{margin:36px 0 0;font:800 290px/.9 var(--f);letter-spacing:-.04em}
+.s[data-ov="seccion"] p{margin-top:56px;font-size:48px;line-height:1.25;color:var(--gris)}
+.carga{position:absolute;left:160px;right:160px;bottom:96px;display:flex;align-items:center;gap:34px;font:400 30px/1 var(--mono);color:var(--gris);white-space:nowrap}
+.carga i{flex:1;height:34px;border:4px solid var(--papel);border-radius:10px;background:repeating-linear-gradient(90deg,var(--menta) 0 30px,transparent 30px 40px) 6px 0/50% 100% no-repeat;background-clip:content-box;padding:5px}
+.s.on .carga i{animation:carga 1.6s ease-out backwards}
+@keyframes carga{from{background-size:0 100%}}
+
+/* 9 dos columnas: dos ventanas iguales, lado a lado. Una lleva texto; la otra, miniaturas. */
+.sitio{top:232px;width:770px;height:716px}
+.sitio.g{left:80px}.sitio.d{left:890px}
+.sitio .c{padding:36px 40px}
+.sitio h3{margin:0 0 22px;font:800 70px/1 var(--f);letter-spacing:-.025em}
+.sitio ul{list-style:none;margin:0;padding:0}
+.sitio li{display:flex;align-items:center;gap:30px;height:156px;border-top:4px solid rgba(18,22,46,.16);font-size:46px;line-height:1.1}
+.sitio.g li::before{content:counter(l);counter-increment:l;flex:none;width:96px;font:400 40px/1 var(--mono);text-align:right;color:rgba(18,22,46,.5)}
+.sitio.g ul{counter-reset:l}
+.sitio.d li i{flex:none;width:136px;height:92px;border:4px solid var(--tinta);border-radius:8px;background:#fff;padding:14px 14px 0}
+.sitio.d li i .sk{height:10px;margin-bottom:10px}
+.sitio.d li i .sk:first-child{height:16px;width:60%;background:var(--tinta)}
+
+/* 11 línea a línea: el editor, y una nota adhesiva por clic. La primera acaba en la papelera. */
+.editor.linea{left:80px;top:270px;width:1000px;height:570px}
+.editor.linea pre{font-size:40px;padding:36px 0}
+.editor.linea pre span.l{min-height:60px;transition:opacity .3s ease,background .3s ease}
+.editor.linea pre span.l::before{width:70px}
+.s[data-at="1"] .linea .l:not(.f1),.s[data-at="2"] .linea .l:not(.f2){opacity:.3}
+.s[data-at="1"] .linea .l.f1,.s[data-at="2"] .linea .l.f2{background:var(--menta)}
+.glosa{width:500px;font-size:56px;line-height:1;padding:28px 30px 50px}
+.gl1{left:1130px;top:250px;rotate:3deg}
+.gl2{left:1110px;top:560px;rotate:-2.5deg}
+.s[data-at="2"] .gl1.visto{translate:440px 520px;scale:.06;opacity:0;rotate:30deg;transition:translate .6s cubic-bezier(.5,0,.8,.5),scale .6s cubic-bezier(.5,0,.8,.5),rotate .6s ease,opacity .25s ease .4s}
+
+/* 12 la figura: del icono del guion salen, por el sync, tres ventanas. El comentario es un aviso. */
+.figura{position:absolute;inset:0;margin:0}
+.figura svg{position:absolute;left:80px;top:250px;width:920px;height:780px}
+.nunca{left:1040px;top:420px;width:620px}
+.nunca .c{padding:34px 38px 42px}
+.nunca b{display:block;font:800 76px/1 var(--f);letter-spacing:-.03em;margin-bottom:22px}
+.nunca p{font-size:40px;line-height:1.2}
+
+/* 14 a sangre: la foto es el fondo de pantalla, y el rótulo, la ventana que queda abierta encima */
+.s[data-ov="sangre"] .foto{position:absolute;inset:0}
+.rotulo{left:80px;top:650px;width:1180px}
+.rotulo .c{padding:34px 44px 46px}
+.rotulo p{font:800 104px/.98 var(--f);letter-spacing:-.03em}
+#escena:has(.s.on[data-ov="sangre"]) .icono{z-index:3;filter:drop-shadow(0 0 10px var(--tinta)) drop-shadow(0 0 3px var(--tinta))}
 
 #notas{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:var(--papel);color:var(--tinta);padding:20px 28px;font:20px/1.5 var(--f);display:none;border-top:6px solid var(--tinta);z-index:40}
 #notas h4{margin:0 0 8px;font:400 18px/1.2 var(--mono)}
@@ -239,18 +318,18 @@ p{margin:0}
 
   <!-- el desorden del principio. data-hasta: el número de la última slide en la que sigue ahí (0 = portada) -->
   <div id="trastos">
-    <div class="v vieja t" data-v data-hasta="1" style="left:50px;top:104px;width:520px;height:330px;rotate:-2deg;--i:0"><div class="b"><span>notas (copia)</span></div><div class="c"><i class="sk"></i><i class="sk" style="width:70%"></i><i class="sk" style="width:85%"></i><i class="sk" style="width:40%"></i></div></div>
+    <div class="v vieja t" data-v data-hasta="2" style="left:50px;top:104px;width:520px;height:330px;rotate:-2deg;--i:0"><div class="b"><span>notas (copia)</span></div><div class="c"><i class="sk"></i><i class="sk" style="width:70%"></i><i class="sk" style="width:85%"></i><i class="sk" style="width:40%"></i></div></div>
     <div class="v vieja t" data-v data-hasta="0" style="left:640px;top:96px;width:560px;height:300px;rotate:1deg;--i:1"><div class="b"><span>charla-final-BUENA</span></div><div class="c"><i class="sk"></i><i class="sk" style="width:60%"></i></div></div>
-    <div class="v vieja t" data-v data-hasta="1" style="left:1290px;top:116px;width:540px;height:340px;rotate:2deg;--i:2"><div class="b"><span>charla-v2-final</span></div><div class="c"><i class="sk"></i><i class="sk" style="width:55%"></i><i class="sk" style="width:80%"></i><i class="sk" style="width:65%"></i></div></div>
+    <div class="v vieja t" data-v data-hasta="2" style="left:1290px;top:116px;width:540px;height:340px;rotate:2deg;--i:2"><div class="b"><span>charla-v2-final</span></div><div class="c"><i class="sk"></i><i class="sk" style="width:55%"></i><i class="sk" style="width:80%"></i><i class="sk" style="width:65%"></i></div></div>
     <div class="v vieja t" data-v data-hasta="0" style="left:90px;top:640px;width:560px;height:350px;rotate:1.5deg;--i:3"><div class="b"><span>apuntes sueltos</span></div><div class="c"><i class="sk"></i><i class="sk" style="width:75%"></i><i class="sk" style="width:50%"></i><i class="sk" style="width:88%"></i></div></div>
-    <div class="v oscura t" data-v data-hasta="1" style="left:1210px;top:640px;width:500px;height:340px;rotate:-1.5deg;--i:4"><div class="b"><span>terminal</span></div><div class="c"><i class="sk" style="width:45%"></i><i class="sk" style="width:80%"></i><i class="sk" style="width:30%"></i></div></div>
+    <div class="v oscura t" data-v data-hasta="2" style="left:1210px;top:640px;width:500px;height:340px;rotate:-1.5deg;--i:4"><div class="b"><span>terminal</span></div><div class="c"><i class="sk" style="width:45%"></i><i class="sk" style="width:80%"></i><i class="sk" style="width:30%"></i></div></div>
     <div class="v vieja t" data-v data-hasta="0" style="left:760px;top:790px;width:470px;height:250px;rotate:-1deg;--i:5"><div class="b"><span>sin título 7</span></div><div class="c"><i class="sk"></i><i class="sk" style="width:60%"></i></div></div>
     <div class="suelto t" data-hasta="0" style="left:640px;top:470px;rotate:-8deg;--i:2"><svg width="80" height="96" viewBox="0 0 96 116"><path d="M6 4h58l26 26v82H6z" fill="#f6f3ea" stroke="#12162e" stroke-width="6" stroke-linejoin="round"/><path d="M64 4v26h26" fill="#f47a62" stroke="#12162e" stroke-width="6" stroke-linejoin="round"/></svg>v2</div>
-    <div class="suelto t" data-hasta="1" style="left:1560px;top:470px;rotate:6deg;--i:3"><svg width="80" height="96" viewBox="0 0 96 116"><path d="M6 4h58l26 26v82H6z" fill="#f6f3ea" stroke="#12162e" stroke-width="6" stroke-linejoin="round"/><path d="M64 4v26h26" fill="#f47a62" stroke="#12162e" stroke-width="6" stroke-linejoin="round"/></svg>final</div>
-    <div class="suelto t" data-hasta="1" style="left:1730px;top:440px;rotate:-5deg;--i:4"><svg width="80" height="96" viewBox="0 0 96 116"><path d="M6 4h58l26 26v82H6z" fill="#f6f3ea" stroke="#12162e" stroke-width="6" stroke-linejoin="round"/><path d="M64 4v26h26" fill="#f47a62" stroke="#12162e" stroke-width="6" stroke-linejoin="round"/></svg>final2</div>
+    <div class="suelto t" data-hasta="2" style="left:1560px;top:470px;rotate:6deg;--i:3"><svg width="80" height="96" viewBox="0 0 96 116"><path d="M6 4h58l26 26v82H6z" fill="#f6f3ea" stroke="#12162e" stroke-width="6" stroke-linejoin="round"/><path d="M64 4v26h26" fill="#f47a62" stroke="#12162e" stroke-width="6" stroke-linejoin="round"/></svg>final</div>
+    <div class="suelto t" data-hasta="2" style="left:1730px;top:440px;rotate:-5deg;--i:4"><svg width="80" height="96" viewBox="0 0 96 116"><path d="M6 4h58l26 26v82H6z" fill="#f6f3ea" stroke="#12162e" stroke-width="6" stroke-linejoin="round"/><path d="M64 4v26h26" fill="#f47a62" stroke="#12162e" stroke-width="6" stroke-linejoin="round"/></svg>final2</div>
     <div class="suelto t" data-hasta="0" style="left:20px;top:470px;rotate:4deg;--i:5"><svg width="80" height="96" viewBox="0 0 96 116"><path d="M6 4h58l26 26v82H6z" fill="#f6f3ea" stroke="#12162e" stroke-width="6" stroke-linejoin="round"/><path d="M64 4v26h26" fill="#f47a62" stroke="#12162e" stroke-width="6" stroke-linejoin="round"/></svg>copia</div>
     <div class="nota t" data-hasta="0" style="left:150px;top:500px;width:250px;rotate:-6deg;--i:1">¡cambiar la slide 4!</div>
-    <div class="nota t" data-hasta="1" style="left:1380px;top:900px;width:270px;rotate:4deg;background:#f47a62;--i:6">¿v2 o v3?</div>
+    <div class="nota t" data-hasta="2" style="left:1380px;top:900px;width:270px;rotate:4deg;background:#f47a62;--i:6">¿v2 o v3?</div>
     <div class="nota t" data-hasta="0" style="left:1320px;top:520px;width:230px;rotate:7deg;--i:0">ensayar</div>
   </div>
 
@@ -260,6 +339,16 @@ p{margin:0}
     <div class="c">
       <h1>El guion manda.</h1>
       <p>Una charla se escribe en un sitio y se enseña en otro.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-ov="ponente">
+  <div class="v quien" data-v>
+    <div class="b"><span>quién habla</span></div>
+    <div class="c">
+      <div class="retrato"><svg viewBox="0 0 420 420" aria-hidden="true"><rect width="420" height="420" fill="#7fd8b4"/><g stroke="#12162e" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><path d="M50 430c0-104 66-166 160-166s160 62 160 166z" fill="#f47a62"/><path d="M172 250v40c0 22 76 22 76 0v-40z" fill="#f6f3ea"/><circle cx="210" cy="168" r="92" fill="#f6f3ea"/><path d="M120 150c8-70 60-92 104-84 50 8 78 44 78 90-40 4-74-12-96-44-18 26-48 40-86 38z" fill="#12162e"/><path d="M176 206c20 18 48 18 68 0" fill="none"/></g><circle cx="178" cy="172" r="8" fill="#12162e"/><circle cx="244" cy="172" r="8" fill="#12162e"/></svg></div>
+      <div><h2>Tu nombre</h2><p>A qué te dedicas, en una línea.</p><p>Y por qué te importa esto.</p><span class="sesion">sesión abierta</span></div>
     </div>
   </div>
 </section>
@@ -276,6 +365,13 @@ p{margin:0}
   <div class="v vieja r r1" data-v data-at="1"><div class="b"><span>las notas del deck</span></div><div class="c">Empiezo con <mark>una pregunta</mark> a la sala.<small>cambiado al ensayar</small></div></div>
   <div class="v vieja r r2" data-v data-at="1"><div class="b"><span>un documento aparte</span></div><div class="c">Empiezo con <mark>una cifra</mark>.<small>la versión de antes</small></div></div>
   <div class="v vieja r r3" data-v data-at="1"><div class="b"><span>tu cabeza</span></div><div class="c">Empiezo con… <mark>¿cómo era?</mark><small>sin guardar</small></div></div>
+</section>
+
+<section class="s" data-ov="lista">
+  <h2 class="rot">Tres señales de que el texto se ha perdido</h2>
+  <div class="v aviso senal se1" data-v><div class="b"><span>aviso 1 de 3</span></div><div class="c"><svg width="96" height="88" viewBox="0 0 96 88"><path d="M48 6l42 76H6z" fill="#f9cf4a" stroke="#12162e" stroke-width="7" stroke-linejoin="round"/><path d="M48 32v24" stroke="#12162e" stroke-width="9" stroke-linecap="round"/><circle cx="48" cy="69" r="5.5" fill="#12162e"/></svg><div><b>La nota dice otra cosa que tú</b><small>y la sala te ha oído a ti</small></div><span class="boton">Vale</span></div></div>
+  <div class="v aviso senal se2" data-v data-at="1"><div class="b"><span>aviso 2 de 3</span></div><div class="c"><svg width="96" height="88" viewBox="0 0 96 88"><path d="M48 6l42 76H6z" fill="#f9cf4a" stroke="#12162e" stroke-width="7" stroke-linejoin="round"/><path d="M48 32v24" stroke="#12162e" stroke-width="9" stroke-linecap="round"/><circle cx="48" cy="69" r="5.5" fill="#12162e"/></svg><div><b>Hay dos versiones del deck</b><small>y no sabes cuál es la buena</small></div><span class="boton">Vale</span></div></div>
+  <div class="v aviso senal se3" data-v data-at="2"><div class="b"><span>aviso 3 de 3</span></div><div class="c"><svg width="96" height="88" viewBox="0 0 96 88"><path d="M48 6l42 76H6z" fill="#f9cf4a" stroke="#12162e" stroke-width="7" stroke-linejoin="round"/><path d="M48 32v24" stroke="#12162e" stroke-width="9" stroke-linecap="round"/><circle cx="48" cy="69" r="5.5" fill="#12162e"/></svg><div><b>Lo mejor del ensayo</b><small>no está escrito en ningún sitio</small></div><span class="boton">Vale</span></div></div>
 </section>
 
 <section class="s" data-ov="cambio">
@@ -304,6 +400,11 @@ p{margin:0}
   <div class="v uno" data-v data-at="1"><div class="b"><span>guion-slides.md</span></div><div class="c"><h3>El guion.</h3><p>Los decks se ponen al día solos.</p></div></div>
 </section>
 
+<section class="s" data-ov="seccion">
+  <div><div class="parte">segunda parte</div><h1>El bucle.</h1><p>Hasta aquí, el problema. Desde aquí, cómo se trabaja.</p></div>
+  <div class="carga"><i></i>reiniciando el escritorio</div>
+</section>
+
 <section class="s" data-ov="bucle">
   <h2 class="rot">Un bucle de cuatro pasos</h2>
   <div class="v paso p1" data-v><div class="b"><span><em>1</em>Escribir</span></div><div class="c"><p>El guion, en Markdown</p><i class="sk"></i><i class="sk" style="width:130px"></i><i class="sk"></i></div></div>
@@ -311,6 +412,12 @@ p{margin:0}
   <div class="v paso p3" data-v data-at="2"><div class="b"><span><em>3</em>Revisar</span></div><div class="c"><p>Puntuar, tachar y comentar sobre la slide</p><i class="sk"></i><i class="sk" style="width:130px"></i><i class="sk"></i></div></div>
   <div class="v paso p4" data-v data-at="3"><div class="b"><span><em>4</em>La ronda</span></div><div class="c"><p>Lo anotado sale junto, y se aplica</p>
     <div class="vuelta"><svg width="120" height="96" viewBox="0 0 120 96"><path d="M96 70a38 34 0 1 1 6-40" fill="none" stroke="#12162e" stroke-width="8" stroke-linecap="round"/><path d="M108 8l-4 28-26-10z" fill="#12162e"/></svg>y se vuelve a la ventana 1</div></div></div>
+</section>
+
+<section class="s" data-ov="columnas">
+  <h2 class="rot">Qué va en cada sitio</h2>
+  <div class="v sitio g" data-v><div class="b"><span>guion-slides.md</span></div><div class="c"><h3>Lo que se dice</h3><ul><li>El texto de cada slide</li><li>Los clics</li><li>Los minutos de cada parte</li></ul></div></div>
+  <div class="v sitio d" data-v data-at="1"><div class="b"><span>el deck</span></div><div class="c"><h3>Lo que se ve</h3><ul><li><i><b class="sk"></b><b class="sk"></b><b class="sk" style="width:70%"></b></i>El dibujo</li><li><i><b class="sk"></b><b class="sk"></b><b class="sk" style="width:70%"></b></i>El orden de las slides</li><li><i><b class="sk"></b><b class="sk"></b><b class="sk" style="width:70%"></b></i>Lo que aparece con cada clic</li></ul></div></div>
 </section>
 
 <section class="s" data-ov="codigo">
@@ -328,6 +435,31 @@ p{margin:0}
   </div>
 </section>
 
+<section class="s" data-ov="pasos">
+  <h2 class="rot">Línea a línea</h2>
+  <div class="v editor linea" data-v><div class="b"><span>guion-slides.md</span></div>
+<pre><span class="l f1">### 2. Una idea <span class="g">&lt;!-- ov=idea --&gt;</span></span><span class="l"></span><span class="l">Lo que dices al entrar. [clic]</span><span class="l"></span><span class="l f2">**El remate**</span><span class="l"></span><span class="l f2">Lo que dices en el segundo paso.</span></pre>
+  </div>
+  <div class="nota glosa gl1" data-at="1">El título lleva el nombre de la slide: une el guion con el dibujo.</div>
+  <div class="nota glosa gl2" data-at="2">Cada línea en negrita es un clic, y debajo va lo que se dice.</div>
+</section>
+
+<section class="s" data-ov="figura">
+  <h2 class="rot">El camino del texto</h2>
+  <figure class="figura">
+    <svg viewBox="0 0 920 780" role="img" aria-label="Del guion salen, por el sync, las notas de tres decks">
+      <g font-family="Mono,monospace" font-size="34" fill="#12162e">
+        <g fill="none" stroke="#f6f3ea" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M250 390H570"/><path d="M430 390V110H570"/><path d="M430 390V670H570"/><path d="M548 88l24 22-24 22M548 368l24 22-24 22M548 648l24 22-24 22"/></g>
+        <g transform="translate(20 250) scale(2.1)"><path d="M6 4h58l26 26v82H6z" fill="#f6f3ea" stroke="#12162e" stroke-width="5" stroke-linejoin="round"/><path d="M64 4v26h26" fill="#7fd8b4" stroke="#12162e" stroke-width="5" stroke-linejoin="round"/><path d="M22 52h52M22 70h52M22 88h34" stroke="#12162e" stroke-width="5" stroke-linecap="round"/></g>
+        <text x="121" y="545" text-anchor="middle" fill="#f6f3ea">el guion</text>
+        <rect x="270" y="356" width="130" height="68" rx="10" fill="#12162e"/><text x="335" y="402" text-anchor="middle" fill="#7fd8b4">sync</text>
+        <g transform="translate(600 10)"><rect x="10" y="10" width="300" height="190" rx="10" fill="#0d1128" opacity=".45"/><rect width="300" height="190" rx="10" fill="#f6f3ea" stroke="#12162e" stroke-width="6"/><path d="M0 46h300" stroke="#12162e" stroke-width="6"/><path d="M3 43V10a7 7 0 0 1 7-7h280a7 7 0 0 1 7 7v33z" fill="#7fd8b4"/><path d="M18 14v20M29 14v20M40 14v20M51 14v20" stroke="#12162e" stroke-width="5"/><rect x="262" y="12" width="24" height="24" rx="4" fill="#f6f3ea" stroke="#12162e" stroke-width="4"/><text x="150" y="112" text-anchor="middle">un deck</text><path d="M40 146h220" stroke="#12162e" stroke-opacity=".17" stroke-width="12" stroke-linecap="round"/></g><g transform="translate(600 290)"><rect x="10" y="10" width="300" height="190" rx="10" fill="#0d1128" opacity=".45"/><rect width="300" height="190" rx="10" fill="#f6f3ea" stroke="#12162e" stroke-width="6"/><path d="M0 46h300" stroke="#12162e" stroke-width="6"/><path d="M3 43V10a7 7 0 0 1 7-7h280a7 7 0 0 1 7 7v33z" fill="#7fd8b4"/><path d="M18 14v20M29 14v20M40 14v20M51 14v20" stroke="#12162e" stroke-width="5"/><rect x="262" y="12" width="24" height="24" rx="4" fill="#f6f3ea" stroke="#12162e" stroke-width="4"/><text x="150" y="112" text-anchor="middle">otro deck</text><path d="M40 146h220" stroke="#12162e" stroke-opacity=".17" stroke-width="12" stroke-linecap="round"/></g><g transform="translate(600 570)"><rect x="10" y="10" width="300" height="190" rx="10" fill="#0d1128" opacity=".45"/><rect width="300" height="190" rx="10" fill="#f6f3ea" stroke="#12162e" stroke-width="6"/><path d="M0 46h300" stroke="#12162e" stroke-width="6"/><path d="M3 43V10a7 7 0 0 1 7-7h280a7 7 0 0 1 7 7v33z" fill="#7fd8b4"/><path d="M18 14v20M29 14v20M40 14v20M51 14v20" stroke="#12162e" stroke-width="5"/><rect x="262" y="12" width="24" height="24" rx="4" fill="#f6f3ea" stroke="#12162e" stroke-width="4"/><text x="150" y="112" text-anchor="middle">y otro</text><path d="M40 146h220" stroke="#12162e" stroke-opacity=".17" stroke-width="12" stroke-linecap="round"/></g>
+      </g>
+    </svg>
+    <figcaption class="v aviso nunca" data-v data-at="1"><div class="b"><span>aviso</span></div><div class="c"><b>Nunca al revés.</b><p>Lo que se cambia en un deck no vuelve al guion: se cambia en el guion.</p></div></figcaption>
+  </figure>
+</section>
+
 <section class="s" data-ov="frase">
   <div class="v sinfoco deck" data-v><div class="b"><span>deck-final-v3</span></div><div class="c">
     <i><b class="sk"></b><b class="sk"></b><b class="sk" style="width:60%"></b></i><i><b class="sk"></b><b class="sk"></b><b class="sk" style="width:40%"></b></i><i><b class="sk"></b><b class="sk"></b></i><i><b class="sk"></b><b class="sk" style="width:80%"></b></i>
@@ -335,6 +467,23 @@ p{margin:0}
     <i><b class="sk"></b><b class="sk"></b></i><i><b class="sk"></b><b class="sk"></b></i><i><b class="sk"></b><b class="sk"></b></i><i><b class="sk"></b><b class="sk"></b></i>
   </div></div>
   <div class="nota frase">«Luego lo cambio en las slides.»<p>La frase que más se oye la víspera de una charla.</p></div>
+</section>
+
+<section class="s" data-ov="sangre">
+  <div class="foto"><svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><g id="cab" stroke="#12162e" stroke-width="6" stroke-linejoin="round"><path d="M-84 210c0-88 34-128 84-128s84 40 84 128z"/><circle r="56" cy="30"/></g></defs>
+    <rect width="1920" height="1080" fill="#1c2760"/>
+    <path d="M0 250h1920" stroke="#12162e" stroke-width="6"/><rect y="0" width="1920" height="250" fill="#223180"/>
+    <g stroke="#12162e" stroke-width="6" stroke-linejoin="round"><rect x="150" y="96" width="120" height="154" fill="#7fd8b4"/><rect x="1650" y="96" width="120" height="154" fill="#7fd8b4"/><rect x="820" y="60" width="280" height="110" rx="10" fill="#12162e"/></g>
+    <g fill="#f6f3ea" opacity=".13"><path d="M880 170L-200 1080h900zM1040 170l1080 910h-900z"/></g>
+    <circle cx="905" cy="115" r="26" fill="#f9cf4a"/><circle cx="1015" cy="115" r="26" fill="#f9cf4a"/>
+    <g fill="#26357f"><use href="#cab" transform="translate(-124 330) scale(0.62)"/><use href="#cab" transform="translate(0 326) scale(0.62)"/><use href="#cab" transform="translate(124 331) scale(0.62)"/><use href="#cab" transform="translate(248 336) scale(0.62)"/><use href="#cab" transform="translate(372 324) scale(0.62)"/><use href="#cab" transform="translate(496 325) scale(0.62)"/><use href="#cab" transform="translate(620 334) scale(0.62)"/><use href="#cab" transform="translate(744 326) scale(0.62)"/><use href="#cab" transform="translate(868 331) scale(0.62)"/><use href="#cab" transform="translate(992 335) scale(0.62)"/><use href="#cab" transform="translate(1116 324) scale(0.62)"/><use href="#cab" transform="translate(1240 334) scale(0.62)"/><use href="#cab" transform="translate(1364 328) scale(0.62)"/><use href="#cab" transform="translate(1488 324) scale(0.62)"/><use href="#cab" transform="translate(1612 325) scale(0.62)"/><use href="#cab" transform="translate(1736 332) scale(0.62)"/><use href="#cab" transform="translate(1860 332) scale(0.62)"/><use href="#cab" transform="translate(1984 325) scale(0.62)"/></g>
+    <g fill="#2f429c"><use href="#cab" transform="translate(-120 448) scale(0.8)"/><use href="#cab" transform="translate(40 444) scale(0.8)"/><use href="#cab" transform="translate(200 456) scale(0.8)"/><use href="#cab" transform="translate(360 452) scale(0.8)"/><use href="#cab" transform="translate(520 443) scale(0.8)"/><use href="#cab" transform="translate(680 456) scale(0.8)"/><use href="#cab" transform="translate(840 444) scale(0.8)"/><use href="#cab" transform="translate(1000 448) scale(0.8)"/><use href="#cab" transform="translate(1160 458) scale(0.8)"/><use href="#cab" transform="translate(1320 458) scale(0.8)"/><use href="#cab" transform="translate(1480 456) scale(0.8)"/><use href="#cab" transform="translate(1640 443) scale(0.8)"/><use href="#cab" transform="translate(1800 456) scale(0.8)"/><use href="#cab" transform="translate(1960 456) scale(0.8)"/></g>
+    <g fill="#3a50b4"><use href="#cab" transform="translate(-210 602) scale(1.05)"/><use href="#cab" transform="translate(0 591) scale(1.05)"/><use href="#cab" transform="translate(210 597) scale(1.05)"/><use href="#cab" transform="translate(420 591) scale(1.05)"/><use href="#cab" transform="translate(630 607) scale(1.05)"/><use href="#cab" transform="translate(840 594) scale(1.05)"/><use href="#cab" transform="translate(1050 599) scale(1.05)"/><use href="#cab" transform="translate(1260 603) scale(1.05)"/><use href="#cab" transform="translate(1470 594) scale(1.05)"/><use href="#cab" transform="translate(1680 607) scale(1.05)"/><use href="#cab" transform="translate(1890 593) scale(1.05)"/><use href="#cab" transform="translate(2100 608) scale(1.05)"/></g>
+    <g fill="#4860c6"><use href="#cab" transform="translate(-210 789) scale(1.4)"/><use href="#cab" transform="translate(70 800) scale(1.4)"/><use href="#cab" transform="translate(350 783) scale(1.4)"/><use href="#cab" transform="translate(630 780) scale(1.4)"/><use href="#cab" transform="translate(910 801) scale(1.4)"/><use href="#cab" transform="translate(1190 801) scale(1.4)"/><use href="#cab" transform="translate(1470 804) scale(1.4)"/><use href="#cab" transform="translate(1750 784) scale(1.4)"/><use href="#cab" transform="translate(2030 791) scale(1.4)"/></g>
+    <g fill="#5a73d8"><use href="#cab" transform="translate(-380 1027) scale(1.9)"/><use href="#cab" transform="translate(0 1053) scale(1.9)"/><use href="#cab" transform="translate(380 1025) scale(1.9)"/><use href="#cab" transform="translate(760 1055) scale(1.9)"/><use href="#cab" transform="translate(1140 1023) scale(1.9)"/><use href="#cab" transform="translate(1520 1057) scale(1.9)"/><use href="#cab" transform="translate(1900 1032) scale(1.9)"/><use href="#cab" transform="translate(2280 1050) scale(1.9)"/></g>
+  </svg></div>
+  <div class="v rotulo" data-v><div class="b"><span>la sala, desde donde hablas</span></div><div class="c"><p>Ellos no ven el guion. Lo oyen.</p></div></div>
 </section>
 
 <section class="s" data-ov="vivo">
@@ -369,7 +518,7 @@ p{margin:0}
 <script>
 /*GUION:inicio — lo escribe scripts/sync-deck.mjs desde guion-slides.md. No editar a mano.*/
 const CHAPTERS = [{"long":"Apertura","min":0,"short":"Apertura"},{"long":"El problema","min":2,"short":"El problema"},{"long":"El bucle","min":3,"short":"El bucle"},{"long":"Cierre","min":1,"short":"Cierre"}];
-const STEPS = [{"ov":"portada","at":0,"t":"Portada","n":"<p>Portada. El título y de qué va: una charla se escribe en un sitio y se enseña en otro.</p>","ch":-1},{"ov":"pregunta","at":0,"t":"¿Dónde está el texto?","n":"<p>Una pregunta a la sala. El texto de vuestra última charla, lo que ibais a decir en cada slide, ¿dónde está ahora? <b>[clic]</b></p>","ch":1},{"ov":"pregunta","at":1,"t":"¿Dónde está el texto? · En tres sitios","n":"<p>En las notas del deck, en un documento aparte y en vuestra cabeza. Y los tres dicen cosas distintas.</p>","ch":1},{"ov":"cambio","at":0,"t":"Antes y después","n":"<p>Así se prepara casi siempre una charla. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":1,"t":"Antes y después · Lo de siempre","n":"<p>Se escribe en las notas de cada slide. Se ensaya, se cambia de palabra una frase, y la nota se queda vieja. Con dos versiones del deck, se queda vieja dos veces. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":2,"t":"Antes y después · La mejora","n":"<p>El texto vive en un guion, en un fichero. El deck solo dibuja. Una orden lleva el guion a las notas, y otra falla si el dibujo y el guion no cuentan los mismos pasos.</p>","ch":1},{"ov":"cifra","at":0,"t":"Una cifra","n":"<p>¿Cuántos sitios hay que tocar para cambiar una frase? <b>[clic]</b></p>","ch":1},{"ov":"cifra","at":1,"t":"Una cifra · Uno","n":"<p>Uno. El guion. Los decks que haya se ponen al día solos.</p>","ch":1},{"ov":"bucle","at":0,"t":"Cuatro pasos","n":"<p>El trabajo es un bucle de cuatro pasos. Primero, escribir: el guion, en Markdown. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":1,"t":"Cuatro pasos · Sincronizar","n":"<p>Segundo: sincronizar. El guion pasa a las notas de cada deck. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":2,"t":"Cuatro pasos · Revisar","n":"<p>Tercero: revisar. Se abre el deck con un panel encima y se puntúa cada slide, se tacha, se cambia, se comenta. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":3,"t":"Cuatro pasos · La ronda","n":"<p>Cuarto: la ronda. Todo lo anotado sale junto, como datos, y quien lo recibe lo aplica. Y se vuelve a empezar.</p>","ch":2},{"ov":"codigo","at":0,"t":"Así se escribe","n":"<p>Esto es una slide en el guion: un título con su nombre, lo que se dice, y una línea en negrita por cada clic. <b>[clic]</b></p>","ch":2},{"ov":"codigo","at":1,"t":"Así se escribe · Y se comprueba","n":"<p>Y esto es lo que la comprueba. Si el guion dice tres pasos y el dibujo tiene dos, falla, y dice cuál.</p>","ch":2},{"ov":"frase","at":0,"t":"La frase","n":"<p>La frase que más se oye la víspera de una charla: «luego lo cambio en las slides». Y no se cambia.</p>","ch":2},{"ov":"vivo","at":0,"t":"En vivo","n":"<p>Una slide puede llevar dentro algo vivo: una terminal, una página, una aplicación. <b>[clic]</b></p>","ch":2},{"ov":"vivo","at":1,"t":"En vivo · Con su plan B","n":"<p>Aquí hay una página de verdad, contando. Si lo de dentro no responde, la slide enseña su plan B y la charla sigue.</p>","ch":2},{"ov":"cierre","at":0,"t":"Para llevar","n":"<p>Tres cosas para llevar. El texto, en un sitio. El dibujo, en otro. Y una orden que comprueba que cuentan lo mismo. <b>[clic]</b></p>","ch":3},{"ov":"cierre","at":1,"t":"Para llevar · Gracias","n":"<p>Gracias. Preguntas.</p>","ch":3}];
+const STEPS = [{"ov":"portada","at":0,"t":"Portada","n":"<p>Portada. El título y de qué va: una charla se escribe en un sitio y se enseña en otro.</p>","ch":-1},{"ov":"ponente","at":0,"t":"Quién habla","n":"<p>Quién habla: un nombre, a qué se dedica y por qué le importa esto. Aquí va el tuyo, con tu foto.</p>","ch":-1},{"ov":"pregunta","at":0,"t":"¿Dónde está el texto?","n":"<p>Una pregunta a la sala. El texto de vuestra última charla, lo que ibais a decir en cada slide, ¿dónde está ahora? <b>[clic]</b></p>","ch":1},{"ov":"pregunta","at":1,"t":"¿Dónde está el texto? · En tres sitios","n":"<p>En las notas del deck, en un documento aparte y en vuestra cabeza. Y los tres dicen cosas distintas.</p>","ch":1},{"ov":"lista","at":0,"t":"Las señales","n":"<p>Tres señales de que el texto se ha perdido. La primera: la nota de la slide dice otra cosa que tú. <b>[clic]</b></p>","ch":1},{"ov":"lista","at":1,"t":"Las señales · Dos versiones","n":"<p>La segunda: hay dos versiones del deck y no sabes cuál es la buena. <b>[clic]</b></p>","ch":1},{"ov":"lista","at":2,"t":"Las señales · Lo ensayado","n":"<p>La tercera: lo mejor que dijiste en el ensayo no está escrito en ningún sitio.</p>","ch":1},{"ov":"cambio","at":0,"t":"Antes y después","n":"<p>Así se prepara casi siempre una charla. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":1,"t":"Antes y después · Lo de siempre","n":"<p>Se escribe en las notas de cada slide. Se ensaya, se cambia de palabra una frase, y la nota se queda vieja. Con dos versiones del deck, se queda vieja dos veces. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":2,"t":"Antes y después · La mejora","n":"<p>El texto vive en un guion, en un fichero. El deck solo dibuja. Una orden lleva el guion a las notas, y otra falla si el dibujo y el guion no cuentan los mismos pasos.</p>","ch":1},{"ov":"cifra","at":0,"t":"Una cifra","n":"<p>¿Cuántos sitios hay que tocar para cambiar una frase? <b>[clic]</b></p>","ch":1},{"ov":"cifra","at":1,"t":"Una cifra · Uno","n":"<p>Uno. El guion. Los decks que haya se ponen al día solos.</p>","ch":1},{"ov":"seccion","at":0,"t":"Segunda parte","n":"<p>Segunda parte. Hasta aquí, el problema. Desde aquí, cómo se trabaja: el bucle.</p>","ch":2},{"ov":"bucle","at":0,"t":"Cuatro pasos","n":"<p>El trabajo es un bucle de cuatro pasos. Primero, escribir: el guion, en Markdown. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":1,"t":"Cuatro pasos · Sincronizar","n":"<p>Segundo: sincronizar. El guion pasa a las notas de cada deck. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":2,"t":"Cuatro pasos · Revisar","n":"<p>Tercero: revisar. Se abre el deck con un panel encima y se puntúa cada slide, se tacha, se cambia, se comenta. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":3,"t":"Cuatro pasos · La ronda","n":"<p>Cuarto: la ronda. Todo lo anotado sale junto, como datos, y quien lo recibe lo aplica. Y se vuelve a empezar.</p>","ch":2},{"ov":"columnas","at":0,"t":"Qué va en cada sitio","n":"<p>Qué va en cada sitio. En el guion, lo que se dice: el texto, los clics y los minutos. <b>[clic]</b></p>","ch":2},{"ov":"columnas","at":1,"t":"Qué va en cada sitio · El deck","n":"<p>En el deck, lo que se ve: el dibujo, el orden y lo que aparece con cada clic.</p>","ch":2},{"ov":"codigo","at":0,"t":"Así se escribe","n":"<p>Esto es una slide en el guion: un título con su nombre, lo que se dice, y una línea en negrita por cada clic. <b>[clic]</b></p>","ch":2},{"ov":"codigo","at":1,"t":"Así se escribe · Y se comprueba","n":"<p>Y esto es lo que la comprueba. Si el guion dice tres pasos y el dibujo tiene dos, falla, y dice cuál.</p>","ch":2},{"ov":"pasos","at":0,"t":"Línea a línea","n":"<p>El mismo trozo de guion, ahora línea a línea. <b>[clic]</b></p>","ch":2},{"ov":"pasos","at":1,"t":"Línea a línea · El título","n":"<p>El título lleva el nombre de la slide. Ese nombre es lo que une el guion con el dibujo. <b>[clic]</b></p>","ch":2},{"ov":"pasos","at":2,"t":"Línea a línea · Los clics","n":"<p>Y cada línea en negrita es un clic: lo que hay debajo se dice cuando aparece.</p>","ch":2},{"ov":"figura","at":0,"t":"El camino del texto","n":"<p>El camino del texto, en un dibujo: del guion salen las notas de todos los decks. <b>[clic]</b></p>","ch":2},{"ov":"figura","at":1,"t":"El camino del texto · Nunca al revés","n":"<p>Y nunca al revés. Lo que se cambia en un deck no vuelve al guion: se cambia en el guion.</p>","ch":2},{"ov":"frase","at":0,"t":"La frase","n":"<p>La frase que más se oye la víspera de una charla: «luego lo cambio en las slides». Y no se cambia.</p>","ch":2},{"ov":"sangre","at":0,"t":"La sala","n":"<p>Una imagen que habla sola: la sala, vista desde donde hablas. Ellos no ven el guion. Lo oyen.</p>","ch":2},{"ov":"vivo","at":0,"t":"En vivo","n":"<p>Una slide puede llevar dentro algo vivo: una terminal, una página, una aplicación. <b>[clic]</b></p>","ch":2},{"ov":"vivo","at":1,"t":"En vivo · Con su plan B","n":"<p>Aquí hay una página de verdad, contando. Si lo de dentro no responde, la slide enseña su plan B y la charla sigue.</p>","ch":2},{"ov":"cierre","at":0,"t":"Para llevar","n":"<p>Tres cosas para llevar. El texto, en un sitio. El dibujo, en otro. Y una orden que comprueba que cuentan lo mismo. <b>[clic]</b></p>","ch":3},{"ov":"cierre","at":1,"t":"Para llevar · Gracias","n":"<p>Gracias. Preguntas.</p>","ch":3}];
 /*GUION:fin*/
 </script>
 <script>
@@ -389,7 +538,8 @@ const STEPS = [{"ov":"portada","at":0,"t":"Portada","n":"<p>Portada. El título 
     const at = +s.dataset.at;
     for (const e of trastos) e.classList.toggle('fuera', i > +e.dataset.hasta);
     for (const e of s.querySelectorAll('[data-tira]')) e.classList.toggle('fuera', at >= +e.dataset.tira);
-    document.body.dataset.papelera = i < 2 ? (i ? 1 : 0) : i === 2 || (i === 3 && at < 1) ? 1 : 2;
+    const cifra = orden.indexOf('cifra');
+    document.body.dataset.papelera = i === 0 ? 0 : i < cifra || (i === cifra && at < 1) ? 1 : 2;
     const abiertas = [...document.querySelectorAll('#trastos [data-v], .s.on [data-v]')].filter((e) => {
       if (e.classList.contains('fuera')) return false;
       const paso = e.closest('.s [data-at]');

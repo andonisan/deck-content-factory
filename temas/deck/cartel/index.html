@@ -9,11 +9,31 @@
 <body>
 <div id="escena">
 
+<!-- El duotono de las fotos: la imagen pasa a una tinta (azul) y se imprime sobre el plano rosa. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="duotono" color-interpolation-filters="sRGB">
+  <feColorMatrix type="matrix" values=".33 .34 .33 0 0 .33 .34 .33 0 0 .33 .34 .33 0 0 0 0 0 1 0"/>
+  <feComponentTransfer><feFuncR type="table" tableValues=".14 .93"/><feFuncG type="table" tableValues=".22 .945"/><feFuncB type="table" tableValues=".88 .93"/></feComponentTransfer>
+</filter></svg>
+
 <section class="s" data-ov="portada">
   <div class="banda"></div>
   <span class="t p1" data-ancho="1760">El guion</span>
   <span class="t p2" data-ancho="1700">manda.</span>
   <p class="sub">Una charla se escribe en un sitio<br>y se enseña en otro.</p>
+</section>
+
+<section class="s" data-ov="ponente">
+  <div class="banda"></div>
+  <div class="retrato"><svg viewBox="0 0 720 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><pattern id="trama-r" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="11" cy="11" r="5" fill="#9a9a9a"/></pattern></defs>
+    <rect width="720" height="1080" fill="#ececec"/>
+    <rect y="0" width="720" height="470" fill="url(#trama-r)"/>
+    <circle cx="396" cy="436" r="190" fill="#8a8a8a"/><path d="M36 1080c0-250 150-390 360-390s360 140 360 390z" fill="#8a8a8a"/>
+    <circle cx="360" cy="420" r="190" fill="#111"/><path d="M0 1080c0-250 150-390 360-390s360 140 360 390z" fill="#111"/>
+  </svg></div>
+  <h2 class="t nombre" data-ancho="1020">Tu nombre</h2>
+  <p class="oficio">A qué te dedicas,<br>en una línea.</p>
+  <p class="t porque" data-ancho="1020">Y por qué te importa esto.</p>
 </section>
 
 <section class="s" data-ov="pregunta">
@@ -28,6 +48,15 @@
       <li class="remate">Y los tres dicen cosas distintas.</li>
     </ul>
   </div>
+</section>
+
+<section class="s" data-ov="lista">
+  <h2 class="t senales" data-ancho="1760">Tres señales de que el texto se ha perdido</h2>
+  <ol class="franjas">
+    <li class="n1"><b class="t" aria-hidden="true">1</b><div><span class="t">La nota de la slide</span><p>dice otra cosa que tú.</p></div></li>
+    <li class="n2" data-at="1"><b class="t" aria-hidden="true">2</b><div><span class="t">Hay dos versiones del deck</span><p>y no sabes cuál es la buena.</p></div></li>
+    <li class="n3" data-at="2"><b class="t" aria-hidden="true">3</b><div><span class="t">Lo mejor del ensayo</span><p>no está escrito en ningún sitio.</p></div></li>
+  </ol>
 </section>
 
 <section class="s" data-ov="cambio">
@@ -51,6 +80,13 @@
   <p class="pie" data-at="1">El guion.<br>Los decks se ponen<br>al día solos.</p>
 </section>
 
+<section class="s" data-ov="seccion">
+  <span class="t fondo2" aria-hidden="true">2</span>
+  <p class="t parte">Segunda parte</p>
+  <h2 class="t titulo2" data-ancho="1760">El bucle.</h2>
+  <p class="hasta">Hasta aquí, el problema.<br>Desde aquí, cómo se trabaja.</p>
+</section>
+
 <section class="s" data-ov="bucle">
   <ol class="pasos">
     <li>
@@ -70,6 +106,18 @@
       <div class="tinta k4" data-at="3"><span class="t" data-ancho="1010">La ronda</span><p><b>4</b>Lo anotado sale junto,<br>y se aplica.</p></div>
     </li>
   </ol>
+</section>
+
+<section class="s" data-ov="columnas">
+  <h2 class="t sitio" data-ancho="860">Qué va en cada sitio</h2>
+  <div class="fila fa">
+    <span class="t">Guion</span>
+    <div><h3 class="t">lo que se dice</h3><ul><li>El texto de cada slide</li><li>Los clics</li><li>Los minutos de cada parte</li></ul></div>
+  </div>
+  <div class="fila fb" data-at="1">
+    <span class="t">Deck</span>
+    <div><h3 class="t">lo que se ve</h3><ul><li>El dibujo</li><li>El orden de las slides</li><li>Lo que aparece con cada clic</li></ul></div>
+  </div>
 </section>
 
 <section class="s" data-ov="codigo">
@@ -94,6 +142,31 @@ $ factory check mi-charla
   </div>
 </section>
 
+<section class="s" data-ov="pasos">
+  <h2 class="lomo"><span class="t" data-ancho="1000">Línea a línea</span></h2>
+<pre class="lineas"><span class="l f1">### 2. Una idea <i>&lt;!-- ov=idea --&gt;</i></span><span class="l"> </span><span class="l">Lo que dices al entrar. [clic]</span><span class="l"> </span><span class="l f2">**El remate**</span><span class="l"> </span><span class="l f2">Lo que dices en el segundo paso.</span></pre>
+  <div class="glosa g1" data-at="1"><span class="t" data-ancho="460">El título</span><p>lleva el nombre de la slide:<br>une el guion con el dibujo.</p></div>
+  <div class="glosa g2" data-at="2"><span class="t" data-ancho="460">La negrita</span><p>es un clic, y debajo va<br>lo que se dice.</p></div>
+</section>
+
+<section class="s" data-ov="figura">
+  <h2 class="t camino" data-ancho="1080">El camino del texto</h2>
+  <svg class="esquema" viewBox="0 0 1140 740" role="img" aria-label="Del guion salen, por el sync, las notas de tres decks">
+    <g font-family="Hombros,Impact,sans-serif" font-weight="900" text-anchor="middle">
+      <rect x="0" y="220" width="340" height="300" fill="#2438E0"/>
+      <g fill="#FFD21F" stroke="#1C0F66" stroke-width="4"><rect x="812" y="32" width="326" height="176"/><rect x="812" y="282" width="326" height="176"/><rect x="812" y="532" width="326" height="176"/></g>
+      <g style="mix-blend-mode:multiply" fill="#FF4A8D">
+        <g fill="none" stroke="#FF4A8D" stroke-width="64" stroke-linejoin="miter"><path d="M290 370H760"/><path d="M610 370L690 120H760"/><path d="M610 370L690 620H760"/></g>
+        <path d="M756 60l90 60-90 60zM756 310l90 60-90 60zM756 560l90 60-90 60z"/>
+      </g>
+      <text x="170" y="350" font-size="96" fill="#EEF1EE">EL</text><text x="170" y="446" font-size="96" fill="#EEF1EE">GUION</text>
+      <text x="470" y="392" font-size="60" fill="#1C0F66">SYNC</text>
+      <g font-size="64" fill="#1C0F66"><text x="990" y="144">UN DECK</text><text x="990" y="394">OTRO DECK</text><text x="990" y="644">Y OTRO</text></g>
+    </g>
+  </svg>
+  <div class="nunca" data-at="1"><span class="t" data-ancho="500">Nunca</span><span class="t" data-ancho="500">al revés.</span><p>Lo que se cambia en un deck no vuelve al guion: se cambia en el guion.</p></div>
+</section>
+
 <section class="s" data-ov="frase">
   <blockquote>
     <span class="t" data-ancho="1240">«Luego</span>
@@ -101,6 +174,27 @@ $ factory check mi-charla
     <span class="t" data-ancho="1240">en las slides.»</span>
   </blockquote>
   <p class="oida">La frase que más se oye<br>la víspera de una charla.</p>
+</section>
+
+<section class="s" data-ov="sangre">
+  <div class="foto"><svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="trama-s" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="13" cy="13" r="6" fill="#8c8c8c"/></pattern>
+      <pattern id="butacas1" width="200" height="240" patternUnits="userSpaceOnUse" fill="#a8a8a8"><circle cx="100" cy="70" r="52"/><path d="M14 240c0-84 38-124 86-124s86 40 86 124z"/></pattern>
+      <pattern id="butacas2" width="200" height="240" patternUnits="userSpaceOnUse" fill="#7c7c7c"><circle cx="100" cy="70" r="52"/><path d="M14 240c0-84 38-124 86-124s86 40 86 124z"/></pattern>
+      <pattern id="butacas3" width="200" height="240" patternUnits="userSpaceOnUse" fill="#4a4a4a"><circle cx="100" cy="70" r="52"/><path d="M14 240c0-84 38-124 86-124s86 40 86 124z"/></pattern>
+      <pattern id="butacas4" width="200" height="240" patternUnits="userSpaceOnUse" fill="#0c0c0c"><circle cx="100" cy="70" r="52"/><path d="M14 240c0-84 38-124 86-124s86 40 86 124z"/></pattern>
+    </defs>
+    <rect width="1920" height="1080" fill="#fff"/>
+    <rect width="1920" height="330" fill="url(#trama-s)"/>
+    <path d="M0 0h260L900 1080H-300z" fill="#fff"/><path d="M1920 0h-260L1020 1080H2220z" fill="#fff"/>
+    <rect x="880" y="130" width="160" height="200" fill="#8a8a8a"/>
+    <rect width="3800" height="240" fill="url(#butacas1)" transform="translate(20 250) scale(.5)"/>
+    <rect width="2800" height="240" fill="url(#butacas2)" transform="translate(-60 340) scale(.72)"/>
+    <rect width="2000" height="240" fill="url(#butacas3)" transform="translate(-20 470)"/>
+    <rect width="1600" height="240" fill="url(#butacas4)" transform="translate(-150 640) scale(1.4)"/>
+  </svg></div>
+  <div class="rotulo"><p class="t" data-ancho="1760">Ellos no ven el guion. <em>Lo oyen.</em></p></div>
 </section>
 
 <section class="s" data-ov="vivo">
@@ -132,7 +226,7 @@ $ factory check mi-charla
 <script>
 /*GUION:inicio — lo escribe scripts/sync-deck.mjs desde guion-slides.md. No editar a mano.*/
 const CHAPTERS = [{"long":"Apertura","min":0,"short":"Apertura"},{"long":"El problema","min":2,"short":"El problema"},{"long":"El bucle","min":3,"short":"El bucle"},{"long":"Cierre","min":1,"short":"Cierre"}];
-const STEPS = [{"ov":"portada","at":0,"t":"Portada","n":"<p>Portada. El título y de qué va: una charla se escribe en un sitio y se enseña en otro.</p>","ch":-1},{"ov":"pregunta","at":0,"t":"¿Dónde está el texto?","n":"<p>Una pregunta a la sala. El texto de vuestra última charla, lo que ibais a decir en cada slide, ¿dónde está ahora? <b>[clic]</b></p>","ch":1},{"ov":"pregunta","at":1,"t":"¿Dónde está el texto? · En tres sitios","n":"<p>En las notas del deck, en un documento aparte y en vuestra cabeza. Y los tres dicen cosas distintas.</p>","ch":1},{"ov":"cambio","at":0,"t":"Antes y después","n":"<p>Así se prepara casi siempre una charla. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":1,"t":"Antes y después · Lo de siempre","n":"<p>Se escribe en las notas de cada slide. Se ensaya, se cambia de palabra una frase, y la nota se queda vieja. Con dos versiones del deck, se queda vieja dos veces. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":2,"t":"Antes y después · La mejora","n":"<p>El texto vive en un guion, en un fichero. El deck solo dibuja. Una orden lleva el guion a las notas, y otra falla si el dibujo y el guion no cuentan los mismos pasos.</p>","ch":1},{"ov":"cifra","at":0,"t":"Una cifra","n":"<p>¿Cuántos sitios hay que tocar para cambiar una frase? <b>[clic]</b></p>","ch":1},{"ov":"cifra","at":1,"t":"Una cifra · Uno","n":"<p>Uno. El guion. Los decks que haya se ponen al día solos.</p>","ch":1},{"ov":"bucle","at":0,"t":"Cuatro pasos","n":"<p>El trabajo es un bucle de cuatro pasos. Primero, escribir: el guion, en Markdown. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":1,"t":"Cuatro pasos · Sincronizar","n":"<p>Segundo: sincronizar. El guion pasa a las notas de cada deck. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":2,"t":"Cuatro pasos · Revisar","n":"<p>Tercero: revisar. Se abre el deck con un panel encima y se puntúa cada slide, se tacha, se cambia, se comenta. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":3,"t":"Cuatro pasos · La ronda","n":"<p>Cuarto: la ronda. Todo lo anotado sale junto, como datos, y quien lo recibe lo aplica. Y se vuelve a empezar.</p>","ch":2},{"ov":"codigo","at":0,"t":"Así se escribe","n":"<p>Esto es una slide en el guion: un título con su nombre, lo que se dice, y una línea en negrita por cada clic. <b>[clic]</b></p>","ch":2},{"ov":"codigo","at":1,"t":"Así se escribe · Y se comprueba","n":"<p>Y esto es lo que la comprueba. Si el guion dice tres pasos y el dibujo tiene dos, falla, y dice cuál.</p>","ch":2},{"ov":"frase","at":0,"t":"La frase","n":"<p>La frase que más se oye la víspera de una charla: «luego lo cambio en las slides». Y no se cambia.</p>","ch":2},{"ov":"vivo","at":0,"t":"En vivo","n":"<p>Una slide puede llevar dentro algo vivo: una terminal, una página, una aplicación. <b>[clic]</b></p>","ch":2},{"ov":"vivo","at":1,"t":"En vivo · Con su plan B","n":"<p>Aquí hay una página de verdad, contando. Si lo de dentro no responde, la slide enseña su plan B y la charla sigue.</p>","ch":2},{"ov":"cierre","at":0,"t":"Para llevar","n":"<p>Tres cosas para llevar. El texto, en un sitio. El dibujo, en otro. Y una orden que comprueba que cuentan lo mismo. <b>[clic]</b></p>","ch":3},{"ov":"cierre","at":1,"t":"Para llevar · Gracias","n":"<p>Gracias. Preguntas.</p>","ch":3}];
+const STEPS = [{"ov":"portada","at":0,"t":"Portada","n":"<p>Portada. El título y de qué va: una charla se escribe en un sitio y se enseña en otro.</p>","ch":-1},{"ov":"ponente","at":0,"t":"Quién habla","n":"<p>Quién habla: un nombre, a qué se dedica y por qué le importa esto. Aquí va el tuyo, con tu foto.</p>","ch":-1},{"ov":"pregunta","at":0,"t":"¿Dónde está el texto?","n":"<p>Una pregunta a la sala. El texto de vuestra última charla, lo que ibais a decir en cada slide, ¿dónde está ahora? <b>[clic]</b></p>","ch":1},{"ov":"pregunta","at":1,"t":"¿Dónde está el texto? · En tres sitios","n":"<p>En las notas del deck, en un documento aparte y en vuestra cabeza. Y los tres dicen cosas distintas.</p>","ch":1},{"ov":"lista","at":0,"t":"Las señales","n":"<p>Tres señales de que el texto se ha perdido. La primera: la nota de la slide dice otra cosa que tú. <b>[clic]</b></p>","ch":1},{"ov":"lista","at":1,"t":"Las señales · Dos versiones","n":"<p>La segunda: hay dos versiones del deck y no sabes cuál es la buena. <b>[clic]</b></p>","ch":1},{"ov":"lista","at":2,"t":"Las señales · Lo ensayado","n":"<p>La tercera: lo mejor que dijiste en el ensayo no está escrito en ningún sitio.</p>","ch":1},{"ov":"cambio","at":0,"t":"Antes y después","n":"<p>Así se prepara casi siempre una charla. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":1,"t":"Antes y después · Lo de siempre","n":"<p>Se escribe en las notas de cada slide. Se ensaya, se cambia de palabra una frase, y la nota se queda vieja. Con dos versiones del deck, se queda vieja dos veces. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":2,"t":"Antes y después · La mejora","n":"<p>El texto vive en un guion, en un fichero. El deck solo dibuja. Una orden lleva el guion a las notas, y otra falla si el dibujo y el guion no cuentan los mismos pasos.</p>","ch":1},{"ov":"cifra","at":0,"t":"Una cifra","n":"<p>¿Cuántos sitios hay que tocar para cambiar una frase? <b>[clic]</b></p>","ch":1},{"ov":"cifra","at":1,"t":"Una cifra · Uno","n":"<p>Uno. El guion. Los decks que haya se ponen al día solos.</p>","ch":1},{"ov":"seccion","at":0,"t":"Segunda parte","n":"<p>Segunda parte. Hasta aquí, el problema. Desde aquí, cómo se trabaja: el bucle.</p>","ch":2},{"ov":"bucle","at":0,"t":"Cuatro pasos","n":"<p>El trabajo es un bucle de cuatro pasos. Primero, escribir: el guion, en Markdown. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":1,"t":"Cuatro pasos · Sincronizar","n":"<p>Segundo: sincronizar. El guion pasa a las notas de cada deck. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":2,"t":"Cuatro pasos · Revisar","n":"<p>Tercero: revisar. Se abre el deck con un panel encima y se puntúa cada slide, se tacha, se cambia, se comenta. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":3,"t":"Cuatro pasos · La ronda","n":"<p>Cuarto: la ronda. Todo lo anotado sale junto, como datos, y quien lo recibe lo aplica. Y se vuelve a empezar.</p>","ch":2},{"ov":"columnas","at":0,"t":"Qué va en cada sitio","n":"<p>Qué va en cada sitio. En el guion, lo que se dice: el texto, los clics y los minutos. <b>[clic]</b></p>","ch":2},{"ov":"columnas","at":1,"t":"Qué va en cada sitio · El deck","n":"<p>En el deck, lo que se ve: el dibujo, el orden y lo que aparece con cada clic.</p>","ch":2},{"ov":"codigo","at":0,"t":"Así se escribe","n":"<p>Esto es una slide en el guion: un título con su nombre, lo que se dice, y una línea en negrita por cada clic. <b>[clic]</b></p>","ch":2},{"ov":"codigo","at":1,"t":"Así se escribe · Y se comprueba","n":"<p>Y esto es lo que la comprueba. Si el guion dice tres pasos y el dibujo tiene dos, falla, y dice cuál.</p>","ch":2},{"ov":"pasos","at":0,"t":"Línea a línea","n":"<p>El mismo trozo de guion, ahora línea a línea. <b>[clic]</b></p>","ch":2},{"ov":"pasos","at":1,"t":"Línea a línea · El título","n":"<p>El título lleva el nombre de la slide. Ese nombre es lo que une el guion con el dibujo. <b>[clic]</b></p>","ch":2},{"ov":"pasos","at":2,"t":"Línea a línea · Los clics","n":"<p>Y cada línea en negrita es un clic: lo que hay debajo se dice cuando aparece.</p>","ch":2},{"ov":"figura","at":0,"t":"El camino del texto","n":"<p>El camino del texto, en un dibujo: del guion salen las notas de todos los decks. <b>[clic]</b></p>","ch":2},{"ov":"figura","at":1,"t":"El camino del texto · Nunca al revés","n":"<p>Y nunca al revés. Lo que se cambia en un deck no vuelve al guion: se cambia en el guion.</p>","ch":2},{"ov":"frase","at":0,"t":"La frase","n":"<p>La frase que más se oye la víspera de una charla: «luego lo cambio en las slides». Y no se cambia.</p>","ch":2},{"ov":"sangre","at":0,"t":"La sala","n":"<p>Una imagen que habla sola: la sala, vista desde donde hablas. Ellos no ven el guion. Lo oyen.</p>","ch":2},{"ov":"vivo","at":0,"t":"En vivo","n":"<p>Una slide puede llevar dentro algo vivo: una terminal, una página, una aplicación. <b>[clic]</b></p>","ch":2},{"ov":"vivo","at":1,"t":"En vivo · Con su plan B","n":"<p>Aquí hay una página de verdad, contando. Si lo de dentro no responde, la slide enseña su plan B y la charla sigue.</p>","ch":2},{"ov":"cierre","at":0,"t":"Para llevar","n":"<p>Tres cosas para llevar. El texto, en un sitio. El dibujo, en otro. Y una orden que comprueba que cuentan lo mismo. <b>[clic]</b></p>","ch":3},{"ov":"cierre","at":1,"t":"Para llevar · Gracias","n":"<p>Gracias. Preguntas.</p>","ch":3}];
 /*GUION:fin*/
 </script>
 <script src="cartel.js"></script>

@@ -84,12 +84,103 @@
     for (let i = 0; i < n; i++) F.punto(cx + gauss() * sx, cy + gauss() * sy, { r: 1.2 + azar() * (o.rmax ?? 1.8), b: 0.35 + azar() * 0.6, c: azar() < 0.55 ? 'm' : azar() < 0.5 ? 'h' : 'a' });
   }
 
-  // Las nueve figuras. Cada paso posterior de una slide añade estrellas al final, así las que ya
+  // Las dieciséis figuras. Cada paso posterior de una slide añade estrellas al final, así las que ya
   // estaban no se mueven y sus líneas no se vuelven a trazar.
   const FIGURAS = {
     portada() {
       const F = figura();
       pagina(F, 1250, 100, 440, 520, 90, [[0.32, 0.62], [0.46, 0.72], [0.6, 0.5], [0.74, 0.68], [0.88, 0.4]], 34, { r: 3 });
+      return F;
+    },
+    ponente() {
+      // Un anillo alrededor del retrato.
+      const F = figura();
+      F.trazo(arco(380, 550, 264, 264, -Math.PI / 2, Math.PI * 1.5, 72).slice(0, 72), 72, { cerrado: true, r: 2.8 });
+      return F;
+    },
+    lista(at) {
+      // Tres estrellas, una por señal, y al lado lo que se pierde: la nota, las dos versiones y lo
+      // que se dijo en el ensayo, que no llega a figura.
+      const F = figura();
+      const Y = [424, 614, 804];
+      Y.forEach((y, k) => F.punto(190, y, k <= at ? { r: 9, b: 1, c: 'a' } : { r: 4.5, b: 0.35, c: 'm' }));
+      for (let k = 0; k < 2; k++) {
+        const ids = [];
+        for (let i = 1; i <= 4; i++) ids.push(F.punto(190, Y[k] + ((Y[k + 1] - Y[k]) * i) / 5, k < at ? { r: 1.8, b: 0.75, c: 'm' } : { r: 1.2, b: 0.25, c: 'm' }));
+        if (k < at) { F.une(k, ids[0]); for (let i = 0; i < 3; i++) F.une(ids[i], ids[i + 1]); F.une(ids[3], k + 1); }
+      }
+      pagina(F, 1250, 330, 220, 280, 50, [[0.4, 0.62], [0.58, 0.72], [0.76, 0.48]], 20, { r: 2.8, porRenglon: 4 });
+      if (at < 1) return F;
+      pagina(F, 1540, 400, 220, 280, 50, [[0.4, 0.5], [0.58, 0.7], [0.76, 0.6]], 20, { r: 2.8, porRenglon: 4, c: 'h' });
+      if (at < 2) return F;
+      semilla = 58;
+      nube(F, 1500, 850, 130, 50, 30);
+      return F;
+    },
+    seccion() {
+      // La pausa: todas las estrellas en un solo círculo.
+      const F = figura();
+      F.trazo(arco(960, 500, 410, 410, -Math.PI / 2, Math.PI * 1.5, N).slice(0, N), N, { cerrado: true, r: 2.8 });
+      return F;
+    },
+    columnas(at) {
+      // Dos gemelos: una estrella grande por sitio y tres más, una por cada cosa que va en él.
+      const F = figura();
+      const Y = [400, 560, 680, 800];
+      const gemelo = (x) => {
+        const g = Y.map((y, k) => F.punto(x, y, { r: k ? 5 : 10, b: 1, c: 'a' }));
+        for (let k = 0; k < 3; k++) {
+          const n = k ? 3 : 4, ids = [];
+          for (let i = 1; i <= n; i++) ids.push(F.punto(x, Y[k] + ((Y[k + 1] - Y[k]) * i) / (n + 1), { r: 1.8, b: 0.75, c: 'm' }));
+          F.une(g[k], ids[0]); for (let i = 0; i < n - 1; i++) F.une(ids[i], ids[i + 1]); F.une(ids[n - 1], g[k + 1]);
+        }
+      };
+      gemelo(200);
+      if (at >= 1) gemelo(1060);
+      return F;
+    },
+    pasos(at) {
+      // Como en «codigo», una fila de estrellas bajo cada renglón; aquí brillan solo las del
+      // renglón que se explica, y una estrella grande señala su glosa.
+      const F = figura();
+      const s = document.querySelector('[data-ov="pasos"]');
+      const pre = s.querySelector('pre');
+      const cs = getComputedStyle(pre);
+      const x0 = pre.offsetLeft + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth);
+      const y0 = pre.offsetTop + parseFloat(cs.paddingTop) + parseFloat(cs.borderTopWidth);
+      const alto = parseFloat(cs.lineHeight), ancho = parseFloat(cs.fontSize) * 0.6;
+      const glosa = s.querySelector('.glosa[data-at="' + at + '"]');
+      F.punto(1085, glosa ? glosa.offsetTop + 34 : 365, glosa ? { r: 9, b: 1, c: 'a' } : { r: 2, b: 0, c: 'm' });
+      [...pre.querySelectorAll('.l')].forEach((l, i) => {
+        const fin = l.textContent.trimEnd().length;
+        if (!fin) return;
+        const on = at === 0 || l.classList.contains('f' + at);
+        const y = y0 + i * alto + alto * 0.92;
+        const n = Math.max(2, Math.round((fin * ancho) / 46) + 1);
+        F.trazo([[x0, y], [x0 + fin * ancho, y]], n, on ? { r: 3.4, b: 1, c: 'a' } : { r: 1.6, b: 0.3, c: 'm', lineas: false });
+      });
+      return F;
+    },
+    figura() {
+      // Las estrellas se posan sobre el diagrama: la página del guion, el sync y los tres decks.
+      const F = figura();
+      pagina(F, 200, 450, 220, 280, 50, [[0.4, 0.62], [0.58, 0.72], [0.76, 0.48]], 18, { r: 2.8, porRenglon: 4 });
+      F.trazo([[420, 590], [640, 590]], 6, { r: 2.6 });
+      for (const y of [390, 590, 790]) {
+        const curva = [];
+        for (let i = 1; i <= 16; i++) {
+          const t = i / 16, u = 1 - t;
+          curva.push([u * u * u * 640 + 3 * u * u * t * 800 + 3 * u * t * t * 800 + t * t * t * 940, u * u * u * 590 + 3 * u * u * t * 590 + 3 * u * t * t * y + t * t * t * y]);
+        }
+        F.trazo(curva, 8, { r: 2.2, c: 'm', b: 0.85 });
+        F.trazo(caja(960, y - 60, 200, 120), 12, { cerrado: true, r: 2.8 });
+      }
+      return F;
+    },
+    sangre() {
+      // Lo que se oye: tres ondas que salen de quien habla y cruzan la sala, por delante de la foto.
+      const F = figura();
+      [[330, 24], [520, 40], [710, 56]].forEach(([r, n]) => F.trazo(arco(960, 1150, r, r * 0.86, -Math.PI + 0.42, -0.42, 40), n, { r: 3, b: 1 }));
       return F;
     },
     pregunta(at) {
