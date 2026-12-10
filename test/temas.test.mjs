@@ -1,7 +1,7 @@
 // `factory new --tema`: una charla nueva con cada tema tiene que quedar entera y al día.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -62,6 +62,27 @@ test('sin --tema, la charla nueva es la plantilla y trae las órdenes que pide l
     // Ninguna orden usa sintaxis de una shell concreta: tienen que valer en cmd, en PowerShell y en bash.
     for (const [orden, texto] of Object.entries(ordenes)) assert.doesNotMatch(texto, /[$`|;&<>]|\bif\b|\bfor\b/, `la orden ${orden} depende de una shell`);
     assert.equal(factory('check', join(carpeta, 'charla')).status, 0);
+  } finally {
+    rmSync(carpeta, { recursive: true, force: true });
+  }
+});
+
+test('un deck con fines de línea de Windows sigue al día con el guion, y el sync los respeta', () => {
+  const carpeta = mkdtempSync(join(tmpdir(), 'factory-crlf-'));
+  try {
+    const charla = join(carpeta, 'charla');
+    assert.equal(factory('new', charla).status, 0);
+    for (const fichero of ['deck/index.html', 'guion-slides.md']) {
+      const ruta = join(charla, fichero);
+      writeFileSync(ruta, readFileSync(ruta, 'utf8').replace(/\r?\n/g, '\r\n'));
+    }
+    assert.equal(factory('check', charla).status, 0);
+    // Un cambio en el guion se escribe en el deck sin mezclar fines de línea.
+    const guion = join(charla, 'guion-slides.md');
+    writeFileSync(guion, readFileSync(guion, 'utf8').replace(/\(1 min\)/, '(2 min)'));
+    assert.equal(factory('sync', charla).status, 0);
+    assert.doesNotMatch(readFileSync(join(charla, 'deck/index.html'), 'utf8'), /[^\r]\n/);
+    assert.equal(factory('check', charla).status, 0);
   } finally {
     rmSync(carpeta, { recursive: true, force: true });
   }

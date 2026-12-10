@@ -109,7 +109,9 @@ const bloque = '/*GUION:inicio — lo escribe scripts/sync-deck.mjs desde guion-
   + `const CHAPTERS = ${JSON.stringify(chapters)};\n`
   + `const STEPS = ${JSON.stringify(steps).replace(/<\/script/g, '<\\/script')};\n`
   + '/*GUION:fin*/';
-const atrasados = [...html].filter(([, deck]) => deck.replace(/\/\*GUION:inicio[\s\S]*?\/\*GUION:fin\*\//, () => bloque) !== deck);
+// Un checkout de Windows trae los ficheros con CRLF: el bloque se escribe con el fin de línea que ya tiene el deck.
+const puesto = (deck) => deck.replace(/\/\*GUION:inicio[\s\S]*?\/\*GUION:fin\*\//, () => (deck.includes('\r\n') ? bloque.replace(/\n/g, '\r\n') : bloque));
+const atrasados = [...html].filter(([, deck]) => puesto(deck) !== deck);
 
 const minutos = chapters.reduce((t, c) => t + c.min, 0);
 const cuenta = `${slides.length} slides, ${steps.length} pasos, ${minutos} minutos, ${decks.length} deck(s)`;
@@ -119,6 +121,6 @@ if (!atrasados.length) {
   console.error(`✗ No está al día con el guion: ${atrasados.map(([n]) => n).join(', ')}. Ejecuta: factory sync`);
   process.exit(1);
 } else {
-  for (const [nombre, deck] of atrasados) writeFileSync(root + nombre, deck.replace(/\/\*GUION:inicio[\s\S]*?\/\*GUION:fin\*\//, () => bloque));
+  for (const [nombre, deck] of atrasados) writeFileSync(root + nombre, puesto(deck));
   console.log(`✓ Actualizado: ${cuenta}.`);
 }
