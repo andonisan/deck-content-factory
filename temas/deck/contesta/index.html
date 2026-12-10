@@ -178,10 +178,11 @@ body[data-ov=portada] #barra{transform:translateY(-100%)}
 .foto:has(>img)::after,.retrato:has(>img)::after{content:"";position:absolute;inset:0;background:var(--ciruela);mix-blend-mode:color;opacity:.55;pointer-events:none}
 
 /* ponente: quien habla entra en el hilo y se presenta */
-.ponente{padding-top:190px}
+.ponente{padding-top:340px}
 .m.perfil{grid-template-columns:380px 1fr;column-gap:56px;margin-top:20px}
-.perfil .retrato{grid-row:1 / span 2;width:380px;height:380px;background:var(--papel);clip-path:polygon(44px 0,100% 0,100% 100%,0 100%,0 44px)}
-.perfil .quien{align-self:end}
+.perfil .retrato{grid-column:1;grid-row:1 / span 2;align-self:end;width:380px;height:380px;background:var(--papel);clip-path:polygon(44px 0,100% 0,100% 100%,0 100%,0 44px)}
+.perfil .quien{grid-row:1;align-self:end}
+.perfil .globo{grid-row:2}
 .perfil .globo{font-size:48px;line-height:1.3;padding:36px 56px 44px;max-width:1200px}
 .perfil .globo b{display:block;font:800 120px/1 var(--f);letter-spacing:-.04em;margin-bottom:24px}
 .perfil .globo span{display:block;color:#d9c6ea}
@@ -190,7 +191,7 @@ body[data-ov=portada] #barra{transform:translateY(-100%)}
 .senales{display:flex;flex-direction:column;gap:16px;margin-top:8px}
 .senales .globo{font-size:46px;padding:22px 38px 26px}
 .senales .quien{margin-bottom:6px}
-.quien em{font:800 28px var(--mono);font-style:normal;color:var(--lacre);margin-left:auto;padding-right:96px}
+.quien em{font:800 28px var(--mono);font-style:normal;color:var(--lacre);margin-left:12px}
 
 /* seccion: un corte en el hilo, a oscuras */
 .s.seccion{background:var(--noche);color:var(--papel);display:grid;align-content:center;padding:96px 160px 0 256px}
@@ -202,7 +203,7 @@ body[data-ov=portada] #barra{transform:translateY(-100%)}
 .s.seccion .sigue .sello{width:40px;height:40px}
 
 /* columnas: la máquina manda dos ficheros, cada uno con lo suyo */
-.m.maq.ficheros .globo{max-width:1520px;width:1520px;padding:26px 30px 30px}
+.m.maq.ficheros .globo{max-width:1460px;width:1460px;padding:26px 30px 30px}
 .adjuntos{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:20px}
 .adjunto{background:var(--papel);color:var(--noche);padding:30px 40px 36px;clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,0 100%)}
 .adjunto .nombre{display:flex;align-items:center;gap:16px;font:400 28px var(--mono);color:var(--gris);margin-bottom:18px}
@@ -225,9 +226,9 @@ body[data-ov=portada] #barra{transform:translateY(-100%)}
 .s[data-at="2"] .glosas .m[data-at="1"]{opacity:0;transition:opacity .3s}
 
 /* figura: el dibujo llega como imagen, y la respuesta se abre en un hilo al lado */
-.figura{display:grid;grid-template-columns:1fr 520px;gap:40px;margin-top:8px}
+.figura{display:grid;grid-template-columns:1fr 540px;gap:36px;margin-top:8px}
 .figura .m.maq .globo{padding:24px}
-.figura svg{display:block;width:1000px;height:auto}
+.figura svg{display:block;width:820px;height:auto}
 .lateral{border-left:4px solid rgba(27,24,56,.2);padding:0 0 0 36px;align-self:stretch}
 .lateral .cab{font:400 28px var(--mono);color:var(--gris);margin-bottom:22px}
 .lateral .cab b{font-weight:800;color:var(--noche)}
@@ -490,7 +491,7 @@ Lo que dices en el segundo paso.</div></div>
         <div class="quien"><span>la máquina</span><time>10:12</time></div>
         <div class="globo"><svg viewBox="0 0 1000 560" role="img" aria-label="Del guion salen, por el sync, las notas de tres decks">
           <rect width="1000" height="560" fill="#0a2b2c"/>
-          <g font-family="Mono,monospace" font-size="34">
+          <g font-family="Mono,monospace" font-size="37">
             <path d="M40 200h170l40 40v120H40z" fill="#faf9fd"/><path d="M210 200v40h40" fill="#c9c2e2"/>
             <text x="145" y="295" text-anchor="middle" fill="#1b1838" font-weight="800">el</text><text x="145" y="335" text-anchor="middle" fill="#1b1838" font-weight="800">guion</text>
             <g fill="none" stroke="#f2c14e" stroke-width="6" stroke-linecap="round"><path d="M260 280H330"/><path d="M530 280C600 280 600 90 680 90"/><path d="M530 280H680"/><path d="M530 280C600 280 600 470 680 470"/></g>

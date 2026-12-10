@@ -47,6 +47,8 @@ svg text.globo{font-weight:700;font-size:38px;text-anchor:middle}
 [data-at] .f,[data-at].f{opacity:0;transition:opacity .45s ease calc(.75s + var(--d,0s))}
 [data-at].visto .f,[data-at].visto.f{opacity:1}
 @media (prefers-reduced-motion:reduce){.s,[data-at] .t,[data-at].t,[data-at] .f,[data-at].f{transition:none}}
+/* Al abrir la lámina en un paso cualquiera, sale ya delineada: sin trazos ni esperas (lo pone el script del final). */
+#escena.de-golpe *{transition:none!important}
 
 h2{position:absolute;left:110px;top:88px;margin:0;max-width:1700px;font:700 54px/1.15 var(--f);letter-spacing:.05em;text-transform:uppercase}
 .nota{position:absolute;left:110px;margin:0;font:500 42px/1.25 var(--f)}
@@ -543,7 +545,7 @@ Lo que dices en el segundo paso.</pre>
       <path class="r t" style="stroke-width:8;--d:.8s" d="M560 170L640 270M640 170L560 270"/>
     </g>
   </svg>
-  <p class="figc" data-at="1"><span class="f" style="--d:.4s;display:block"><b>Nunca al revés.</b>Lo que se cambia en un deck no vuelve al guion: se cambia en el guion.</span></p>
+  <p class="figc" data-at="1"><span class="f" style="display:block"><b>Nunca al revés.</b>Lo que se cambia en un deck no vuelve al guion: se cambia en el guion.</span></p>
 </section>
 
 <section class="s" data-ov="frase">
@@ -663,6 +665,13 @@ Lo que dices en el segundo paso.</pre>
 <script>
 // Para que una línea se trace de punta a punta sin medirla: su longitud vale 1.
 for (const e of document.querySelectorAll('svg .t')) e.setAttribute('pathLength', 1);
+// El primer paso (abrir o recargar el deck) no se delinea: se ve como queda. Los clics siguientes, sí.
+addEventListener('paso', () => {
+  const escena = document.getElementById('escena');
+  escena.classList.add('de-golpe');
+  void escena.offsetWidth;
+  requestAnimationFrame(() => requestAnimationFrame(() => escena.classList.remove('de-golpe')));
+}, { once: true });
 </script>
 <script>
 /*GUION:inicio — lo escribe scripts/sync-deck.mjs desde guion-slides.md. No editar a mano.*/

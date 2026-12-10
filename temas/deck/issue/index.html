@@ -198,6 +198,94 @@ pre .c{color:#b3acd9}pre .a{color:var(--mostaza)}pre .ok{color:#7fe0b8}pre .mal{
 .llevar span{font-weight:400;color:var(--gris)}
 .gracias{margin-top:44px;font:800 140px/1 var(--f);letter-spacing:-.04em;display:inline-block;padding:0 20px;border-radius:14px}
 
+/* el historial ya no cabe entero: los eventos más viejos se pliegan en una fila, como en cualquier tarea larga */
+.hist>li.ya.plegado{display:none}
+.hist>li.ocultos{color:var(--gris);border:3px dashed var(--raya);margin:0 -10px 4px}
+.ic.pleg{border-style:dashed;border-radius:50%;background:var(--lavanda)}
+.ic.asig{border-radius:50%;background:var(--pino)}
+.ic.rel{border-radius:50%;background:var(--papel);box-shadow:inset 0 0 0 6px var(--mostaza)}
+.ic.hito{border-radius:4px 50% 50% 4px;background:var(--indigo)}
+.ic.campos{border-radius:4px;background:linear-gradient(90deg,var(--pino) 0 50%,var(--ciruela) 50%)}
+.ic.rev{border-radius:6px;background:var(--mostaza)}
+.ic.fig{border-radius:6px;background:var(--papel);box-shadow:inset 0 -12px 0 var(--pino)}
+.ic.adj{border-radius:6px;background:var(--ciruela);box-shadow:inset 0 0 0 5px var(--papel)}
+
+/* las imágenes que se cambian: un <img> en el .retrato o la .foto encaja igual que el dibujo */
+.foto,.retrato{overflow:hidden}
+.foto>svg,.foto>img,.retrato>svg,.retrato>img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* ponente: la tarea se asigna a quien habla */
+.asignada{display:grid;grid-template-columns:400px 1fr;gap:60px;align-items:center;margin-top:110px}
+.retrato{width:400px;height:400px;border:6px solid var(--indigo);border-radius:28px;background:var(--papel);box-shadow:12px 12px 0 var(--indigo)}
+.asignada .pill-a{display:inline-block;font:800 28px var(--mono);padding:4px 20px 6px;border-radius:30px;border:4px solid var(--indigo);background:var(--pino);color:var(--papel)}
+.asignada h2{font-size:104px;margin:22px 0 26px}
+.asignada p{font:400 40px/1.3 var(--f);margin:0}
+.asignada p+p{color:var(--gris);margin-top:12px}
+
+/* lista: tres tareas relacionadas, de una en una */
+.rel{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:24px}
+.rel li{display:grid;grid-template-columns:52px 1fr;column-gap:26px;align-items:start;background:var(--papel);border:4px solid var(--indigo);border-radius:14px;padding:22px 32px 26px}
+.rel li::before{content:"";grid-row:1/4;width:44px;height:44px;margin-top:6px;border-radius:50%;border:5px solid var(--indigo);box-shadow:inset 0 0 0 7px var(--papel),inset 0 0 0 30px var(--mostaza)}
+.rel .num{font:400 28px var(--mono);color:var(--gris)}
+.rel b{font:800 50px/1.1 var(--f);letter-spacing:-.02em}
+.rel span:not(.num){font:400 36px/1.25 var(--f);color:var(--gris);margin-top:6px}
+
+/* seccion: el hito. El tablero se apaga y solo queda el nombre de la parte: una pausa */
+.s[data-ov="seccion"]{background:var(--indigo) radial-gradient(circle at 1px 1px,#37306e 2px,transparent 2.5px) 0 0/40px 40px;display:grid;align-content:center}
+.hito .bandera{display:inline-flex;align-items:center;gap:16px;font:800 32px var(--mono);color:var(--indigo);background:var(--mostaza);padding:6px 26px 8px 20px;border-radius:8px 30px 30px 8px}
+.hito .bandera::before{content:"";width:16px;height:30px;background:var(--indigo);clip-path:polygon(0 0,100% 25%,0 50%)}
+.hito h1{font:800 210px/.92 var(--f);letter-spacing:-.045em;color:var(--papel);margin:40px 0 40px}
+.hito p{font:400 44px/1.3 var(--f);color:#d6d2ee;margin:0;max-width:960px}
+body[data-ov="seccion"] #tarjeta{box-shadow:12px 12px 0 var(--mostaza)}
+body[data-ov="seccion"] #hud{color:#b3acd9}
+body[data-ov="seccion"] #hud b{color:var(--papel)}
+
+/* columnas: dos campos de la tarea, uno al lado del otro */
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.campo{background:var(--papel);border:4px solid var(--indigo);border-radius:14px;overflow:hidden}
+.campo .pest{display:flex;align-items:center;gap:16px;padding:18px 28px;background:var(--indigo);color:var(--papel);font:400 30px var(--mono)}
+.campo .pest b{font:800 44px var(--f)}
+.campo .pest .av{border-color:var(--papel)}
+.campo ul{list-style:none;margin:0;padding:18px 30px 26px}
+.campo li{display:flex;gap:20px;align-items:baseline;font:400 38px/1.25 var(--f);padding:16px 0;border-bottom:3px dashed var(--raya)}
+.campo li:last-child{border-bottom:0}
+.campo li::before{content:"";flex:none;width:18px;height:18px;background:var(--pino);border:3px solid var(--indigo);transform:translateY(-4px)}
+.campo.deck li::before{background:var(--ciruela);border-radius:50%}
+
+/* pasos: revisión línea a línea, con sus comentarios */
+.diff{border:4px solid var(--indigo);border-radius:14px;overflow:hidden}
+.diff .fich{background:var(--papel);font:400 28px var(--mono);color:var(--gris);padding:12px 26px;border-bottom:4px solid var(--indigo)}
+.diff pre{border-radius:0;font-size:34px;padding:20px 0}
+pre .l{display:block;padding:0 26px 0 0;border-left:10px solid transparent;transition:opacity .4s ease,background .4s ease,border-color .4s ease}
+pre .l .g{display:inline-block;width:76px;text-align:right;padding-right:26px;font-style:normal;color:#8e88c0}
+.s[data-at="1"] pre .l:not(.f1),.s[data-at="2"] pre .l:not(.f2){opacity:.3}
+.s[data-at="1"] pre .l.f1,.s[data-at="2"] pre .l.f2{background:rgba(240,179,35,.26);border-left-color:var(--mostaza)}
+.glosa{position:relative;margin-top:30px;height:230px}
+.glosa .com{position:absolute;left:0;right:0;top:0;margin:0}
+.glosa .com::before{display:none}
+.glosa .com p{font:400 40px/1.28 var(--f);margin:0}
+.s[data-at="2"] .glosa [data-at="1"]{opacity:0}
+
+/* figura: el diagrama adjunto, con su comentario al lado */
+.figura{display:grid;grid-template-columns:600px 1fr;gap:40px;align-items:center;margin:0}
+.figura svg{width:600px;height:auto;display:block}
+.figura figcaption .com{margin:0}
+.figura figcaption .com::before{display:none}
+.figura figcaption b.fuerte{display:block;font:800 56px/1.05 var(--f);letter-spacing:-.02em;margin-bottom:16px}
+.figura figcaption p{font:400 38px/1.3 var(--f);color:var(--gris);margin:0}
+
+/* sangre: el adjunto, abierto a toda la pantalla encima del tablero */
+.s[data-ov="sangre"]{padding:0;z-index:7}
+.s[data-ov="sangre"] .foto{position:absolute;inset:0;background:var(--indigo)}
+.foto>img{filter:saturate(.9) contrast(1.05)}
+.s[data-ov="sangre"] .barra-l{position:absolute;left:0;right:0;top:0;height:76px;display:flex;align-items:center;gap:20px;padding:0 40px;background:var(--indigo);color:var(--papel);font:400 30px var(--mono)}
+.s[data-ov="sangre"] .barra-l b{color:var(--mostaza);font-weight:800}
+.s[data-ov="sangre"] .barra-l .x{margin-left:auto;width:40px;height:40px;position:relative}
+.s[data-ov="sangre"] .barra-l .x::before,.s[data-ov="sangre"] .barra-l .x::after{content:"";position:absolute;left:18px;top:0;width:5px;height:40px;background:var(--papel);transform:rotate(45deg)}
+.s[data-ov="sangre"] .barra-l .x::after{transform:rotate(-45deg)}
+.s[data-ov="sangre"] .rotulo{position:absolute;left:72px;bottom:72px;max-width:1300px;background:var(--papel);border:6px solid var(--indigo);border-radius:16px;box-shadow:12px 12px 0 var(--indigo);padding:28px 44px 34px}
+.s[data-ov="sangre"] .rotulo p{margin:0;font:800 88px/1.02 var(--f);letter-spacing:-.03em;color:var(--indigo)}
+
 #hud{position:absolute;z-index:6;right:72px;bottom:24px;font:400 28px var(--mono);color:var(--gris);display:flex;gap:28px}
 #hud b{color:var(--indigo)}
 body[data-ov="portada"] #hud{display:none}
