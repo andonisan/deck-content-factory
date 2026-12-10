@@ -21,6 +21,29 @@
   <div class="pliegues"></div>
 </section>
 
+<section class="s" data-ov="ponente">
+  <!-- La firma de la carta: el medallón del cartógrafo, montado sobre el borde, y su nombre en el margen.
+       El dibujo del .retrato se cambia por un <img>: sale en sepia, impreso sobre el papel. -->
+  <div class="retrato"><svg viewBox="0 0 460 460" aria-hidden="true">
+    <defs><pattern id="ret-r" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0,5H10" stroke="#1e2a35" stroke-width="2.2"/></pattern>
+      <pattern id="ret-d" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0,0V11" stroke="#1e2a35" stroke-width="2.6"/></pattern></defs>
+    <rect width="460" height="460" fill="#e8dfc5"/><rect width="460" height="460" fill="url(#ret-r)" opacity=".4"/>
+    <path d="M60,470C66,368 136,318 230,318S394,368 400,470Z" fill="#e8dfc5" stroke="#1e2a35" stroke-width="7"/>
+    <path d="M60,470C66,368 136,318 230,318C190,350 170,410 176,470Z" fill="url(#ret-d)"/>
+    <path d="M196,300v34q34,26 68,0v-34" fill="#e8dfc5" stroke="#1e2a35" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M176,330l54,62l54,-62" fill="none" stroke="#1e2a35" stroke-width="6" stroke-linejoin="round"/>
+    <ellipse cx="230" cy="214" rx="82" ry="100" fill="#e8dfc5" stroke="#1e2a35" stroke-width="7"/>
+    <path d="M150,226C140,140 186,104 236,106C292,108 322,150 310,222C298,176 270,150 230,150C196,150 166,170 150,226Z" fill="#1e2a35"/>
+    <path d="M160,248c8,40 30,62 50,70" fill="none" stroke="url(#ret-d)" stroke-width="20"/>
+  </svg></div>
+  <div class="firma">
+    <span class="levanta halo">carta levantada por</span>
+    <div class="nombre halo">Tu nombre</div>
+    <p>A qué te dedicas, en una línea.</p>
+    <p class="porque">Y por qué te importa esto.</p>
+  </div>
+</section>
+
 <section class="s" data-ov="pregunta">
   <h2 style="max-width:1050px">¿Dónde está el texto de tu última charla?</h2>
   <div data-at="1">
@@ -29,6 +52,36 @@
     <div class="lugar izq" style="left:1640px;top:800px"><svg viewBox="0 0 90 118"><path d="M45,114C20,74 6,60 6,40a39,39 0 0 1 78,0c0,20 -14,34 -39,74z" fill="#b01f2e" stroke="#1e2a35" stroke-width="6"/><circle cx="45" cy="40" r="13" fill="#e8dfc5" stroke="#1e2a35" stroke-width="5"/></svg><b class="halo">El Texto</b><em class="halo">según tu cabeza</em></div>
     <p class="apunte halo" style="left:560px;top:880px;margin:0">Tres sitios con el mismo nombre,<br>y cada uno dice una cosa distinta.</p>
   </div>
+</section>
+
+<section class="s" data-ov="lista">
+  <h2 style="max-width:1500px">Tres señales de que el texto se ha perdido</h2>
+  <!-- La encrucijada: la ruta sube de la costa y se mete en tierra incógnita. Un poste con tres tablas,
+       cada una apuntando a un sitio distinto: la primera al llegar, las otras con cada clic. -->
+  <svg viewBox="0 0 1920 1080" class="poste">
+    <path d="M850,872q75,-34 150,0" fill="#e6dab0" stroke="#1e2a35" stroke-width="6"/>
+    <path d="M790,868h28M798,868v-12M806,868v-17M814,868v-12M1030,872h28M1038,872v-12M1046,872v-17M1054,872v-12" stroke="#1e2a35" stroke-width="4" fill="none" opacity=".6"/>
+    <path d="M906,282h38v578h-38z" fill="#c8a85a" stroke="#1e2a35" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M916,320v500M934,300v240" stroke="#1e2a35" stroke-width="2.5" opacity=".45"/>
+    <path d="M900,282l25,-22l25,22z" fill="#1e2a35"/>
+    <g class="tabla" transform="rotate(-2.5 944 372)">
+      <path d="M944,318H1700L1764,372L1700,426H944Z"/><path class="veta" d="M964,334H1680M964,410H1560"/>
+      <circle cx="962" cy="372" r="6"/>
+      <text class="t" x="990" y="391">La nota dice otra cosa que tú</text>
+    </g>
+    <g class="tabla" data-at="1" transform="rotate(2 906 522)">
+      <path d="M906,450H180L110,522L180,594H906Z"/><path class="veta" d="M886,466H200M886,578H420"/>
+      <circle cx="888" cy="522" r="6"/>
+      <text class="t" x="206" y="514">Hay dos versiones del deck</text>
+      <text class="m" x="206" y="568">y no sabes cuál es la buena</text>
+    </g>
+    <g class="tabla" data-at="2" transform="rotate(-1.5 944 692)">
+      <path d="M944,620H1730L1800,692L1730,764H944Z"/><path class="veta" d="M964,636H1700M964,748H1480"/>
+      <circle cx="962" cy="692" r="6"/>
+      <text class="t" x="990" y="684">Lo mejor del ensayo</text>
+      <text class="m" x="990" y="738">no está escrito en ningún sitio</text>
+    </g>
+  </svg>
 </section>
 
 <section class="s" data-ov="cambio">

@@ -145,16 +145,16 @@ p,h1,h2,h3,ul,ol,pre{margin:0;padding:0}
 [data-ov="bucle"] li .caja{position:absolute;left:14px;top:50%;width:62px;height:62px;margin-top:-31px;border:5px solid var(--tinta);border-radius:4px}
 [data-ov="bucle"] li .caja svg{position:absolute;left:4px;top:-18px;width:66px;height:66px;fill:none;stroke:var(--verde);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
 [data-ov="bucle"] li .caja path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .4s ease .5s}
-.s[data-at="1"] .f1::before,.s[data-at="2"] .f1::before,.s[data-at="3"] .f1::before,
-.s[data-at="2"] .f2::before,.s[data-at="3"] .f2::before,.s[data-at="3"] .f3::before{clip-path:inset(0 0 0 0 round 12px)}
-.s[data-at="1"] .f1 b,.s[data-at="2"] .f1 b,.s[data-at="3"] .f1 b,
-.s[data-at="2"] .f2 b,.s[data-at="3"] .f2 b,.s[data-at="3"] .f3 b{color:var(--luz);font:400 54px/1.2 var(--mono)}
-.s[data-at="1"] .f1 span,.s[data-at="2"] .f1 span,.s[data-at="3"] .f1 span,
-.s[data-at="2"] .f2 span,.s[data-at="3"] .f2 span,.s[data-at="3"] .f3 span{color:var(--tenue);font:400 34px/1.4 var(--mono)}
-.s[data-at="1"] .f1 .caja,.s[data-at="2"] .f1 .caja,.s[data-at="3"] .f1 .caja,
-.s[data-at="2"] .f2 .caja,.s[data-at="3"] .f2 .caja,.s[data-at="3"] .f3 .caja{border-color:var(--borde)}
-.s[data-at="1"] .f1 .caja path,.s[data-at="2"] .f1 .caja path,.s[data-at="3"] .f1 .caja path,
-.s[data-at="2"] .f2 .caja path,.s[data-at="3"] .f2 .caja path,.s[data-at="3"] .f3 .caja path{stroke-dashoffset:0}
+.s[data-ov="bucle"][data-at="1"] .f1::before,.s[data-ov="bucle"][data-at="2"] .f1::before,.s[data-ov="bucle"][data-at="3"] .f1::before,
+.s[data-ov="bucle"][data-at="2"] .f2::before,.s[data-ov="bucle"][data-at="3"] .f2::before,.s[data-ov="bucle"][data-at="3"] .f3::before{clip-path:inset(0 0 0 0 round 12px)}
+.s[data-ov="bucle"][data-at="1"] .f1 b,.s[data-ov="bucle"][data-at="2"] .f1 b,.s[data-ov="bucle"][data-at="3"] .f1 b,
+.s[data-ov="bucle"][data-at="2"] .f2 b,.s[data-ov="bucle"][data-at="3"] .f2 b,.s[data-ov="bucle"][data-at="3"] .f3 b{color:var(--luz);font:400 54px/1.2 var(--mono)}
+.s[data-ov="bucle"][data-at="1"] .f1 span,.s[data-ov="bucle"][data-at="2"] .f1 span,.s[data-ov="bucle"][data-at="3"] .f1 span,
+.s[data-ov="bucle"][data-at="2"] .f2 span,.s[data-ov="bucle"][data-at="3"] .f2 span,.s[data-ov="bucle"][data-at="3"] .f3 span{color:var(--tenue);font:400 34px/1.4 var(--mono)}
+.s[data-ov="bucle"][data-at="1"] .f1 .caja,.s[data-ov="bucle"][data-at="2"] .f1 .caja,.s[data-ov="bucle"][data-at="3"] .f1 .caja,
+.s[data-ov="bucle"][data-at="2"] .f2 .caja,.s[data-ov="bucle"][data-at="3"] .f2 .caja,.s[data-ov="bucle"][data-at="3"] .f3 .caja{border-color:var(--borde)}
+.s[data-ov="bucle"][data-at="1"] .f1 .caja path,.s[data-ov="bucle"][data-at="2"] .f1 .caja path,.s[data-ov="bucle"][data-at="3"] .f1 .caja path,
+.s[data-ov="bucle"][data-at="2"] .f2 .caja path,.s[data-ov="bucle"][data-at="3"] .f2 .caja path,.s[data-ov="bucle"][data-at="3"] .f3 .caja path{stroke-dashoffset:0}
 [data-ov="bucle"] li[data-at]{transform:translateX(-30px)}
 [data-ov="bucle"] li[data-at].visto{transform:none}
 [data-ov="bucle"] .vuelta{position:absolute;left:1290px;top:238px;width:360px;height:640px}
@@ -200,6 +200,87 @@ p,h1,h2,h3,ul,ol,pre{margin:0;padding:0}
 [data-ov="cierre"] .term.otro .cuerpo .ln[data-at]{font-size:52px;margin-top:44px;color:var(--ambar)}
 [data-ov="cierre"] .tira{left:250px;top:800px;width:1420px;height:130px;display:flex;align-items:center;padding:0 48px;font-size:44px}
 [data-ov="cierre"] .gracias{position:absolute;left:104px;top:400px;font-size:226px;--r:-5deg}
+
+/* ---------- las imágenes que se cambian: la foto, fotocopiada (gris) en la hoja; a sangre, virada al azul de la mesa ---------- */
+.retrato,.foto{overflow:hidden}
+.retrato>svg,.retrato>img,.foto>svg,.foto>img{display:block;width:100%;height:100%;object-fit:cover}
+.retrato>img{filter:grayscale(1) contrast(1.15)}
+.foto>img{filter:grayscale(1) contrast(1.1) brightness(.85)}
+
+/* ---------- ponente: una ficha mecanografiada, rellena a boli, con la foto sujeta con un clip ---------- */
+[data-ov="ponente"] .papel{left:140px;top:110px;width:1640px;height:860px;--giro:-.6deg}
+[data-ov="ponente"] .retrato{position:absolute;left:150px;top:150px;width:470px;height:600px;background:#fbfbf7;
+  border:18px solid #fbfbf7;border-bottom-width:70px;box-shadow:0 14px 30px rgba(8,12,20,.3);transform:rotate(-3deg)}
+[data-ov="ponente"] .clip{position:absolute;left:330px;top:100px;width:70px;height:150px;fill:none;stroke:#8a93a3;stroke-width:9;stroke-linecap:round;transform:rotate(-3deg)}
+[data-ov="ponente"] .ficha{position:absolute;left:720px;top:170px;width:880px}
+[data-ov="ponente"] .ficha dt{font:700 34px/1 var(--maq);letter-spacing:.12em;color:var(--plomo)}
+[data-ov="ponente"] .ficha dd{margin:14px 0 54px;padding-bottom:12px;border-bottom:4px dotted var(--plomo);font-size:46px;line-height:1.25}
+[data-ov="ponente"] .ficha h2{font:700 132px/1 var(--boli-f);color:var(--boli);transform:rotate(-2deg);transform-origin:left}
+
+/* ---------- lista: la hoja dice el título; la terminal da los avisos de uno en uno ---------- */
+[data-ov="lista"] .papel{left:110px;top:96px;width:800px;height:880px;--giro:-1.4deg;padding:150px 0 0 120px}
+[data-ov="lista"] h2{width:620px;font:700 84px/1.14 var(--maq);letter-spacing:-.02em}
+[data-ov="lista"] .papel .mano{position:absolute;left:130px;top:690px;font-size:80px;transform:rotate(-5deg)}
+[data-ov="lista"] .term{left:880px;top:210px;width:950px;height:700px}
+[data-ov="lista"] .term .cuerpo{font-size:40px;padding:40px 48px}
+[data-ov="lista"] .aviso{margin-top:34px;color:var(--ambar)}
+[data-ov="lista"] .aviso .g{display:block;padding-left:1.4em;color:var(--tenue)}
+[data-ov="lista"] .fin{margin-top:40px}
+
+/* ---------- seccion: una hoja separadora de cartulina, con su pestaña: aquí se para ---------- */
+[data-ov="seccion"] .separador{position:absolute;left:180px;top:170px;width:1560px;height:800px;border-radius:4px;transform:rotate(.5deg);
+  color:var(--tinta);background:linear-gradient(105deg,#f2cf86,#e9bd68 60%,#ddb05c);box-shadow:0 34px 70px rgba(8,12,20,.5);padding:190px 0 0 150px}
+[data-ov="seccion"] .pestana{position:absolute;right:120px;top:-84px;height:86px;padding:16px 44px 0;border-radius:14px 14px 0 0;
+  background:#f2cf86;font:700 40px/1 var(--maq);letter-spacing:.1em;text-transform:uppercase;color:var(--tinta)}
+[data-ov="seccion"] h1{font:700 250px/1 var(--maq);letter-spacing:-.04em;position:relative;display:inline-block}
+[data-ov="seccion"] h1 .trazo{left:-20px;bottom:-60px;width:calc(100% + 60px);height:90px;stroke-width:9}
+[data-ov="seccion"] .separador p{margin-top:110px;font-size:52px;line-height:1.35}
+
+/* ---------- columnas: una sola hoja apaisada a dos columnas, cada una con su letra ---------- */
+[data-ov="columnas"] .papel{left:150px;top:220px;width:1620px;height:720px;--giro:.6deg;padding:70px 0 0 130px}
+[data-ov="columnas"] .dos{display:grid;grid-template-columns:700px 700px;gap:0 90px}
+[data-ov="columnas"] .dos>div+div{border-left:3px solid #c3c9d2;padding-left:60px;margin-left:-60px}
+[data-ov="columnas"] .dos .mano{display:block;font-size:72px;transform:rotate(-2deg);transform-origin:left}
+[data-ov="columnas"] .dos h3{font:700 54px/1 var(--maq);letter-spacing:.06em;margin:26px 0 30px;text-decoration:underline;text-underline-offset:10px;text-decoration-thickness:3px}
+[data-ov="columnas"] .dos li{list-style:none;font-size:38px;white-space:nowrap;line-height:1.25;padding:16px 0 16px 50px;position:relative}
+[data-ov="columnas"] .dos li::before{content:"–";position:absolute;left:0;color:var(--plomo)}
+
+/* ---------- pasos: la línea del clic pasa de la hoja a la pantalla; la nota a boli la explica ---------- */
+[data-ov="pasos"] .papel{left:110px;top:190px;width:1710px;height:790px;--giro:-.4deg;padding:100px 0 0 110px}
+[data-ov="pasos"] pre{font:400 44px/1.7 var(--maq);white-space:pre}
+[data-ov="pasos"] pre b{font-weight:700}
+[data-ov="pasos"] pre .c{color:var(--plomo)}
+[data-ov="pasos"] .l{display:block;width:max-content;position:relative;transition:opacity .4s ease}
+[data-ov="pasos"] .l>*{position:relative}
+[data-ov="pasos"] .l::before{content:"";position:absolute;inset:2px -24px;background:var(--pantalla);border-radius:10px;
+  clip-path:inset(0 100% 0 0 round 10px);transition:clip-path .6s cubic-bezier(.6,0,.2,1)}
+.s[data-ov="pasos"][data-at="1"] .l:not(.f1),.s[data-ov="pasos"][data-at="2"] .l:not(.f2){opacity:.3}
+.s[data-ov="pasos"][data-at="1"] .l.f1::before,.s[data-ov="pasos"][data-at="2"] .l.f2::before{clip-path:inset(0 0 0 0 round 10px)}
+.s[data-ov="pasos"][data-at="1"] .l.f1,.s[data-ov="pasos"][data-at="2"] .l.f2{color:var(--luz);font-family:var(--mono)}
+.s[data-ov="pasos"][data-at="1"] .l.f1 .c,.s[data-ov="pasos"][data-at="2"] .l.f2 .c{color:var(--tenue)}
+.s[data-ov="pasos"][data-at="1"] .l.f1 b,.s[data-ov="pasos"][data-at="2"] .l.f2 b{font-weight:400;color:var(--ambar)}
+[data-ov="pasos"] .glosa{position:absolute;left:1070px;width:560px;white-space:normal;font-size:58px;line-height:1.05}
+[data-ov="pasos"] .glosa .trazo{stroke-width:6}
+.s[data-ov="pasos"][data-at="2"] .g1{opacity:0}
+
+/* ---------- figura: la hoja, el sync y tres pantallas; al lado, una tira de papel con la nota ---------- */
+[data-ov="figura"] svg.esquema{position:absolute;left:110px;top:210px;width:1040px;height:760px;overflow:visible}
+[data-ov="figura"] .papel{left:1220px;top:300px;width:580px;height:560px;--giro:2deg;padding:70px 56px 0 90px}
+[data-ov="figura"] .papel .mano{display:block;font-size:80px;margin-bottom:34px;transform:rotate(-3deg);transform-origin:left}
+[data-ov="figura"] .papel p{font-size:42px;line-height:1.3}
+
+/* ---------- sangre: la sala a toda la slide; el rótulo, una tira de papel mecanografiada pegada encima ---------- */
+[data-ov="sangre"] .foto{position:absolute;inset:0;background:var(--pantalla)}
+[data-ov="sangre"] .foto::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(#2c4470,#1b2130);mix-blend-mode:color;opacity:.55}
+[data-ov="sangre"] .velo{position:absolute;inset:0;pointer-events:none;background:radial-gradient(1500px 800px at 50% 35%,transparent 40%,rgba(8,12,20,.55))}
+[data-ov="sangre"] .rotulo{left:130px;top:auto;bottom:110px;font:400 72px/1.2 var(--maq);color:var(--tinta);
+  padding:44px 70px 40px;border-radius:3px;transform:rotate(-1.2deg);
+  background:linear-gradient(105deg,#f4f5ef 0%,var(--papel) 55%,#e1e4db 100%);box-shadow:0 30px 60px rgba(4,7,12,.6)}
+[data-ov="sangre"] .rotulo b{font-weight:700}
+[data-ov="sangre"] .rotulo .mano{display:inline-block;margin-left:30px;font-size:110px;transform:rotate(-4deg);vertical-align:-10px}
+[data-ov="sangre"] .rotulo::before{content:"";position:absolute;left:50%;top:-26px;width:180px;height:52px;margin-left:-90px;transform:rotate(3deg);
+  background:rgba(236,238,230,.55);box-shadow:0 2px 6px rgba(0,0,0,.15)}
 
 /* el número de página, en la mesa */
 #hud{position:absolute;right:64px;bottom:30px;font:400 28px var(--maq);color:#aeb8c7}

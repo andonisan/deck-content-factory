@@ -122,23 +122,32 @@
 
   // El río: baja de la sierra al mar por el oeste.
   const rio = curva(rugosa([[1120, 800], [1010, 1120], [1120, 1420], [960, 1700], [1040, 1980], [960, 2200]], 50, 2, false), false);
+  // Lo que sigue se añadió después: va detrás de todo lo que tira del azar, para que lo de antes salga igual.
+  // La desembocadura: al llegar al Mar de las Notas el río se abre en tres brazos (la slide «figura»).
+  const delta = 'M1004,2086Q912,2118 850,2212M1004,2086Q1094,2150 1112,2262';
+  // El río de los Llanos: nace en una fuente bajo el lago y baja al golfo; parte los llanos en dos orillas.
+  const rio2 = curva(rugosa([[2930, 1190], [3010, 1400], [2960, 1650], [3040, 1900], [2990, 2150], [3030, 2470]], 40, 2, false), false);
+  const rios = `<path class="rio" d="${rio}"/><path class="rio" d="${delta}"/><path class="rio" d="${rio2}"/><circle class="fuente" cx="2930" cy="1190" r="16"/>`;
 
-  // ── La ruta: una parada por slide, y un tramo de puntos entre cada dos ─────────────────────
+  // ── La ruta: una parada por lugar, y un tramo de puntos hasta cada una ─────────────────────
+  // Cada tramo se anda al llegar a la slide que nombra. Quién habla, la sección y la figura no son
+  // paradas: son vistas de la carta (el margen, la carta entera, la cuenca del río).
   const tramos = [
-    [[1560, 2490], [1790, 2330], [1885, 2060], [1880, 1810], [1700, 1750]],                                  // pregunta → cambio
-    [[1700, 1750], [1850, 1520], [1845, 1180], [1810, 900], [1760, 640]],                      // cambio → cifra
-    [[1760, 640], [1960, 628], [2220, 632], [2480, 610]],                                      // cifra → bucle
-    [[2480, 610], [2260, 760], [2030, 950], [1975, 1250], [1970, 1700], [1985, 2060]],         // bucle → leyenda
-    [[1985, 2060], [2060, 2400], [2250, 2660], [2800, 2670], [3350, 2950]],                    // leyenda → mar (la frase)
-    [[3350, 2950], [3760, 2900], [4170, 2810]],                                                // mar → catalejo
-    [[4170, 2810], [3930, 2560], [3900, 2200], [4250, 1760], [4800, 1380], [5010, 1000], [4850, 560]], // catalejo → la X
+    ['lista', [[1560, 2490], [1690, 2440], [1790, 2330]]],                                              // pregunta → la encrucijada
+    ['cambio', [[1790, 2330], [1885, 2060], [1880, 1810], [1700, 1750]]],                               // encrucijada → cambio
+    ['cifra', [[1700, 1750], [1850, 1520], [1845, 1180], [1810, 900], [1760, 640]]],                    // cambio → cifra
+    ['bucle', [[1760, 640], [1960, 628], [2220, 632], [2480, 610]]],                                    // cifra → bucle
+    ['codigo', [[2480, 610], [2260, 760], [2030, 950], [1975, 1250], [1970, 1700], [1985, 2060]]],      // bucle → leyenda
+    ['pasos', [[1985, 2060], [2010, 2240], [2060, 2400]]],                                              // leyenda → la orilla
+    ['frase', [[2060, 2400], [2250, 2660], [2800, 2670], [3350, 2950]]],                                // orilla → mar (la frase)
+    ['vivo', [[3350, 2950], [3760, 2900], [4170, 2810]]],                                               // mar → catalejo
+    ['cierre', [[4170, 2810], [3930, 2560], [3900, 2200], [4250, 1760], [4800, 1380], [5010, 1000], [4850, 560]]], // catalejo → la X
   ];
-  let ruta = '';
-  tramos.forEach((t, i) => {
-    ruta += `<g class="tramo" data-desde="${i + 2}"><path d="${curva(t, false)}"/><circle cx="${t.at(-1)[0]}" cy="${t.at(-1)[1]}" r="${i === 6 ? 0 : 24}"/></g>`;
-  });
-  ruta = `<g class="tramo" data-desde="1"><circle cx="1560" cy="2490" r="24"/></g>` + ruta
-    + `<g class="tramo equis" data-desde="8"><path d="M4750,455l200,210M4955,460l-210,200"/></g>`;
+  let ruta = `<g class="tramo" data-hasta="pregunta"><circle cx="1560" cy="2490" r="24"/></g>`;
+  for (const [hasta, t] of tramos) {
+    ruta += `<g class="tramo" data-hasta="${hasta}"><path d="${curva(t, false)}"/><circle cx="${t.at(-1)[0]}" cy="${t.at(-1)[1]}" r="${hasta === 'cierre' ? 0 : 24}"/></g>`;
+  }
+  ruta += `<g class="tramo equis" data-hasta="cierre"><path d="M4750,455l200,210M4955,460l-210,200"/></g>`;
 
   // ── Marco, cuadrícula y rosa de los vientos: lo que la carta tiene desde el principio ─────
   let rejilla = '';
@@ -174,7 +183,7 @@
             <rect class="mar" x="${x}" y="${y}" width="${CW}" height="${CH}"/>
       <use href="#costa" class="bajo b1"/><use href="#islas" class="bajo b1"/><use href="#costa" class="bajo b2"/><use href="#islas" class="bajo b2"/>
       <use href="#tierra" class="suelo"/><use href="#islas" class="suelo"/>
-      <path class="rio" d="${rio}"/>
+      ${rios}
       <use href="#costa" class="tinta"/><use href="#islas" class="tinta"/>
       ${hojas[i]}</g>`;
   }
@@ -186,18 +195,23 @@
 
   // ── La cámara ──────────────────────────────────────────────────────────────────────────────
   // Por slide: dónde mira (x, y, escala) y qué hojas quedan cartografiadas al llegar.
-  const orden = ['portada', 'pregunta', 'cambio', 'cifra', 'bucle', 'codigo', 'frase', 'vivo', 'cierre'];
-  const vista = { portada: [0, 0, 1 / 3], pregunta: [0, 2160, 1], cambio: [0, 1080, 1], cifra: [0, 0, 1], bucle: [1920, 0, 1], codigo: [1920, 1080, 1], frase: [1920, 2690, 1], vivo: [3840, 2160, 1], cierre: [0, 0, 1 / 3] };
-  const llega = [[], [6], [3], [0], [1], [4], [7], [8], [5, 2]];
+  const orden = ['portada', 'ponente', 'pregunta', 'lista', 'cambio', 'cifra', 'seccion', 'bucle', 'columnas', 'codigo', 'pasos', 'figura', 'frase', 'sangre', 'vivo', 'cierre'];
+  const vista = {
+    portada: [0, 0, 1 / 3], ponente: [0, 2690, 1], pregunta: [0, 2160, 1], lista: [865, 1570, 1], cambio: [0, 1080, 1], cifra: [0, 0, 1],
+    seccion: [0, 0, 1 / 3], bucle: [1920, 0, 1], columnas: [2040, 1120, 1], codigo: [1920, 1080, 1], pasos: [1920, 1600, 1], figura: [0, 640, .55],
+    frase: [1920, 2690, 1], sangre: [3796, 2524, 2.5], vivo: [3840, 2160, 1], cierre: [0, 0, 1 / 3],
+  };
+  // Qué hojas quedan cartografiadas al llegar a cada slide.
+  const llega = { pregunta: [6], cambio: [3], cifra: [0], bucle: [1], columnas: [4], pasos: [7], sangre: [8], cierre: [5, 2] };
   const hojasEl = [...carta.querySelectorAll('[data-hoja]')], tramosEl = [...carta.querySelectorAll('.tramo')];
   let primera = true;
   addEventListener('paso', () => {
     const ov = document.body.dataset.ov, n = orden.indexOf(ov), [x, y, k] = vista[ov] || vista.portada;
     carta.style.transform = `scale(${k}) translate(${-x}px,${-y}px)`;
-    const hechas = new Set(llega.slice(0, n + 1).flat());
+    const hechas = new Set(orden.slice(0, n + 1).flatMap((o) => llega[o] || []));
     for (const h of hojasEl) h.classList.toggle('hecha', hechas.has(+h.dataset.hoja));
-    for (const t of tramosEl) t.classList.toggle('andado', n >= +t.dataset.desde);
-    document.body.classList.toggle('entera', k < 1);
+    for (const t of tramosEl) t.classList.toggle('andado', n >= orden.indexOf(t.dataset.hasta));
+    document.body.classList.toggle('entera', k < .5);
     if (primera) { primera = false; requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('listo'))); }
   });
 })();
