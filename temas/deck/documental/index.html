@@ -152,6 +152,86 @@ html,body{margin:0;height:100%;background:var(--banda);overflow:hidden}
 .s[data-ov="cierre"][data-at="1"] .creditos{transform:translateY(-170px)}
 .fin{position:absolute;left:0;right:0;top:440px;text-align:center;font:400 270px/1 var(--serif);margin:0}
 
+/* ---- las imágenes que se cambian: un <img> en el .retrato o en la .foto se encaja y se etalona
+   como el resto del montaje (algo de calidez, contraste y viñeteado), y el rótulo va sobre velo */
+.foto,.retrato{overflow:hidden}
+.foto>svg,.foto>img,.retrato>svg,.retrato>img{display:block;width:100%;height:100%;object-fit:cover}
+.foto>img,.retrato>img{filter:sepia(.22) saturate(.85) contrast(1.08) brightness(.88)}
+
+/* ---- ponente: la entrevista, con el nombre en el tercio inferior */
+.retrato{position:absolute;inset:0;background:#120f0d}
+.s[data-ov="ponente"] .rot i+i{color:var(--gris)}
+
+/* ---- lista: tres pruebas, cada una con su rótulo */
+.senales{position:absolute;left:80px;top:300px;width:980px;display:grid;gap:26px;z-index:5}
+.senales .rot{position:relative;left:auto;bottom:auto;display:flex;align-items:baseline;gap:26px}
+.senales .rot .n{font:400 28px var(--mono);color:var(--rotulo)}
+
+/* ---- seccion: fundido a negro. Sin bandas, sin claqueta, sin grano: una pausa en el montaje */
+.s[data-ov="seccion"]{background:var(--banda)}
+.s[data-ov="seccion"] .cartela{padding:0 200px}
+.s[data-ov="seccion"] .parte{font:500 34px var(--f);letter-spacing:.3em;text-transform:uppercase;color:var(--rotulo);margin:0 0 34px}
+.s[data-ov="seccion"] h1{font-size:260px}
+.s[data-ov="seccion"] p{font-size:40px}
+#escena:has(.s[data-ov="seccion"].on) #hud,#escena:has(.s[data-ov="seccion"].on) #grano{opacity:0}
+#hud,#grano{transition:opacity .6s ease}
+
+/* ---- columnas: la mesa de montaje. Una pista de sonido (lo que se dice) y una de imagen (lo que se ve) */
+.s[data-ov="columnas"] h2,.s[data-ov="pasos"] h2{position:absolute;left:80px;top:40px;font:400 76px/1 var(--serif);margin:0;z-index:4}
+.mesa{position:absolute;left:80px;right:80px;top:170px;bottom:40px}
+.regla{position:absolute;left:400px;right:0;top:0;height:44px;border-bottom:2px solid #3a3a40;
+  background:repeating-linear-gradient(90deg,#55545a 0 2px,transparent 2px 111px);background-size:100% 14px;background-repeat:repeat-x;background-position:bottom}
+.regla span{position:absolute;top:0;font:400 28px var(--mono);color:var(--gris)}
+.pista{position:absolute;left:0;right:0;height:250px;display:grid;grid-template-columns:380px 1fr;gap:20px}
+.pista.a1{top:70px}.pista.v1{top:345px}
+.pista .cab{background:#16161b;border-left:12px solid var(--rotulo);padding:24px 26px}
+.pista .cab span{display:block;font:400 28px var(--mono);color:var(--rotulo)}
+.pista .cab b{display:block;font:700 50px/1.1 var(--f);margin-top:10px}
+.pista .cab i{display:block;font:500 31px/1.25 var(--f);font-style:normal;color:#cfcbbd;margin-top:6px}
+.clips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.clip{position:relative;border-radius:8px;padding:22px 24px;display:flex;align-items:flex-end;font:500 34px/1.2 var(--f);overflow:hidden}
+.clip::before{content:"";position:absolute;left:0;right:0;top:20px;height:110px;opacity:.55}
+.clip span{position:relative}
+.a1 .clip{background:#1d3b34;color:#e9f4ee}
+.a1 .clip::before{background:repeating-linear-gradient(90deg,#6fbf9e 0 4px,transparent 4px 9px);
+  -webkit-mask:linear-gradient(transparent 0,#000 30%,#000 70%,transparent 100%),repeating-linear-gradient(90deg,#000 0 30%,rgba(0,0,0,.35) 30% 45%,#000 45% 80%,rgba(0,0,0,.5) 80% 100%);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.v1 .clip{background:#2a3352;color:#eef0f8}
+.v1 .clip::before{left:14px;right:14px;height:96px;opacity:.5;background:repeating-linear-gradient(90deg,#7d8fc4 0 120px,transparent 120px 132px)}
+.cabezal{position:absolute;left:870px;top:0;bottom:0;width:4px;background:var(--piloto);z-index:6}
+.cabezal::before{content:"";position:absolute;left:-14px;top:0;border:16px solid transparent;border-top:22px solid var(--piloto)}
+
+/* ---- pasos: la transcripción, subrayada línea a línea */
+.transcripcion{position:absolute;left:80px;top:150px;width:1080px;z-index:4;transform:rotate(-.6deg)}
+.transcripcion pre{margin:0;padding:40px 44px 40px 30px;font:400 34px/1.55 var(--mono);white-space:pre;font-variant-ligatures:none;
+  background:#e8dec4;color:#231c12;box-shadow:0 24px 60px rgba(0,0,0,.6);background-image:linear-gradient(90deg,rgba(120,90,40,.13),transparent 30%,rgba(120,90,40,.1))}
+.transcripcion .a{color:#8a3a12}.transcripcion .c{color:#6b604c}
+.transcripcion .ref{position:absolute;right:26px;top:18px;font:400 28px var(--mono);color:#8a3a12;border:3px solid #8a3a12;padding:2px 12px;transform:rotate(4deg);opacity:.8}
+pre .l{display:block;padding:0 14px;border-radius:4px;transition:opacity .4s ease,background .4s ease}
+pre .l .n{display:inline-block;width:76px;color:#8f846c}
+.s[data-at="1"] pre .l:not(.f1),.s[data-at="2"] pre .l:not(.f2){opacity:.25}
+.s[data-at="1"] pre .l.f1,.s[data-at="2"] pre .l.f2{background:rgba(240,180,41,.55)}
+.glosa{position:absolute;left:1240px;right:80px;top:250px;z-index:5}
+.glosa .rot{left:0;right:0;bottom:auto;top:0;padding:22px 34px 26px 28px}
+.glosa .rot b{font-size:54px;margin-bottom:10px}
+.glosa .rot i{font-size:36px;line-height:1.3}
+.s[data-at="2"] .glosa [data-at="1"]{opacity:0}
+
+/* ---- figura: el proyector. Del guion salen las notas de todos los decks, y la luz no vuelve */
+.s[data-ov="figura"] .dibujo text{font-family:var(--f);font-weight:700}
+.comentario{position:absolute;left:1360px;right:80px;top:150px;z-index:5}
+.comentario b{display:block;font:400 92px/1 var(--serif);margin-bottom:26px}
+.comentario span{display:block;font:500 38px/1.35 var(--f);color:#d8d4c6;padding-left:26px;border-left:12px solid var(--rotulo)}
+
+/* ---- sangre: la imagen rompe las bandas y ocupa todo el cuadro */
+.s[data-ov="sangre"] .foto{position:absolute;inset:0;background:#0b0c10}
+.s[data-ov="sangre"] .foto::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,0,4,.6) 100%),linear-gradient(rgba(3,3,4,.75),transparent 170px)}
+.s[data-ov="sangre"] .grano-foto{position:absolute;inset:0;width:100%;height:100%;opacity:.2;mix-blend-mode:overlay;pointer-events:none}
+.s[data-ov="sangre"] .rotulo{position:absolute;left:0;right:0;bottom:0;padding:300px 160px 80px;text-align:center;
+  background:linear-gradient(transparent,rgba(3,3,4,.88) 62%)}
+.s[data-ov="sangre"] .rotulo p{margin:0;font:400 116px/1.02 var(--serif);color:var(--cartela);text-shadow:0 2px 30px rgba(0,0,0,.7)}
+
 #notas{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:#0b0c10;color:var(--cartela);padding:20px 28px;font:500 19px/1.5 var(--f);display:none;border-top:4px solid var(--rotulo);z-index:40}
 #notas.on{display:block}
 #notas h4{margin:0 0 8px;font:400 15px var(--mono);color:var(--rotulo)}
@@ -169,10 +249,34 @@ html,body{margin:0;height:100%;background:var(--banda);overflow:hidden}
     <div class="cartela" style="background:#0b0c10">
       <h1>El guion manda</h1>
       <div class="raya"></div>
-      <p>Un documental en nueve planos</p>
+      <p>Un documental en dieciséis planos</p>
     </div>
   </div>
   <p class="sub"><span data-p="0">Una charla se escribe en un sitio y se enseña en otro.</span></p>
+</section>
+
+<section class="s" data-ov="ponente">
+  <div class="cuadro">
+    <div class="retrato"><svg viewBox="0 0 1920 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="pf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d1712"/><stop offset=".55" stop-color="#2a1f18"/><stop offset="1" stop-color="#0e0d10"/></linearGradient>
+      <radialGradient id="pl" cx=".33" cy=".36" r=".4"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="pk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5b3c"/><stop offset=".55" stop-color="#3a281e"/><stop offset="1" stop-color="#1a1310"/></linearGradient></defs>
+      <rect width="1920" height="800" fill="url(#pf)"/><rect width="1920" height="800" fill="url(#pl)"/>
+      <g fill="#3a2b20" opacity=".55"><rect x="60" y="80" width="360" height="16"/><rect x="60" y="250" width="360" height="16"/><rect x="60" y="420" width="360" height="16"/>
+        <rect x="80" y="110" width="34" height="140"/><rect x="124" y="126" width="26" height="124"/><rect x="160" y="104" width="40" height="146"/><rect x="250" y="140" width="30" height="110"/>
+        <rect x="90" y="290" width="40" height="130"/><rect x="140" y="300" width="30" height="120"/><rect x="300" y="280" width="44" height="140"/></g>
+      <g fill="#ffd596"><circle cx="1680" cy="170" r="46" opacity=".12"/><circle cx="1780" cy="300" r="30" opacity=".1"/><circle cx="1560" cy="110" r="22" opacity=".14"/><circle cx="1830" cy="520" r="60" opacity=".07"/></g>
+      <path d="M600 210h150l40 120H560z" fill="#e8b878"/><rect x="668" y="330" width="14" height="300" fill="#1a1410"/><path d="M600 630h150l-20 30H620z" fill="#1a1410"/>
+      <path d="M1040 800c10-190 90-300 250-320h40c160 20 240 130 250 320z" fill="url(#pk)"/>
+      <path d="M1250 400h80v90h-80z" fill="#3a281e"/>
+      <ellipse cx="1290" cy="300" rx="104" ry="126" fill="url(#pk)"/>
+      <path d="M1188 300a104 126 0 0 1 96-126" fill="none" stroke="#f0b429" stroke-width="6" opacity=".7"/>
+      <path d="M1046 760c20-150 90-250 230-276" fill="none" stroke="#f0b429" stroke-width="6" opacity=".5"/>
+    </svg></div>
+    <span class="sello">ENTREVISTA</span>
+    <div class="rot"><b>Tu nombre</b><i>A qué te dedicas, en una línea.</i><i>Y por qué te importa esto.</i></div>
+  </div>
+  <p class="sub"><span data-p="0">Quién habla.</span></p>
 </section>
 
 <section class="s" data-ov="pregunta">
@@ -199,6 +303,28 @@ html,body{margin:0;height:100%;background:var(--banda);overflow:hidden}
     </div>
   </div>
   <p class="sub"><span data-p="0">Pregunta a la sala.</span><span data-p="1">En tres sitios, y los tres dicen cosas distintas.</span></p>
+</section>
+
+<section class="s" data-ov="lista">
+  <div class="cuadro">
+    <svg class="plano" viewBox="0 0 1920 800" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="lf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0f18"/><stop offset="1" stop-color="#1a2034"/></linearGradient>
+      <linearGradient id="lc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdca0" stop-opacity=".5"/><stop offset="1" stop-color="#ffdca0" stop-opacity=".05"/></linearGradient></defs>
+      <rect width="1920" height="800" fill="url(#lf)"/>
+      <path d="M1460 0h120l220 600H1180z" fill="url(#lc)"/>
+      <rect x="1080" y="600" width="840" height="200" fill="#2a1f18"/><rect x="1080" y="600" width="840" height="8" fill="#4a3628"/>
+      <g transform="rotate(-7 1480 560)"><rect x="1340" y="440" width="260" height="170" fill="#efe9da"/></g>
+      <g transform="rotate(9 1330 600)" opacity=".85"><rect x="1240" y="520" width="200" height="130" fill="#d9d2c0"/><g fill="#7c7466"><rect x="1262" y="544" width="120" height="9"/><rect x="1262" y="566" width="150" height="7"/><rect x="1262" y="584" width="140" height="7"/></g><path d="M1256 560l170 50" stroke="#e8392e" stroke-width="6"/></g>
+      <g transform="rotate(4 1690 620)" opacity=".7"><rect x="1600" y="560" width="190" height="120" fill="#cfc8b4"/><rect x="1620" y="582" width="110" height="9" fill="#7c7466"/></g>
+    </svg>
+    <h2 class="pregunta-plano">Tres señales de que el texto se ha perdido</h2>
+    <div class="senales">
+      <div class="rot"><span class="n">01</span><div><b>La nota dice otra cosa que tú</b></div></div>
+      <div class="rot" data-at="1"><span class="n">02</span><div><b>Hay dos versiones del deck</b><i>y no sabes cuál es la buena</i></div></div>
+      <div class="rot" data-at="2"><span class="n">03</span><div><b>Lo mejor del ensayo</b><i>no está escrito en ningún sitio</i></div></div>
+    </div>
+  </div>
+  <p class="sub"><span data-p="0">La primera señal.</span><span data-p="1">La segunda.</span><span data-p="2">Y la tercera.</span></p>
 </section>
 
 <section class="s" data-ov="cambio">
@@ -254,6 +380,15 @@ html,body{margin:0;height:100%;background:var(--banda);overflow:hidden}
   <p class="sub"><span data-p="0">Una cifra.</span><span data-p="1">Uno.</span></p>
 </section>
 
+<section class="s" data-ov="seccion">
+  <div class="cartela">
+    <p class="parte">Segunda parte</p>
+    <h1>El bucle</h1>
+    <div class="raya"></div>
+    <p>Hasta aquí, el problema. Desde aquí, cómo se trabaja.</p>
+  </div>
+</section>
+
 <section class="s" data-ov="bucle">
   <div class="cuadro" style="background:linear-gradient(#3b2a1d,#241a13)">
     <h2>Un bucle de cuatro pasos</h2>
@@ -284,6 +419,25 @@ html,body{margin:0;height:100%;background:var(--banda);overflow:hidden}
   <p class="sub"><span data-p="0 1 2">Cuatro fotogramas, de uno en uno.</span><span data-p="3">Y se vuelve a empezar.</span></p>
 </section>
 
+<section class="s" data-ov="columnas">
+  <div class="cuadro" style="background:#0d0d11">
+    <h2>Qué va en cada sitio</h2>
+    <div class="mesa">
+      <div class="regla"><span style="left:0">00:00</span><span style="left:444px">00:12</span><span style="left:888px">00:24</span></div>
+      <div class="pista a1">
+        <div class="cab"><span>A1 · SONIDO</span><b>El guion</b><i>lo que se dice</i></div>
+        <div class="clips"><div class="clip"><span>El texto de cada slide</span></div><div class="clip"><span>Los clics</span></div><div class="clip"><span>Los minutos de cada parte</span></div></div>
+      </div>
+      <div class="pista v1" data-at="1">
+        <div class="cab"><span>V1 · IMAGEN</span><b>El deck</b><i>lo que se ve</i></div>
+        <div class="clips"><div class="clip"><span>El dibujo</span></div><div class="clip"><span>El orden de las slides</span></div><div class="clip"><span>Lo que aparece con cada clic</span></div></div>
+      </div>
+      <div class="cabezal"></div>
+    </div>
+  </div>
+  <p class="sub"><span data-p="0">Dos pistas en la misma mesa: el sonido…</span><span data-p="1">…y la imagen. Cada cosa en la suya.</span></p>
+</section>
+
 <section class="s" data-ov="codigo">
   <div class="cuadro" style="background:radial-gradient(ellipse at 30% 30%,#3a2c22,#15100c 75%)">
     <div class="archivo papel"><span class="ref">ARCHIVO</span>
@@ -307,6 +461,39 @@ Lo que dices en el segundo paso.</pre></div>
     </div>
   </div>
   <p class="sub"><span data-p="0">Un título, lo que se dice y una línea en negrita por cada clic.</span><span data-p="1">Una orden compara el guion con el dibujo.</span></p>
+</section>
+
+<section class="s" data-ov="pasos">
+  <div class="cuadro" style="background:radial-gradient(ellipse at 30% 40%,#3a2c22,#15100c 75%)">
+    <h2>Línea a línea</h2>
+    <div class="transcripcion"><span class="ref">TRANSCRIPCIÓN</span>
+<pre><span class="l f1"><span class="n">01</span><span class="a">### 2. Una idea</span> <span class="c">&lt;!-- ov=idea --&gt;</span></span><span class="l"><span class="n">02</span></span><span class="l"><span class="n">03</span>Lo que dices al entrar. [clic]</span><span class="l"><span class="n">04</span></span><span class="l f2"><span class="n">05</span><span class="a">**El remate**</span></span><span class="l"><span class="n">06</span></span><span class="l f2"><span class="n">07</span>Lo que dices en el segundo paso.</span></pre></div>
+    <div class="glosa">
+      <div class="rot" data-at="1"><b>El título</b><i>Lleva el nombre de la slide: une el guion con el dibujo.</i></div>
+      <div class="rot" data-at="2"><b>Los clics</b><i>Cada línea en negrita es un clic, y debajo va lo que se dice.</i></div>
+    </div>
+  </div>
+  <p class="sub"><span data-p="0">El mismo trozo de guion, ahora línea a línea.</span><span data-p="1">El título.</span><span data-p="2">Los clics.</span></p>
+</section>
+
+<section class="s" data-ov="figura">
+  <div class="cuadro" style="background:radial-gradient(ellipse at 40% 50%,#1c1a20,#08080b 80%)">
+    <svg class="dibujo" viewBox="0 0 1260 580" role="img" aria-label="Del guion salen, por el sync, las notas de tres decks" style="position:absolute;left:60px;top:40px;width:1260px;height:580px;z-index:4">
+      <defs><linearGradient id="haz" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd596" stop-opacity=".55"/><stop offset="1" stop-color="#ffd596" stop-opacity=".1"/></linearGradient></defs>
+      <g fill="url(#haz)"><path d="M640 305L900 30V170L640 325z"/><path d="M640 305L900 220V360L640 325z"/><path d="M640 305L900 410V550L640 325z"/></g>
+      <g transform="rotate(-3 140 300)"><rect x="40" y="170" width="200" height="260" fill="#efe9da"/><rect x="64" y="200" width="110" height="16" fill="#8a3a12"/><g fill="#7c7466"><rect x="64" y="240" width="150" height="9"/><rect x="64" y="262" width="130" height="9"/><rect x="64" y="284" width="150" height="9"/><rect x="64" y="330" width="90" height="12" fill="#8a3a12"/><rect x="64" y="360" width="140" height="9"/><rect x="64" y="382" width="110" height="9"/></g></g>
+      <path d="M262 315H372" fill="none" stroke="#f0b429" stroke-width="8" stroke-linecap="round" stroke-dasharray="4 18"/>
+      <g fill="none" stroke="#8a8780" stroke-width="8"><circle cx="440" cy="196" r="56"/><circle cx="560" cy="196" r="56"/><path d="M440 140v112M384 196h112M560 140v112M504 196h112" stroke-width="5"/></g>
+      <rect x="380" y="252" width="230" height="126" rx="14" fill="#2b2b31" stroke="#55545a" stroke-width="5"/><rect x="608" y="290" width="36" height="50" rx="6" fill="#55545a"/><circle cx="626" cy="315" r="12" fill="#ffe7b8"/>
+      <text x="140" y="490" text-anchor="middle" font-size="38" fill="#f3efe4">el guion</text>
+      <text x="495" y="430" text-anchor="middle" font-size="36" fill="#f0b429" style="font-family:Mono,monospace;font-weight:400">sync</text>
+      <g fill="#e9dfc6"><rect x="900" y="30" width="340" height="140"/><rect x="900" y="220" width="340" height="140"/><rect x="900" y="410" width="340" height="140"/></g>
+      <g font-size="38" fill="#231c12" text-anchor="middle"><text x="1070" y="113">un deck</text><text x="1070" y="303">otro deck</text><text x="1070" y="493">y otro</text></g>
+    </svg>
+    <div class="rot"><b>El camino del texto</b><i>Del guion salen las notas de todos los decks</i></div>
+    <div class="comentario" data-at="1"><b>Nunca al revés.</b><span>Lo que se cambia en un deck no vuelve al guion: se cambia en el guion.</span></div>
+  </div>
+  <p class="sub"><span data-p="0">La luz sale del guion y llega a cada deck.</span><span data-p="1">Y nunca vuelve.</span></p>
 </section>
 
 <section class="s" data-ov="frase">

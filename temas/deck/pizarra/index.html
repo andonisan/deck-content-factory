@@ -147,6 +147,63 @@ blockquote{margin:0;left:420px;top:190px;width:1260px;font-size:156px;font-weigh
 .gracias{left:800px;top:510px;font-size:280px;font-weight:700;line-height:1;color:var(--amarilla);transform:rotate(-4deg);white-space:nowrap}
 .preguntas{left:1340px;top:800px;font-size:60px}
 
+/* —— las imágenes que se cambian: la foto se pasa a tiza (gris, y la tiza clara sobre el verde) —— */
+.retrato,.foto{overflow:hidden}
+.retrato>svg,.retrato>img,.foto>svg,.foto>img{display:block;width:100%;height:100%;object-fit:cover}
+.retrato>img,.foto>img{filter:grayscale(1) contrast(1.25) brightness(1.05);mix-blend-mode:screen;opacity:.92}
+svg path.lleno{fill:var(--pizarra)}
+
+/* —— ponente: el retrato, dibujado en tiza dentro de un óvalo —— */
+.retrato{position:absolute;left:200px;top:190px;width:480px;height:500px;border-radius:50%;background:var(--pizarra)}
+.retrato svg path{fill:none;stroke:var(--tiza);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+[data-ov=ponente] h2{left:820px;top:230px;font-size:150px;white-space:nowrap}
+[data-ov=ponente] .que{left:830px;top:470px;width:960px;font-size:62px;line-height:1.15}
+[data-ov=ponente] .porque{left:830px;top:590px;width:960px;font-size:62px;line-height:1.15;color:var(--amarilla)}
+
+/* —— lista: tres avisos —— */
+[data-ov=lista] h2{left:150px;top:84px;font-size:80px;white-space:nowrap}
+.senal{left:310px;width:1450px;font-size:68px;font-weight:700;line-height:1.1}
+.senal span{display:block;font-size:50px;font-weight:400;margin-top:4px}
+
+/* —— seccion: la pizarra recién borrada, y solo el título —— */
+.pasada.fuerte{background:radial-gradient(closest-side,rgba(255,255,255,.12),rgba(255,255,255,.05) 60%,transparent)}
+[data-ov=seccion] .parte{left:330px;top:230px;font-size:64px;font-weight:700;color:var(--amarilla);transform:rotate(-4deg)}
+[data-ov=seccion] h1{left:320px;top:300px;font-size:290px;white-space:nowrap}
+[data-ov=seccion] .sub{left:332px;top:680px;width:1300px;font-size:58px;line-height:1.2}
+
+/* —— columnas: dos sitios, cada uno con su dibujo; ninguno tachado —— */
+[data-ov=columnas] h2{left:150px;top:84px;font-size:80px}
+.sitiocol{width:740px}
+.sitiocol b{display:block;font-size:84px;line-height:1;color:var(--amarilla)}
+.sitiocol i{display:block;font-style:normal;font-size:52px;margin-top:6px}
+.sitiocol ul{margin:70px 0 0;padding:0;list-style:none}
+.sitiocol li{font-size:56px;line-height:1.1;margin-bottom:34px;padding-left:56px;position:relative}
+.sitiocol li::before{content:"·";position:absolute;left:4px;top:-.18em;font-size:1.6em;font-weight:700;color:var(--amarilla)}
+
+/* —— pasos: la parte en limpio, y la tiza señala una línea cada vez —— */
+[data-ov=pasos] h2{left:150px;top:84px;font-size:80px}
+.limpio .l{display:block;transition:opacity .45s ease}
+.s[data-at="1"] .limpio .l:not(.f1),.s[data-at="2"] .limpio .l:not(.f2){opacity:.2}
+.glosa{left:1090px;top:250px;width:700px;font-size:56px;line-height:1.18}
+.glosa.g1{transition:clip-path .8s cubic-bezier(.45,.05,.35,1) var(--d,0s),opacity .4s ease}
+[data-ov=pasos][data-at="2"] .g1,[data-ov=pasos][data-at="2"] .solo1{opacity:0}
+.solo1{transition:opacity .4s ease}
+
+/* —— figura: el camino del texto, en esquema —— */
+[data-ov=figura] h2{left:150px;top:84px;font-size:80px}
+.rotfig{font-size:50px;text-align:center;width:300px;line-height:1}
+.nunca{left:1270px;top:300px;width:520px;font-size:56px;line-height:1.2}
+.nunca b{display:block;font-size:96px;line-height:1.05;margin-bottom:24px;color:var(--amarilla)}
+
+/* —— sangre: la sala, dibujada en tiza, ocupa toda la slide; el rótulo va en una franja de pizarra —— */
+[data-ov=sangre]{z-index:10}
+[data-ov=sangre] .foto{position:absolute;inset:0;background:var(--pizarra)}
+[data-ov=sangre] .foto::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(1400px 900px at 50% 40%,transparent 50%,rgba(0,0,0,.35))}
+[data-ov=sangre] .rotulo{position:absolute;left:0;right:0;bottom:0;padding:44px 150px 56px;
+  background:rgba(35,58,50,.9);border-top:14px solid var(--madera);box-shadow:0 -10px 24px rgba(0,0,0,.35)}
+[data-ov=sangre] .rotulo p{font-size:104px;font-weight:700;line-height:1.05;color:var(--tiza)}
+
 /* —— lo de fuera del tablero —— */
 #hud{position:absolute;right:60px;top:1004px;font:400 30px var(--mano);color:#46524e;display:flex;gap:30px}
 #hud b{font-weight:700;color:#2c3633}
@@ -191,10 +248,32 @@ blockquote{margin:0;left:420px;top:190px;width:1260px;font-size:156px;font-weigh
   </svg>
 </section>
 
-<section class="s" data-ov="pregunta">
+<section class="s" data-ov="ponente">
   <div class="resto">
     <p class="t" style="left:150px;top:190px;font-size:218px">El guion manda.</p>
     <svg class="d" viewBox="0 0 1920 1080"><path class="gordo" data-r="linea 160 438 1100 428"/><path data-r="caja 1490 650 260 150"/><path data-r="caja 1090 640 140 180"/></svg>
+  </div>
+  <!-- el retrato: un dibujo de tiza de muestra; un <img> en su lugar se pasa a tiza solo -->
+  <div class="retrato"><svg viewBox="0 0 480 500" aria-hidden="true">
+    <path d="M150 196C146 120 190 74 242 76C300 78 338 124 332 200C328 262 296 320 240 322C186 324 154 266 150 196Z"/>
+    <path d="M150 180C160 120 196 92 236 96C270 98 300 116 316 150M168 128C190 104 222 100 252 108M244 82C270 70 316 86 334 132"/>
+    <path d="M196 188Q208 182 220 188M262 188Q274 182 286 188M240 204Q236 234 230 246Q238 252 248 248M210 274Q240 294 272 272"/>
+    <path d="M214 316L210 360M268 316L272 360M40 500C52 420 120 376 210 362Q240 380 272 362C360 374 428 420 444 500"/>
+  </svg></div>
+  <h2 class="t">Tu nombre</h2>
+  <p class="t que">A qué te dedicas, en una línea.</p>
+  <p class="t porque">Y por qué te importa esto.</p>
+  <svg class="d" viewBox="0 0 1920 1080">
+    <path class="gordo" data-r="circulo 440 440 270 282"/>
+    <path class="am" data-r="linea 826 420 1500 412"/>
+  </svg>
+</section>
+
+<section class="s" data-ov="pregunta">
+  <div class="resto">
+    <p class="t" style="left:820px;top:230px;font-size:150px">Tu nombre</p>
+    <p class="t" style="left:830px;top:590px;font-size:62px">Y por qué te importa esto.</p>
+    <svg class="d" viewBox="0 0 1920 1080"><path class="gordo" data-r="circulo 440 440 270 282"/><path data-r="linea 826 420 1500 412"/></svg>
   </div>
   <h2 class="t">¿Dónde está el texto de tu última charla?</h2>
   <p class="t sitio" data-at="1" style="left:150px;top:560px;--d:.5s">las notas<br>del deck</p>

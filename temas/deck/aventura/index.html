@@ -58,17 +58,17 @@ body[data-ov="portada"] #hud{display:none}
 .rotulo p{margin-top:52px;font:400 54px/1.1 var(--tubo);color:var(--papel);max-width:980px}
 .tecla{position:absolute;left:88px;bottom:64px;font:400 48px/1 var(--tubo);color:var(--cian);animation:parpadea 1.4s steps(1) infinite}
 
-/* 2 · pregunta: la encrucijada */
+/* 3 · pregunta: la encrucijada */
 .salidas{position:absolute;inset:0;--c:var(--papel)}
 .salidas span{position:absolute;top:20px;width:400px;text-align:center;font:400 40px/1 var(--tubo);color:var(--noche);padding:6px 0 10px}
 .duda{font:700 76px/1 var(--titulo);color:var(--papel);margin:18px 0 6px}
 
-/* 3 · cambio: la misma sala antes y después */
+/* 5 · cambio: la misma sala antes y después */
 .s[data-ov="cambio"][data-at="2"] .antes{opacity:0}
 .s[data-ov="cambio"][data-at="2"] .nada{display:none}
 .s[data-ov="cambio"] .antes,.s[data-ov="cambio"] .despues{transition:opacity .01s linear .9s}
 
-/* 4 · cifra: el marcador */
+/* 6 · cifra: el marcador */
 .s[data-ov="cifra"]{--alto:540px}
 .marcador{position:absolute;inset:0;display:grid;place-items:center}
 .marcador div{grid-area:1/1;text-align:center;font:700 470px/.8 var(--titulo);margin-top:-40px}
@@ -79,12 +79,12 @@ body[data-ov="portada"] #hud{display:none}
 .marcador .antes small{color:#a9a2e0}
 .vista>svg.antorcha{position:absolute;bottom:0;width:144px;height:384px}
 
-/* 5 · bucle: cuatro órdenes seguidas */
+/* 8 · bucle: cuatro órdenes seguidas */
 .s[data-ov="bucle"]{--alto:400px}
 .s[data-ov="bucle"] .turno{display:grid;grid-template-columns:420px 1fr;margin-top:20px;font-size:54px}
 .s[data-ov="bucle"] .vista text{font:700 17px var(--titulo)}
 
-/* 6 · código: el manual del juego */
+/* 10 · código: el manual del juego */
 .s[data-ov="codigo"]{grid-template-rows:60px 1fr 84px}
 .doble{display:grid;grid-template-columns:900px 1fr;gap:56px;padding:40px 48px 32px}
 .manual{position:relative;background:var(--papel);color:var(--noche);padding:60px 48px 44px;
@@ -98,12 +98,12 @@ body[data-ov="portada"] #hud{display:none}
 .ok{color:var(--verde)}.mal{color:var(--magenta)}
 .r+.o{margin-top:22px}
 
-/* 7 · frase: lo que dice un personaje */
+/* 13 · frase: lo que dice un personaje */
 .s[data-ov="frase"]{--alto:640px}
 .bocadillo{position:absolute;left:680px;top:90px;width:1090px;--c:var(--papel);color:var(--noche);font:700 118px/1.02 var(--titulo);padding:40px 52px 56px}
 .bocadillo::before{content:"";position:absolute;left:-40px;top:96px;width:32px;height:32px;background:var(--papel);box-shadow:-32px 32px 0 var(--papel)}
 
-/* 8 · vivo: una ventana a otro mundo */
+/* 15 · vivo: una ventana a otro mundo */
 .s[data-ov="vivo"]{grid-template-rows:60px 1fr 84px}
 .s[data-ov="vivo"] .doble{grid-template-columns:1060px 1fr;gap:52px;padding:36px 48px 28px}
 .portal{position:relative;padding:44px 44px 0;background:
@@ -117,7 +117,7 @@ body[data-ov="portada"] #hud{display:none}
 .marco:not(.caido) .planb{display:none}
 .marco .estado{position:absolute;left:20px;bottom:12px;font:400 30px/1 var(--tubo);color:var(--magenta)}
 
-/* 9 · cierre: la pantalla de final */
+/* 16 · cierre: la pantalla de final */
 .s[data-ov="cierre"]{grid-template-rows:60px 1fr}
 .final{padding:44px 64px 0;position:relative}
 .final h2{margin:0;font:700 104px/1 var(--titulo);color:var(--ambar);text-shadow:7px 7px 0 var(--magenta)}
@@ -131,6 +131,79 @@ body[data-ov="portada"] #hud{display:none}
 .gracias{position:absolute;left:64px;right:64px;bottom:40px;display:flex;align-items:flex-end;justify-content:space-between}
 .gracias h1{margin:0;font:700 200px/.82 var(--titulo);color:var(--papel);text-shadow:10px 10px 0 var(--marco)}
 .gracias p{font:400 60px/1 var(--tubo);color:var(--ambar);padding-bottom:10px}
+
+/* las imágenes que se cambian: un <img> en el .retrato o en la .foto se ve a píxel y con las líneas del tubo */
+.foto,.retrato{position:relative;overflow:hidden}
+.foto>svg,.foto>img,.retrato>svg,.retrato>img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.foto>img,.retrato>img{filter:saturate(.85) contrast(1.08)}
+.foto::after,.retrato::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(15,12,41,.32) 0 4px,transparent 4px 8px)}
+
+/* 2 · ponente: la ficha del personaje */
+.s[data-ov="ponente"]{grid-template-rows:60px 1fr 84px}
+.ficha{display:grid;grid-template-columns:480px 1fr;gap:96px;align-items:center;padding:0 96px 0 84px}
+.retrato{width:480px;height:480px;box-shadow:0 0 0 8px var(--papel),0 0 0 16px var(--noche),0 0 0 24px var(--ambar)}
+.ficha small{display:block;font:400 44px/1 var(--tubo);color:var(--cian);letter-spacing:.08em}
+.ficha h2{margin:18px 0 48px;font:700 132px/1 var(--titulo);color:var(--ambar);text-shadow:8px 8px 0 var(--magenta)}
+.ficha dl{margin:0;display:grid;grid-template-columns:230px 1fr;row-gap:30px;font:400 54px/1.05 var(--tubo)}
+.ficha dt{color:#a9a2e0}.ficha dd{margin:0;color:var(--papel)}
+.vida{display:flex;gap:8px;align-items:center}
+.vida i{width:44px;height:36px;background:var(--magenta)}.vida i.no{background:none;outline:4px solid #6a5fd0;outline-offset:-4px}
+
+/* 4 · lista: tres pistas en la misma sala */
+.s[data-ov="lista"]{--alto:344px}
+.s[data-ov="lista"] .duda{margin:6px 0 10px}
+.s[data-ov="lista"] .turno{display:grid;grid-template-columns:500px 1fr;margin-top:18px;font-size:52px}
+
+/* 7 · sección: la pantalla de cambio de nivel, sin barra ni inventario */
+.s[data-ov="seccion"]{display:block}
+.s[data-ov="seccion"]>svg{position:absolute;inset:0;width:100%;height:100%}
+.nivel{position:absolute;left:88px;top:180px;max-width:1000px}
+.nivel small{display:block;font:400 56px/1 var(--tubo);color:var(--cian);letter-spacing:.14em}
+.nivel h1{margin:30px 0 56px;font:700 200px/.9 var(--titulo);color:var(--ambar);text-shadow:10px 10px 0 var(--magenta)}
+.nivel p{font:400 56px/1.1 var(--tubo);color:var(--papel)}
+.s[data-ov="seccion"] .tecla{animation:none;color:#a9a2e0}
+.s[data-ov="seccion"] .tecla .cur{background:#a9a2e0}
+body[data-ov="seccion"] #hud,body[data-ov="sangre"] #hud{display:none}
+
+/* 9 · columnas: el inventario, dos bolsas con lo suyo; ninguna vale menos */
+.s[data-ov="columnas"]{grid-template-rows:60px 1fr 84px}
+.inventario{padding:30px 48px 36px;display:grid;grid-template-rows:auto 1fr}
+.inventario .duda{margin:0 0 30px}
+.bolsas{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.bolsa{border:4px solid var(--papel);background:#16123a;padding:0 0 28px}
+.bolsa header{display:flex;align-items:center;gap:30px;padding:22px 36px;background:#241d5e;border-bottom:4px solid var(--papel)}
+.bolsa header svg{width:112px;height:112px;flex:none}
+.bolsa header svg.ancho{width:160px;height:77px}
+.bolsa h3{margin:0;font:700 64px/1 var(--titulo);color:var(--papel)}
+.bolsa header span{display:block;font:400 46px/1 var(--tubo);color:var(--cian);margin-top:8px}
+.bolsa ul{list-style:none;margin:0;padding:24px 36px 0}
+.bolsa li{display:flex;align-items:center;gap:26px;font:400 52px/1.5 var(--tubo)}
+.bolsa li::before{content:"";flex:none;width:20px;height:20px;background:var(--ambar);box-shadow:4px 4px 0 var(--magenta)}
+
+/* 11 · pasos: el manual, leído línea a línea */
+.s[data-ov="pasos"]{grid-template-rows:60px 1fr 84px}
+.s[data-ov="pasos"] .doble{grid-template-columns:1000px 1fr}
+.manual pre.pasos .l{display:block;padding:0 16px;margin:0 -16px;transition:opacity .2s steps(2),background .2s steps(2)}
+.s[data-at="1"] pre.pasos .l:not(.f1),.s[data-at="2"] pre.pasos .l:not(.f2){opacity:.25}
+.s[data-at="1"] pre.pasos .l.f1,.s[data-at="2"] pre.pasos .l.f2{background:var(--ambar);box-shadow:-10px 0 0 var(--magenta)}
+.glosas{position:relative}
+.glosas .turno{position:absolute;left:0;right:0;top:0}
+.s[data-ov="pasos"][data-at="2"] .glosas>[data-at="1"]{opacity:0}
+
+/* 12 · figura: el mapa del camino del texto */
+.s[data-ov="figura"]{grid-template-rows:60px 1fr 84px}
+.s[data-ov="figura"] .doble{grid-template-columns:1060px 1fr;gap:52px;padding:32px 48px 28px}
+.mapa{width:1060px;height:100%;border:4px solid var(--papel)}
+.mapa text{font-family:var(--titulo);font-weight:700}
+
+/* 14 · sangre: la sala, a toda pantalla, con su caja de diálogo */
+.s[data-ov="sangre"]{display:block}
+.s[data-ov="sangre"] .foto{position:absolute;inset:0}
+.lugar{position:absolute;left:0;top:0;background:var(--papel);color:var(--noche);font:700 38px/60px var(--titulo);padding:0 28px;letter-spacing:.04em}
+.s[data-ov="sangre"] .rotulo{left:64px;right:64px;top:auto;bottom:56px;background:var(--noche);border:8px solid var(--papel);box-shadow:0 0 0 8px var(--noche);padding:40px 56px 44px}
+.s[data-ov="sangre"] .rotulo p{margin:0;font:700 96px/1.05 var(--titulo);color:var(--papel)}
+.s[data-ov="sangre"] .rotulo p b{color:var(--ambar);font-weight:700}
+.s[data-ov="sangre"] .rotulo .cur{position:absolute;right:40px;bottom:36px}
 
 #notas{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:#07061a;color:var(--papel);padding:20px 28px;font:400 19px/1.5 var(--mono);display:none;border-top:4px solid var(--ambar);z-index:40}
 #notas.on{display:block}
