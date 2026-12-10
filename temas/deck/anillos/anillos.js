@@ -17,6 +17,15 @@
     mundo.setAttribute('viewBox', [c.x - c.w / 2, c.y - h / 2, c.w, h].map((n) => n.toFixed(2)).join(' '));
   };
 
+  // Al abrir el deck (o recargar) en un paso cualquiera no hay vuelo que esperar: ese primer encuadre sale
+  // ya dibujado, sin la coreografía de anillos que se trazan y textos que llegan después de la cámara.
+  const escena = document.getElementById('escena');
+  const deGolpe = () => {
+    escena.classList.add('de-golpe');
+    void escena.offsetWidth;
+    requestAnimationFrame(() => requestAnimationFrame(() => escena.classList.remove('de-golpe')));
+  };
+
   let ahora = null;
   let vuelo = 0;
   function volar(hasta) {
@@ -44,6 +53,7 @@
     const at = +s.dataset.at || 0;
     mundo.dataset.ov = s.dataset.ov;
     mundo.dataset.at = at;
+    if (!ahora) deGolpe();
     volar(encuadre(s, at));
   });
 })();

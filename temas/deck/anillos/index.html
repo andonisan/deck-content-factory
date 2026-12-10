@@ -247,6 +247,9 @@ body:is([data-ov="cambio"],[data-ov="columnas"],[data-ov="codigo"],[data-ov="pas
 #notas h4{margin:0 0 8px;font:400 16px var(--mono);color:var(--rosa)}
 #notas p{font-size:20px;line-height:1.5;color:var(--hueso);margin:0 0 8px}
 
+/* el primer encuadre, al abrir: todo en su sitio sin transiciones (lo pone anillos.js un momento) */
+#escena.de-golpe *,#escena.de-golpe *::before,#escena.de-golpe *::after{transition:none!important}
+
 @media (prefers-reduced-motion:reduce){
   .orbita{animation:none}
   .banda,.lleno,.nombre,.w,.disco,.disco-txt,.s,.s [data-at],.llevar,.surco,.orbita,.w-pasos .l,.w-pasos .l tspan{transition:none!important}
