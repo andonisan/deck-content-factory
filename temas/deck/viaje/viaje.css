@@ -155,6 +155,87 @@ blockquote{position:absolute;left:110px;top:150px;margin:0;font-size:128px;line-
 .s[data-ov="cierre"] h1.visto{transform:none}
 .s[data-ov="cierre"] .orden{top:820px}
 
+/* ---------- las imágenes que se cambian: un <img> en lugar del dibujo se encaja y se tiñe de circuito ---------- */
+.foto,.retrato{position:relative;overflow:hidden}
+.foto>svg,.foto>img,.retrato>svg,.retrato>img{display:block;width:100%;height:100%;object-fit:cover}
+.foto>img,.retrato>img{filter:grayscale(1) contrast(1.15) brightness(.8)}
+.foto::after,.retrato::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,var(--corriente),var(--violeta));mix-blend-mode:color;opacity:.7}
+.foto::before,.retrato::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(6,9,19,.28) 0 2px,transparent 2px 6px)}
+
+/* ---------- ponente: el retrato es un chip con sus patas, cableado a lo que se dice de él ---------- */
+.chip{position:absolute;left:110px;top:290px;width:460px;height:460px}
+.chip::before,.chip::after{content:"";position:absolute;left:40px;right:40px;height:26px;background:repeating-linear-gradient(90deg,var(--via) 0 14px,transparent 14px 54px)}
+.chip::before{top:-30px}.chip::after{bottom:-30px}
+.retrato{width:460px;height:460px;border:2px solid var(--corriente);border-radius:22px;background:var(--caja);box-shadow:0 0 0 1px color-mix(in srgb,var(--corriente) 25%,transparent),0 0 56px color-mix(in srgb,var(--corriente) 30%,transparent)}
+.via{position:absolute;left:681px;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--noche);border:3px solid var(--via)}
+.s[data-ov="ponente"] h2{left:730px;top:322px;font-size:124px}
+.s[data-ov="ponente"] .texto{left:734px;font-size:48px}
+.s[data-ov="ponente"] .texto.uno{top:508px;color:var(--tinta)}
+.s[data-ov="ponente"] .texto.dos{top:600px}
+
+/* ---------- lista: un bus que baja y tres alarmas que se encienden en él ---------- */
+.s[data-ov="lista"] .nodo{left:260px;width:1550px;min-height:140px;display:flex;align-items:center;gap:34px;padding:22px 36px}
+.s[data-ov="lista"] .nodo i{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:2px solid var(--brasa);font:400 32px var(--mono);font-style:normal;color:var(--brasa)}
+.s[data-ov="lista"] .nodo b{font-size:52px}
+.s[data-ov="lista"] .nodo small{font-size:32px}
+
+/* ---------- sección: la pausa. Se apaga el circuito y el pulso se para en la estación nueva ---------- */
+body[data-ov="seccion"] .pistas{opacity:.25;transition:opacity .6s}
+.pistas{transition:opacity .6s}
+.s[data-ov="seccion"] .letrero{top:262px;font-size:34px;color:var(--corriente);letter-spacing:.12em;text-transform:uppercase}
+.s[data-ov="seccion"] h1{top:320px;font-size:250px}
+.s[data-ov="seccion"] .texto{top:610px;font-size:50px}
+.estacion{position:absolute;top:880px;width:0;height:0}
+.estacion::before{content:"";position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;background:var(--noche);border:3px solid var(--tenue)}
+.estacion span{position:absolute;top:40px;left:0;transform:translateX(-50%);font:400 32px var(--mono);color:var(--gris);white-space:nowrap}
+.estacion.hecha::before{border-color:var(--corriente);background:var(--corriente)}
+.estacion.aqui::before{left:-26px;top:-26px;width:52px;height:52px;border-color:var(--corriente);box-shadow:0 0 36px var(--corriente)}
+.estacion.aqui::after{content:"";position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:3px solid var(--corriente);animation:latido 1.8s ease-out infinite}
+.estacion.aqui span{color:var(--tinta);top:48px}
+@keyframes latido{to{transform:scale(2.4);opacity:0}}
+
+/* ---------- columnas: dos chips iguales, cada uno con sus tres patas ---------- */
+.s[data-ov="columnas"] .nodo{top:290px;width:820px;height:620px;padding:44px 52px}
+.s[data-ov="columnas"] .nodo.ambar{left:110px}
+.s[data-ov="columnas"] .nodo.corriente{left:990px}
+.s[data-ov="columnas"] .nodo b{font-size:64px}
+.s[data-ov="columnas"] .nodo small{font-size:32px;color:var(--c)}
+.pines{list-style:none;margin:56px 0 0;padding:0 0 0 64px;position:relative}
+.pines::before{content:"";position:absolute;left:14px;top:30px;bottom:30px;width:3px;background:var(--c)}
+.pines li{position:relative;font-size:42px;line-height:1.25;padding:20px 0}
+.pines li::before{content:"";position:absolute;left:-60px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--noche);border:3px solid var(--c);box-shadow:0 0 14px var(--c)}
+.pines li::after{content:"";position:absolute;left:-36px;top:50%;width:22px;height:3px;background:var(--c)}
+
+/* ---------- pasos: el pulso se para en las líneas de cada clic, y la glosa cuelga de ellas ---------- */
+pre.pasos .l{display:block;margin:0 -36px;padding:0 36px;border-left:6px solid transparent;transition:opacity .4s ease,background .4s ease,border-color .4s ease}
+.s[data-at="1"] pre.pasos .l:not(.f1),.s[data-at="2"] pre.pasos .l:not(.f2){opacity:.28}
+.s[data-at="1"] pre.pasos .l.f1,.s[data-at="2"] pre.pasos .l.f2{background:color-mix(in srgb,var(--corriente) 18%,transparent);border-left-color:var(--corriente)}
+.s[data-ov="pasos"] .glosa{left:1150px;width:660px}
+.s[data-ov="pasos"] .glosa span{display:block;margin-top:12px;font-size:36px;line-height:1.3;color:var(--gris)}
+.s[data-ov="pasos"][data-at="2"] .g1{opacity:0}
+
+/* ---------- figura: el mismo trazo de cable y nodo, dibujado en SVG ---------- */
+.figura{position:absolute;inset:0;margin:0}
+.figura svg{position:absolute;left:90px;top:280px;width:1120px;height:680px;overflow:visible}
+.caja-svg rect{fill:var(--caja);stroke:var(--corriente);stroke-width:3;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--corriente) 45%,transparent))}
+.caja-svg.menta rect{stroke:var(--menta);filter:drop-shadow(0 0 18px color-mix(in srgb,var(--menta) 35%,transparent))}
+.rotulos text{font:400 34px var(--mono);fill:var(--tinta);text-anchor:middle}
+.rotulos .fuerte{font:900 44px var(--f)}
+.pastilla{fill:var(--noche);stroke:var(--corriente);stroke-width:2}
+.sync{font:400 30px var(--mono);fill:var(--corriente);text-anchor:middle}
+.figura .nota{font:400 30px var(--mono);fill:var(--menta);text-anchor:middle}
+.vuelta-no path{fill:none;stroke:var(--brasa);stroke-width:3;stroke-dasharray:8 14}
+.vuelta-no circle{fill:var(--noche);stroke:var(--brasa);stroke-width:3;filter:drop-shadow(0 0 14px var(--brasa))}
+.vuelta-no path.x{stroke-dasharray:none;stroke-width:4;stroke-linecap:round}
+.figura figcaption{position:absolute;left:1300px;top:400px;width:520px;font-size:44px;line-height:1.3;color:var(--gris)}
+.figura figcaption b{display:block;margin-bottom:20px;font-size:68px;line-height:1.05;color:var(--brasa)}
+
+/* ---------- sangre: la sala a toda la slide, y el rótulo en un nodo encendido sobre un velo ---------- */
+.s[data-ov="sangre"] .foto{position:absolute;inset:0}
+.s[data-ov="sangre"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(transparent,rgba(6,9,19,.88) 70%);pointer-events:none}
+.s[data-ov="sangre"] .rotulo{position:absolute;left:110px;bottom:110px;z-index:2;padding:34px 52px 40px;border:2px solid var(--corriente);border-radius:22px;background:rgba(6,9,19,.82);box-shadow:0 0 0 1px color-mix(in srgb,var(--corriente) 25%,transparent),0 0 56px color-mix(in srgb,var(--corriente) 30%,transparent)}
+.s[data-ov="sangre"] .rotulo p{margin:0;font-size:92px;line-height:1.05;font-weight:900;letter-spacing:-.02em;color:var(--tinta)}
+
 /* ---------- los dos cursores ---------- */
 .cur{position:absolute;left:0;top:0;z-index:6;pointer-events:none;translate:var(--x,1500px) var(--y,300px);transition:translate 1.3s var(--suave)}
 .cur>div{display:flex;align-items:flex-start;animation:flota 5s ease-in-out infinite}
