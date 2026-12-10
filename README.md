@@ -6,6 +6,7 @@ El factor común de las charlas: el guion que manda, el deck que lo enseña y un
 | --- | --- |
 | `review/` | El review: `server.mjs` sirve el deck de una charla y le inyecta `client.js`, el panel. |
 | `lib/steps.mjs` | Lee los pasos de cualquier deck (su `const STEPS`). |
+| `lib/ordenes.mjs` | Lanza las órdenes que una charla declara, igual en Windows, macOS y Linux. |
 | `bin/factory.mjs` | La orden `factory`. |
 | `template/` | Una charla nueva: guion, deck con `motor.js`, el sync y `talk.json`. |
 | `temas/` | La misma charla de muestra dibujada de muchas maneras (cómic, museo, metro, plano…), con una galería para compararlas. `temas/README.md` dice cómo se añade una. |
@@ -77,6 +78,26 @@ node bin/factory.mjs new ../mi-charla --name "Mi charla" --tema metro
 
 La charla nueva lleva el deck del tema, sus fuentes y la charla de muestra entera, guion incluido, así que `check` pasa desde el primer momento. Las nueve slides de muestra son el patrón de cada tipo: para una slide tuya, copia la `<section>` del tipo que más se le parezca, cámbiale el `data-ov` y el contenido, y escribe su texto en el guion. Un tema da el aspecto y un ejemplo de cada tipo de slide; el dibujo de cada slide de tu charla sigue siendo trabajo de diseño, sobre todo en los temas que son un solo dibujo (metro, mapa, anillos, lazo).
 
+## Una terminal en la slide
+
+Una charla declara en `talk.json` las órdenes que se pueden lanzar desde el deck, y una slide las enseña con `terminal.html?orden=<nombre>` dentro de su `.marco`:
+
+```json
+"ordenes": {
+  "version": "node --version",
+  "tests": { "default": "npm test", "win32": "npm.cmd test", "cwd": "../app", "max": 60 }
+}
+```
+
+```html
+<div class="marco" data-at="1" data-src="terminal.html?orden=tests&amp;fondo=0b1410&amp;tinta=d7ffe0&amp;acento=39ff88"></div>
+```
+
+- **Vale en Windows, macOS y Linux.** La orden corre en la shell de cada sistema (`cmd` o `sh`), sin dependencias que compilar. Si el texto cambia de un sistema a otro, se da uno por sistema (`win32`, `darwin`, `linux`) y `default` para el resto. El CI lo prueba en los tres.
+- **Solo corre lo declarado.** La página manda el nombre; el texto lo pone `talk.json`. Lo que no está ahí no corre.
+- **Lleva su plan B.** Cada vez que una orden sale bien, lo que escribió se guarda en `deck/grabaciones/<nombre>.json`. Con el deck abierto sin `factory review`, la slide reproduce esa grabación y lo dice.
+- **No es una terminal de verdad.** Pinta colores y da el código de salida, pero no hay teclado: sirve para lo que escribe y termina (un test, un check, un build), no para lo que pregunta o pinta la pantalla entera. `max` son los segundos que puede durar (120 si no se dice); al pasar de slide o cerrar el servidor, la orden se para.
+
 ## El bucle
 
 1. **El texto** se escribe en `guion-slides.md`: capítulos con sus minutos, una slide por título con su `ov` y una línea en negrita por cada clic.
@@ -127,7 +148,7 @@ Todo es opcional; esos son los valores por defecto.
 
 ## Seguridad
 
-El servidor solo escucha en `127.0.0.1` y solo acepta escrituras que vengan de la propia página: el origen se comprueba contra el puerto que de verdad ocupa, aunque no sea el preferido. Sirve la carpeta del deck y nada más.
+El servidor solo escucha en `127.0.0.1` y solo acepta escrituras que vengan de la propia página: el origen se comprueba contra el puerto que de verdad ocupa, aunque no sea el preferido. Sirve la carpeta del deck y nada más. No atiende peticiones que lleguen con otro nombre de máquina que `127.0.0.1` o `localhost`. De órdenes, lanza solo las que la charla declara en `talk.json` y solo cuando lo pide la propia página: quien puede editar ese fichero ya puede ejecutar en la máquina, así que no abre nada nuevo.
 
 ## Licencia
 

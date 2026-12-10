@@ -66,7 +66,7 @@ function vestir(charla, tema) {
   for (const { name: fichero } of ficheros) {
     if (!TEXTO.test(fichero)) { copyFileSync(join(carpeta, fichero), join(deck, fichero)); continue; }
     let texto = readFileSync(join(carpeta, fichero), 'utf8');
-    if (tema !== 'base') texto = texto.replaceAll('../assets/', 'assets/').replaceAll('../motor.js', 'motor.js').replaceAll('../vivo.html', 'vivo.html');
+    if (tema !== 'base') texto = texto.replaceAll('../assets/', 'assets/').replaceAll('../motor.js', 'motor.js').replaceAll('../vivo.html', 'vivo.html').replaceAll('../terminal.html', 'terminal.html');
     for (const [, fuente] of texto.matchAll(/assets\/([\w.-]+\.woff2)/g)) fuentes.add(fuente);
     writeFileSync(join(deck, fichero), texto);
   }
@@ -76,6 +76,7 @@ function vestir(charla, tema) {
   for (const fuente of fuentes) copyFileSync(join(origen, 'assets', fuente), join(deck, 'assets', fuente));
   copyFileSync(join(origen, 'assets', 'FUENTES.md'), join(deck, 'assets', 'FUENTES.md'));
   copyFileSync(join(origen, 'vivo.html'), join(deck, 'vivo.html'));
+  copyFileSync(join(origen, 'terminal.html'), join(deck, 'terminal.html'));
   copyFileSync(join(origen, 'motor.js'), join(deck, 'motor.js'));
   copyFileSync(join(HOME, 'temas', 'guion-slides.md'), join(charla, 'guion-slides.md'));
 }
@@ -112,7 +113,7 @@ switch (cmd) {
     cpSync(join(HOME, 'template'), talk, { recursive: true });
     const name = rest.includes('--name') ? rest[rest.indexOf('--name') + 1] : basename(talk);
     if (tema) vestir(talk, tema);
-    writeFileSync(join(talk, 'talk.json'), JSON.stringify({ name, hashBase: 1, jump: 'hash', ...(tema ? { tema } : {}) }, null, 2) + '\n');
+    writeFileSync(join(talk, 'talk.json'), JSON.stringify({ name, hashBase: 1, jump: 'hash', ...(tema ? { tema } : {}), ordenes: { version: 'node --version' } }, null, 2) + '\n');
     console.log(tema
       ? `✓ ${name} en ${talk}, con el tema «${tema}».\n  Trae la charla de muestra: nueve slides, una de cada tipo, para copiar la que haga falta.\n  Cambia el guion en guion-slides.md y las slides en deck/index.html, y luego:\n  factory sync ${target}\n  factory review ${target}`
       : `✓ ${name} en ${talk}.\n  Escribe el guion en guion-slides.md, el diseño en deck/index.html y luego:\n  factory sync ${target}\n  factory review ${target}`);

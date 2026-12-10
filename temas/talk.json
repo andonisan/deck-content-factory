@@ -2,5 +2,8 @@
   "name": "Temas",
   "hashBase": 1,
   "jump": "hash",
-  "reviewPort": 2041
+  "reviewPort": 2041,
+  "ordenes": {
+    "version": "node --version"
+  }
 }

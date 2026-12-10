@@ -51,5 +51,6 @@ Lo que un tema no da: el dibujo de cada slide de tu charla. En los temas hechos 
 - **Sin red.** Las fuentes son ficheros `woff2` con licencia abierta en `deck/assets/`, no enlaces. Ni imágenes de fuera, ni CDN.
 - **Nada privado ni de un evento.** Los temas son públicos: ni nombres de charlas, de personas o de empresas, ni fechas, ni marcas.
 - **El texto de quien habla no va en el deck.** Va en el guion; el `sync` lo lleva a las notas.
+- **Una terminal en la slide** es el mismo `.marco` con `data-src="../terminal.html?orden=<nombre>"`: lanza una orden de `talk.json` y vale en Windows, macOS y Linux (README de la factory, «Una terminal en la slide»). La charla de muestra declara `version`.
 - **La slide `vivo` lleva un `.marco` con `data-src`** a `../vivo.html` (acepta `?fondo=&tinta=&acento=` en hexadecimal, sin almohadilla) y un `.planb` dentro, que se ve si lo de dentro no responde.
 - **Un tema, una idea.** Lo que lo distingue tiene que verse en la portada y sostenerse en las nueve slides.

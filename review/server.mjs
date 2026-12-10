@@ -18,6 +18,8 @@
 // - PUT  /_factory/notes       las reemplaza; solo desde la propia página
 // - GET  /_factory/status      si alguien espera una ronda y cuándo se envió la última
 // - POST /_factory/send        cierra la ronda (solo con --wait)
+// - GET  /_factory/ordenes     las órdenes que la charla declara en talk.json (nombre y texto)
+// - POST /_factory/orden/<id>  lanza una de ellas y va dando lo que escribe; solo desde la propia página
 //
 // Con --wait funciona como Plannotator: quien lo lanza (una persona o un agente) se queda esperando.
 // Al pulsar «Send to Claude», la ronda se guarda en <charla>/review/rounds/<fecha>.json, sale como una
@@ -35,6 +37,7 @@ import { spawn } from 'node:child_process';
 import { join, normalize, extname, dirname, resolve, basename, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadSteps } from '../lib/steps.mjs';
+import { ordenDe, correr } from '../lib/ordenes.mjs';
 
 const args = process.argv.slice(2);
 const talkArg = args.find((a) => !a.startsWith('--') && !['--port', '--deck'].includes(args[args.indexOf(a) - 1]));
@@ -112,7 +115,39 @@ const saveNotes = async (notes) => {
 const readClaude = async () => (existsSync(CLAUDE) ? JSON.parse(await readFile(CLAUDE, 'utf8')) : {});
 const reference = (c) => (c ? { score: Math.round(((c.knowhow + c.evidence + c.impact) / 15) * 100) / 10, action: c.action } : null);
 
+// Lo que escribió la última vez que salió bien se queda en deck/grabaciones/<id>.json: es el plan B
+// de la slide cuando el deck se abre sin este servidor.
+const GRABACIONES = join(DECK, 'grabaciones');
+const enMarcha = new Map();
+async function lanzar(req, res, id) {
+  if (!ORIGINS.has(req.headers.origin)) return json(res, 403, { error: 'origin' });
+  const orden = ordenDe(config, id);
+  if (!orden) return json(res, 404, { error: 'la charla no declara esa orden en talk.json' });
+  if (enMarcha.has(id)) return json(res, 409, { error: 'ya está en marcha' });
+  res.writeHead(200, { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store', 'x-accel-buffering': 'no' });
+  const linea = (o) => res.write(JSON.stringify(o) + '\n');
+  let salida = '';
+  linea({ orden: orden.texto });
+  const parar = correr(orden, TALK, {
+    dato: (t) => { salida += t; linea({ dato: t }); },
+    fin: async (codigo, motivo) => {
+      enMarcha.delete(id);
+      if (codigo === 0 && /^[\w.-]+$/.test(id)) {
+        await mkdir(GRABACIONES, { recursive: true });
+        await writeFile(join(GRABACIONES, id + '.json'), JSON.stringify({ orden: orden.texto, codigo, salida }, null, 1) + '\n');
+      }
+      linea({ codigo, motivo });
+      res.end();
+    },
+  });
+  enMarcha.set(id, parar);
+  // Si la página se va (se pasa de slide, se cierra), la orden no se queda corriendo.
+  res.on('close', () => { if (enMarcha.get(id) === parar) parar('parada'); });
+}
+
 async function api(req, res, path) {
+  if (path === 'ordenes') return json(res, 200, Object.keys(config.ordenes ?? {}).map((id) => ordenDe(config, id)).filter(Boolean).map(({ id, texto }) => ({ id, texto })));
+  if (path.startsWith('orden/') && req.method === 'POST') return lanzar(req, res, decodeURIComponent(path.slice('orden/'.length)));
   if (path === 'client.js') {
     res.writeHead(200, { 'content-type': TYPES['.js'], 'cache-control': 'no-store' });
     return res.end(await readFile(CLIENT));
@@ -164,7 +199,11 @@ async function api(req, res, path) {
 }
 
 const server = createServer(async (req, res) => {
-  const url = new URL(req.url, ORIGIN);
+  // Solo se atiende a quien pregunta por esta máquina con su nombre: otra página no llega aquí
+  // haciendo pasar su dominio por 127.0.0.1.
+  if (!ORIGINS.has('http://' + req.headers.host)) { res.writeHead(403); return res.end(); }
+  let url;
+  try { url = new URL(req.url, ORIGIN); decodeURIComponent(url.pathname); } catch { res.writeHead(400); return res.end(); }
   if (url.pathname.startsWith('/_factory/')) return api(req, res, url.pathname.slice('/_factory/'.length));
   if (req.method !== 'GET') return json(res, 405, { error: 'method' });
 
@@ -227,3 +266,7 @@ if (port !== PREFERRED) console.error(`! Port ${PREFERRED} is busy (another revi
 console.error(`${config.name ?? basename(TALK)} · review at ${ORIGIN}${DECK_URL}?review · notes go to ${NOTES}`
   + (WAIT ? ' · waiting for a round' : ''));
 if (OPEN) openBrowser(`${ORIGIN}${DECK_URL}?review`);
+
+// Al cerrar el servidor no queda ninguna orden corriendo.
+process.on('exit', () => { for (const parar of enMarcha.values()) parar('parada'); });
+for (const señal of ['SIGINT', 'SIGTERM']) process.on(señal, () => process.exit(0));

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Terminal</title>
+<style>
+/* Una orden de la charla, lanzada desde la slide: terminal.html?orden=<nombre>
+   El nombre es el de "ordenes" en talk.json; lo que se ejecuta lo dice ese fichero, no esta página.
+   Con el deck servido por «factory review» la orden corre de verdad, en Windows, macOS o Linux.
+   Sin ese servidor se enseña lo que escribió la última vez que salió bien (grabaciones/<nombre>.json).
+   Toma los colores del tema por la URL: &fondo=…&tinta=…&acento=… (sin la almohadilla); &auto la lanza al abrir. */
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;background:var(--fondo,#0a0b10);color:var(--tinta,#f4f6fb);font:400 clamp(14px,2.6vw,24px)/1.35 ui-monospace,"Cascadia Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+header{display:flex;align-items:center;gap:.8em;padding:.5em .8em;border-bottom:1px solid color-mix(in srgb,var(--tinta,#f4f6fb) 22%,transparent)}
+#orden{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#orden::before{content:"$ ";color:var(--acento,#3d8bff)}
+button{font:inherit;color:var(--fondo,#0a0b10);background:var(--acento,#3d8bff);border:0;border-radius:.3em;padding:.15em .7em;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:2px solid var(--tinta,#f4f6fb);outline-offset:2px}
+#estado{font-size:.75em;opacity:.8;white-space:nowrap}
+#estado[data-codigo="0"]{color:#4ade80;opacity:1}
+#estado[data-mal]{color:#f87171;opacity:1}
+pre{flex:1;margin:0;padding:.6em .8em;overflow:auto;white-space:pre-wrap;word-break:break-word;font:inherit}
+.b{font-weight:700}.d{opacity:.6}
+.c0{color:#6b7280}.c1{color:#f87171}.c2{color:#4ade80}.c3{color:#facc15}.c4{color:#60a5fa}.c5{color:#c084fc}.c6{color:#22d3ee}.c7{color:inherit}
+</style>
+</head>
+<body>
+<header><span id="orden"></span><span id="estado" role="status"></span><button id="boton" type="button">Ejecutar</button></header>
+<pre id="salida" tabindex="0" aria-label="Lo que escribe la orden"></pre>
+<script>
+const q = new URLSearchParams(location.search);
+for (const k of ['fondo', 'tinta', 'acento']) if (/^[0-9a-f]{3,8}$/i.test(q.get(k) ?? '')) document.documentElement.style.setProperty('--' + k, '#' + q.get(k));
+const id = q.get('orden') ?? '';
+const $ = (i) => document.getElementById(i);
+const estado = (texto, codigo) => {
+  $('estado').textContent = texto;
+  $('estado').removeAttribute('data-codigo'); $('estado').removeAttribute('data-mal');
+  if (codigo === 0) $('estado').dataset.codigo = '0'; else if (codigo !== undefined) $('estado').dataset.mal = '';
+};
+
+// Pinta lo que llega: colores y negrita de ANSI, y el retorno de carro que reescribe la línea.
+// Lo demás que sea una secuencia de escape se quita.
+let clases = [];
+let linea = document.createElement('span');
+let resto = '';
+const limpiar = () => { $('salida').textContent = ''; clases = []; resto = ''; linea = document.createElement('span'); $('salida').append(linea); };
+function sgr(codigos) {
+  for (const c of codigos.length ? codigos : [0]) {
+    if (c === 0) clases = [];
+    else if (c === 1) clases.push('b');
+    else if (c === 2) clases.push('d');
+    else if (c === 22) clases = clases.filter((x) => x !== 'b' && x !== 'd');
+    else if ((c >= 30 && c <= 37) || (c >= 90 && c <= 97)) clases = [...clases.filter((x) => x[0] !== 'c'), 'c' + (c % 10)];
+    else if (c === 39) clases = clases.filter((x) => x[0] !== 'c');
+  }
+}
+function texto(t) {
+  if (!t) return;
+  const s = document.createElement('span');
+  if (clases.length) s.className = clases.join(' ');
+  s.textContent = t;
+  linea.append(s);
+}
+function pintar(trozo) {
+  let t = resto + trozo;
+  // Una secuencia de escape partida entre dos trozos espera al siguiente.
+  const corte = t.search(/\x1b(?:\[[0-9;?]*)?$/);
+  resto = corte >= 0 ? t.slice(corte) : '';
+  if (corte >= 0) t = t.slice(0, corte);
+  for (const parte of t.split(/(\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07]*\x07|\x1b.|\r\n|\n|\r)/)) {
+    if (!parte) continue;
+    if (parte === '\n' || parte === '\r\n') { linea.append('\n'); linea = document.createElement('span'); $('salida').append(linea); }
+    else if (parte === '\r') linea.textContent = '';
+    else if (parte[0] === '\x1b') { if (/^\x1b\[[0-9;]*m$/.test(parte)) sgr(parte.slice(2, -1).split(';').filter(Boolean).map(Number)); }
+    else texto(parte);
+  }
+  $('salida').scrollTop = $('salida').scrollHeight;
+}
+
+let vivo = false;       // hay servidor que la lance
+let grabada = null;     // lo que escribió la última vez
+let corriendo = false;
+
+async function lanzar() {
+  if (corriendo) return;
+  corriendo = true; $('boton').disabled = true; limpiar();
+  if (!vivo) {
+    // Plan B: lo grabado, escrito a un ritmo que se pueda leer.
+    estado('grabado');
+    for (const l of grabada.salida.split(/(?<=\n)/)) { pintar(l); await new Promise((r) => setTimeout(r, 40)); }
+    estado('grabado · salió con ' + grabada.codigo, grabada.codigo);
+  } else {
+    estado('en marcha…');
+    try {
+      const r = await fetch('/_factory/orden/' + encodeURIComponent(id), { method: 'POST' });
+      if (!r.ok) throw new Error((await r.json()).error);
+      const lector = r.body.pipeThrough(new TextDecoderStream()).getReader();
+      let cola = '';
+      for (;;) {
+        const { value, done } = await lector.read();
+        if (done) break;
+        cola += value;
+        const lineas = cola.split('\n'); cola = lineas.pop();
+        for (const l of lineas) {
+          const m = JSON.parse(l);
+          if (m.dato !== undefined) pintar(m.dato);
+          if ('codigo' in m) estado(m.motivo === 'tiempo' ? 'cortada: tardó demasiado' : m.motivo ? 'no terminó' : 'salió con ' + m.codigo, m.codigo ?? -1);
+        }
+      }
+    } catch (e) { estado(String(e.message || e), -1); }
+  }
+  corriendo = false; $('boton').disabled = false; $('boton').textContent = 'Otra vez';
+}
+
+(async () => {
+  limpiar();
+  try {
+    const ordenes = await (await fetch('/_factory/ordenes')).json();
+    const o = ordenes.find((x) => x.id === id);
+    if (o) { vivo = true; $('orden').textContent = o.texto; }
+    else if (Array.isArray(ordenes)) { $('orden').textContent = id; estado('talk.json no declara «' + id + '»', -1); $('boton').disabled = true; return; }
+  } catch {}
+  if (!vivo) {
+    try { grabada = await (await fetch('grabaciones/' + encodeURIComponent(id) + '.json')).json(); } catch {}
+    if (!grabada) { $('orden').textContent = id; estado('sin servidor y sin grabación: abre el deck con «factory review»', -1); $('boton').disabled = true; return; }
+    $('orden').textContent = grabada.orden; estado('grabado'); $('boton').textContent = 'Reproducir';
+  }
+  $('boton').addEventListener('click', lanzar);
+  if (q.has('auto')) lanzar();
+})();
+</script>
+</body>
+</html>
