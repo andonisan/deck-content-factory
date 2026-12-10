@@ -44,7 +44,7 @@ Antes de tocar nada, lee las reglas de la charla (`AGENTS.md` o `CLAUDE.md`): ma
 
 ### Si la charla lleva un tema
 
-Una charla creada con `factory new --tema <nombre>` lo dice en su `talk.json` (`"tema"`). Su deck nació con la charla de muestra: nueve slides, una de cada tipo (`portada`, `pregunta`, `cambio`, `cifra`, `bucle`, `codigo`, `frase`, `vivo`, `cierre`), dibujadas con los recursos de ese tema. Esas nueve son el patrón.
+Una charla creada con `factory new --tema <nombre>` lo dice en su `talk.json` (`"tema"`). Su deck nació con la charla de muestra: dieciséis slides, una de cada tipo (`portada`, `ponente`, `pregunta`, `lista`, `cambio`, `cifra`, `seccion`, `bucle`, `columnas`, `codigo`, `pasos`, `figura`, `frase`, `sangre`, `vivo`, `cierre`), dibujadas con los recursos de ese tema. Esas dieciséis son el patrón.
 
 - **Una slide nueva, o rehacer una, se hace copiando el patrón de su tipo.** Elige el tipo que más se parezca a lo que pide la ronda (una comparación es `cambio`, un dato es `cifra`, una secuencia es `bucle`…), copia su `<section>`, cámbiale el `data-ov` y pon el contenido de la charla. Si la ronda dice «como la de antes y después», es eso.
 - **Si el patrón ya no está en el deck** porque se quitó, está en la factory: `temas/deck/<tema>/index.html`, en `../deck-content-factory` o en la ruta de `DECK_FACTORY`. Al copiarlo de allí, las rutas `../assets/`, `../motor.js` y `../vivo.html` pierden el `../`.

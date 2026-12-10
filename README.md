@@ -63,7 +63,7 @@ Claude Code instala una copia, no el repo: un cambio en la skill no llega hasta 
 
 ## Temas
 
-`temas/` es una charla de muestra, corta y neutra, con una slide de cada tipo (portada, pregunta, antes y después, cifra, proceso, código, frase, algo en vivo y cierre). Cada tema la dibuja a su manera en `temas/deck/<nombre>/`, con las mismas slides y los mismos pasos, así que se pueden comparar de verdad.
+`temas/` es una charla de muestra, corta y neutra, con una slide de cada tipo (portada, ponente, pregunta, lista que se revela, antes y después, cifra, cambio de parte, proceso, dos columnas, código, código línea a línea, figura comentada, frase, imagen a sangre, algo en vivo y cierre). Cada tema la dibuja a su manera en `temas/deck/<nombre>/`, con las mismas slides y los mismos pasos, así que se pueden comparar de verdad.
 
 ```bash
 node bin/factory.mjs review temas          # y en el navegador, /galeria.html
@@ -76,7 +76,7 @@ node bin/factory.mjs temas                                   # cuáles hay
 node bin/factory.mjs new ../mi-charla --name "Mi charla" --tema metro
 ```
 
-La charla nueva lleva el deck del tema, sus fuentes y la charla de muestra entera, guion incluido, así que `check` pasa desde el primer momento. Las nueve slides de muestra son el patrón de cada tipo: para una slide tuya, copia la `<section>` del tipo que más se le parezca, cámbiale el `data-ov` y el contenido, y escribe su texto en el guion. Un tema da el aspecto y un ejemplo de cada tipo de slide; el dibujo de cada slide de tu charla sigue siendo trabajo de diseño, sobre todo en los temas que son un solo dibujo (metro, mapa, anillos, lazo).
+La charla nueva lleva el deck del tema, sus fuentes y la charla de muestra entera, guion incluido, así que `check` pasa desde el primer momento. Las dieciséis slides de muestra son el patrón de cada tipo: para una slide tuya, copia la `<section>` del tipo que más se le parezca, cámbiale el `data-ov` y el contenido, y escribe su texto en el guion. Un tema da el aspecto y un ejemplo de cada tipo de slide; el dibujo de cada slide de tu charla sigue siendo trabajo de diseño, sobre todo en los temas que son un solo dibujo (metro, mapa, anillos, lazo).
 
 ## Una terminal en la slide
 

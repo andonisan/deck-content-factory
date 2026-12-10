@@ -10,17 +10,24 @@ node bin/factory.mjs check temas                                   # todos los t
 node temas/scripts/galeria.mjs                                     # rehace la lista de la galería
 ```
 
-`guion-slides.md` es la charla de muestra: nueve slides, una de cada tipo, con un contenido corto y neutro. Un tema es `deck/index.html` (el base) o `deck/<nombre>/index.html`, con su ficha `tema.json` al lado.
+`guion-slides.md` es la charla de muestra: dieciséis slides, una de cada tipo, con un contenido corto y neutro. Un tema es `deck/index.html` (el base) o `deck/<nombre>/index.html`, con su ficha `tema.json` al lado.
 
 | Slide (`ov`) | Qué es | Pasos |
 | --- | --- | --- |
 | `portada` | El título y una línea | 1 |
+| `ponente` | Quién habla: retrato, nombre y dos líneas | 1 |
 | `pregunta` | Una pregunta a la sala y su respuesta | 2 |
+| `lista` | Tres puntos que se revelan de uno en uno | 3 |
 | `cambio` | Antes y después: lo de siempre y la mejora | 3 |
 | `cifra` | Un número que lo dice todo | 2 |
+| `seccion` | El cambio de parte | 1 |
 | `bucle` | Un proceso de cuatro pasos, que aparecen de uno en uno | 4 |
+| `columnas` | Dos columnas sin antes ni después: una cosa frente a otra | 2 |
 | `codigo` | Un trozo de texto con formato y la orden que lo comprueba | 2 |
+| `pasos` | Un bloque de código recorrido línea a línea, con su glosa | 3 |
+| `figura` | Un diagrama con su comentario al lado | 2 |
 | `frase` | Una frase, sola | 1 |
+| `sangre` | Una imagen a toda la slide, con su rótulo | 1 |
 | `vivo` | Algo vivo dentro de la slide, con su plan B | 2 |
 | `cierre` | Tres cosas para llevar, y gracias | 2 |
 
@@ -33,7 +40,7 @@ node bin/factory.mjs new ../mi-charla --name "Mi charla" --tema plano   # una ch
 
 La charla nueva lleva el deck del tema en `deck/index.html`, con su CSS y su JS, solo las fuentes que usa, la página de ejemplo de la slide en vivo y el guion de la charla de muestra. No depende de este repo para verse.
 
-Las nueve slides son el patrón de cada tipo. Para una slide de tu charla, copia la `<section>` del tipo que toque, cámbiale el `data-ov` y el contenido, y escribe en el guion lo que dices en ella. Cuando ya no hagan falta, las de muestra se quitan del deck y del guion a la vez.
+Las dieciséis slides son el patrón de cada tipo. Para una slide de tu charla, copia la `<section>` del tipo que toque, cámbiale el `data-ov` y el contenido, y escribe en el guion lo que dices en ella. Cuando ya no hagan falta, las de muestra se quitan del deck y del guion a la vez.
 
 Lo que un tema no da: el dibujo de cada slide de tu charla. En los temas hechos de piezas sueltas (cómic, museo, cartel, terminal) copiar y cambiar el texto suele bastar. En los que son un solo dibujo (metro, mapa, anillos, lazo, constelación, barro) una slide nueva pide dibujar su parte.
 
@@ -53,4 +60,6 @@ Lo que un tema no da: el dibujo de cada slide de tu charla. En los temas hechos 
 - **El texto de quien habla no va en el deck.** Va en el guion; el `sync` lo lleva a las notas.
 - **Una terminal en la slide** es el mismo `.marco` con `data-src="../terminal.html?orden=<nombre>"`: lanza una orden de `talk.json` y vale en Windows, macOS y Linux (README de la factory, «Una terminal en la slide»). La charla de muestra declara `version`.
 - **La slide `vivo` lleva un `.marco` con `data-src`** a `../vivo.html` (acepta `?fondo=&tinta=&acento=` en hexadecimal, sin almohadilla) y un `.planb` dentro, que se ve si lo de dentro no responde.
-- **Un tema, una idea.** Lo que lo distingue tiene que verse en la portada y sostenerse en las nueve slides.
+- **Código por pasos.** En la slide `pasos` cada línea del bloque es un `.l`, y las que se quedan encendidas con el clic N llevan `.fN`. El motor deja el paso en la sección (`data-at`), así que el tema las enciende con `.s[data-at="N"] .l.fN`. No hace falta JS.
+- **Las imágenes se cambian.** `ponente` lleva un `.retrato` y `sangre` un `.foto`, con un dibujo de muestra dentro. El tema encaja y trata igual un `<img>` puesto en su lugar (`object-fit:cover` y su filtro, si lo tiene), y el rótulo se lee sobre cualquier foto.
+- **Un tema, una idea.** Lo que lo distingue tiene que verse en la portada y sostenerse en todas las slides.
