@@ -126,8 +126,8 @@
   // La desembocadura: al llegar al Mar de las Notas el río se abre en tres brazos (la slide «figura»).
   const delta = 'M1004,2086Q912,2118 850,2212M1004,2086Q1094,2150 1112,2262';
   // El río de los Llanos: nace en una fuente bajo el lago y baja al golfo; parte los llanos en dos orillas.
-  const rio2 = curva(rugosa([[2930, 1190], [3010, 1400], [2960, 1650], [3040, 1900], [2990, 2150], [3030, 2470]], 40, 2, false), false);
-  const rios = `<path class="rio" d="${rio}"/><path class="rio" d="${delta}"/><path class="rio" d="${rio2}"/><circle class="fuente" cx="2930" cy="1190" r="16"/>`;
+  const rio2 = curva(rugosa([[2960, 1250], [3010, 1420], [2960, 1650], [3040, 1900], [2990, 2150], [3030, 2470]], 40, 2, false), false);
+  const rios = `<path class="rio" d="${rio}"/><path class="rio" d="${delta}"/><path class="rio" d="${rio2}"/><circle class="fuente" cx="2960" cy="1250" r="16"/>`;
 
   // ── La ruta: una parada por lugar, y un tramo de puntos hasta cada una ─────────────────────
   // Cada tramo se anda al llegar a la slide que nombra. Quién habla, la sección y la figura no son
@@ -198,7 +198,7 @@
   const orden = ['portada', 'ponente', 'pregunta', 'lista', 'cambio', 'cifra', 'seccion', 'bucle', 'columnas', 'codigo', 'pasos', 'figura', 'frase', 'sangre', 'vivo', 'cierre'];
   const vista = {
     portada: [0, 0, 1 / 3], ponente: [0, 2690, 1], pregunta: [0, 2160, 1], lista: [945, 1230, 1], cambio: [0, 1080, 1], cifra: [0, 0, 1],
-    seccion: [0, 0, 1 / 3], bucle: [1920, 0, 1], columnas: [2000, 1120, 1], codigo: [1920, 1080, 1], pasos: [1920, 1600, 1], figura: [0, 640, .55],
+    seccion: [0, 0, 1 / 3], bucle: [1920, 0, 1], columnas: [2000, 1120, 1], codigo: [1920, 1080, 1], pasos: [1920, 1480, 1], figura: [0, 640, .55],
     frase: [1920, 2690, 1], sangre: [3796, 2524, 2.5], vivo: [3840, 2160, 1], cierre: [0, 0, 1 / 3],
   };
   // Qué hojas quedan cartografiadas al llegar a cada slide.
