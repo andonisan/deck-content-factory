@@ -1,0 +1,12 @@
+{
+  "titulo": "Baraja",
+  "idea": "Un deck es una baraja: las cartas salen del mazo y vuelan sobre una mesa en tres dimensiones, y cada clic levanta y da la vuelta a la siguiente.",
+  "tresd": "Repartir, levantar y dar la vuelta son gestos en tres dimensiones: en plano, una carta tapada es un dibujo; aquí está tumbada en la mesa y se levanta al hacer clic.",
+  "origen": "Nuevo",
+  "cuando": "Para charlas con un puñado de ideas del mismo peso, comparaciones y procesos de tres o cuatro pasos, ante cualquier público. No para un hilo continuo sin piezas sueltas, ni para tablas.",
+  "fuentes": [
+    "Abril Fatface",
+    "Alegreya Sans",
+    "JetBrains Mono"
+  ]
+}

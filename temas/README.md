@@ -49,7 +49,7 @@ Lo que un tema no da: el dibujo de cada slide de tu charla. En los temas hechos 
 1. Copia `deck/index.html` a `deck/<nombre>/index.html` y cambia el dibujo. Las rutas a lo común suben un nivel: `../motor.js`, `../assets/…`, `../vivo.html`.
 2. Mantén el contrato del motor: `<div id="escena">` de 1920×1080, una `<section class="s" data-ov="…">` por slide, `data-at="N"` en lo que aparece con el clic N, `<aside id="notas">`, el bloque `GUION` y `motor.js` al final.
 3. Mismas slides y mismos pasos que la tabla. El contenido de cada slide es el de la charla de muestra, con las palabras que el tema necesite: un tema puede contarlo como un cómic o como un mapa, pero cuenta lo mismo.
-4. Escribe `deck/<nombre>/tema.json`: `titulo`, `idea` (una línea), `origen`, `cuando` (para qué charla encaja) y `fuentes`.
+4. Escribe `deck/<nombre>/tema.json`: `titulo`, `idea` (una línea), `origen`, `cuando` (para qué charla encaja) y `fuentes`. Si el tema es en tres dimensiones, también `tresd`: por qué le sienta bien.
 5. `node temas/scripts/sync-deck.mjs deck/<nombre>/index.html`, `node bin/factory.mjs check temas` y `node temas/scripts/galeria.mjs`.
 
 ## Reglas de un tema
@@ -63,4 +63,6 @@ Lo que un tema no da: el dibujo de cada slide de tu charla. En los temas hechos 
 - **La sección también lleva `data-at`.** El motor pone en cada `.s` el paso en el que está. Un tema que esconde o desplaza lo que lleva `[data-at]` lo limita a lo de dentro (`.s [data-at]`), o moverá la slide entera.
 - **Código por pasos.** En la slide `pasos` cada línea del bloque es un `.l`, y las que se quedan encendidas con el clic N llevan `.fN`. El motor deja el paso en la sección (`data-at`), así que el tema las enciende con `.s[data-at="N"] .l.fN`. No hace falta JS.
 - **Las imágenes se cambian.** `ponente` lleva un `.retrato` y `sangre` un `.foto`, con un dibujo de muestra dentro. El tema encaja y trata igual un `<img>` puesto en su lugar (`object-fit:cover` y su filtro, si lo tiene), y el rótulo se lee sobre cualquier foto.
+- **Lo apagado no se ve.** Lo que aparece con un clic se enseña con `visibility:inherit`, no con `visible`: un `visible` se ve también con su slide apagada, encima de las demás. Lo mira un test.
+- **En tres dimensiones, el texto se queda quieto.** Los temas en 3D (baraja, vidriera, museo, maqueta y espacio) son CSS y lienzo, sin librerías. Lo que hay que leer va en el plano de la pantalla y se mece el punto de vista (`perspective-origin`), no la slide. Con `prefers-reduced-motion` no se mueve nada. Dos cosas que rompen el 3D: una opacidad o un filtro en la slide, que la aplana, y una sombra difusa que atraviesa otra pieza, que la parte.
 - **Un tema, una idea.** Lo que lo distingue tiene que verse en la portada y sostenerse en todas las slides.

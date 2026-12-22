@@ -37,6 +37,20 @@
   ]
  },
  {
+  "nombre": "baraja",
+  "ruta": "baraja/",
+  "titulo": "Baraja",
+  "idea": "Un deck es una baraja: las cartas salen del mazo y vuelan sobre una mesa en tres dimensiones, y cada clic levanta y da la vuelta a la siguiente.",
+  "tresd": "Repartir, levantar y dar la vuelta son gestos en tres dimensiones: en plano, una carta tapada es un dibujo; aquí está tumbada en la mesa y se levanta al hacer clic.",
+  "origen": "Nuevo",
+  "cuando": "Para charlas con un puñado de ideas del mismo peso, comparaciones y procesos de tres o cuatro pasos, ante cualquier público. No para un hilo continuo sin piezas sueltas, ni para tablas.",
+  "fuentes": [
+   "Abril Fatface",
+   "Alegreya Sans",
+   "JetBrains Mono"
+  ]
+ },
+ {
   "nombre": "barro",
   "ruta": "barro/",
   "titulo": "Barro",
@@ -139,6 +153,31 @@
   ]
  },
  {
+  "nombre": "espacio",
+  "ruta": "espacio/",
+  "titulo": "Espacio",
+  "idea": "Slides en tres dimensiones de verdad: cada una es un escenario con volumen, y al avanzar la cámara vuela de una a la siguiente.",
+  "origen": "Nuevo",
+  "cuando": "Para una apertura o una charla corta que quiere impresionar, y para ideas que ganan con profundidad: capas, piezas, comparaciones. No para un equipo sin aceleración gráfica ni para quien se marea con facilidad: el vuelo ocupa toda la pantalla.",
+  "fuentes": [
+   "Red Hat Display",
+   "Red Hat Mono"
+  ],
+  "tresd": "Es el que nació así: la cámara vuela de una slide a la siguiente y cada idea es una pieza con volumen."
+ },
+ {
+  "nombre": "estampa",
+  "ruta": "estampa/",
+  "titulo": "Estampa",
+  "idea": "Una costa grabada en madera por la que pasa un día entero: la charla empieza al amanecer y acaba de noche, con el faro encendido.",
+  "origen": "Nuevo",
+  "cuando": "Para una charla tranquila que cuenta un recorrido, una retrospectiva o un aprendizaje, y para cerrar un evento. No para una charla rápida de datos: pide silencio y pocas palabras.",
+  "fuentes": [
+   "Shippori Mincho B1",
+   "JetBrains Mono"
+  ]
+ },
+ {
   "nombre": "fanzine",
   "ruta": "fanzine/",
   "titulo": "Fanzine",
@@ -192,6 +231,19 @@
   ]
  },
  {
+  "nombre": "maqueta",
+  "ruta": "maqueta/",
+  "titulo": "Maqueta",
+  "idea": "La charla se construye con bloques: cada slide es una maqueta en tres dimensiones que gira despacio, y cada clic deja caer la pieza que faltaba.",
+  "tresd": "Los bloques son volumen: dibujados en plano se intuyen, y al girar se ve qué se apoya en qué. La maqueta se puede girar arrastrando.",
+  "origen": "Nuevo",
+  "cuando": "Para charlas de arquitectura, plataforma o producto en las que algo se monta por partes, y para un público mezclado: se entiende sin leer. No para textos largos ni para un tono grave.",
+  "fuentes": [
+   "Lexend",
+   "JetBrains Mono"
+  ]
+ },
+ {
   "nombre": "metro",
   "ruta": "metro/",
   "titulo": "Metro",
@@ -208,12 +260,25 @@
   "nombre": "museo",
   "ruta": "museo/",
   "titulo": "Museo",
-  "idea": "La charla es la visita a un museo: cada slide es una sala, lo que se deja atrás se expone como una pieza con su cartela y lo que lo sustituye llega con un sello de «RETIRADA» o como la pieza nueva.",
+  "idea": "La charla es la visita a un museo en tres dimensiones: cada slide es una sala, avanzar es girarse hacia la siguiente, y lo que se deja atrás se queda colgado con el sello de «RETIRADA».",
+  "tresd": "Un museo se recorre. Con paredes, suelo y piezas con relieve, pasar de slide es girarse hacia la sala de al lado, y cada marco pesa.",
   "origen": "Portado del deck «Museo» de una charla",
   "cuando": "Para una charla que repasa costumbres que se quieren jubilar, con humor y un «antes y después» en cada bloque. No encaja en una charla de muchos datos o de código largo: cada sala enseña una sola pieza.",
   "fuentes": [
    "DM Serif Display",
    "Outfit",
+   "JetBrains Mono"
+  ]
+ },
+ {
+  "nombre": "panel",
+  "ruta": "panel/",
+  "titulo": "Panel",
+  "idea": "Un panel de salidas de paletas: las letras giran hasta componer la slide, y lo que llega con cada clic entra como un cambio de última hora.",
+  "origen": "Nuevo",
+  "cuando": "Para charlas de procesos, plazos, despliegues o viajes, y para quien quiere que cada clic suene a algo que cambia. No para textos largos, matices ni fotos: todo va en mayúsculas y por filas.",
+  "fuentes": [
+   "Barlow Condensed",
    "JetBrains Mono"
   ]
  },
@@ -225,6 +290,19 @@
   "origen": "Portado de la propuesta «Partida» de una charla",
   "cuando": "Para charlas de oficio que contrastan una forma de trabajar con otra, slide a slide. No encaja con una charla sin un «antes» que señalar, ni con una de una sola idea larga: el barrido repetido cansa si no hay slides que lo rompan.",
   "fuentes": [
+   "Newsreader",
+   "JetBrains Mono"
+  ]
+ },
+ {
+  "nombre": "periodico",
+  "ruta": "periodico/",
+  "titulo": "Periódico",
+  "idea": "La charla sale en portada: cada slide es una página de un diario de papel salmón, con sus titulares, su foto de trama y su última hora.",
+  "origen": "Nuevo",
+  "cuando": "Para contar un caso, unos resultados o un cambio a negocio y a técnicos a la vez: el titular dice la idea y el resto la sostiene. No para una charla muy visual ni para un tono íntimo.",
+  "fuentes": [
+   "Playfair Display",
    "Newsreader",
    "JetBrains Mono"
   ]
@@ -267,6 +345,19 @@
   ]
  },
  {
+  "nombre": "recortes",
+  "ruta": "recortes/",
+  "titulo": "Recortes",
+  "idea": "Papel pintado y tijera: cada slide es un mural de algas, hojas y soles recortados en color plano, y cada clic pega un papel más.",
+  "origen": "Nuevo",
+  "cuando": "Para charlas de ideas, producto o personas, con un público que no es técnico o a primera hora, en una sala con luz. No para tablas ni para una charla que pida gravedad.",
+  "fuentes": [
+   "Bowlby One",
+   "Figtree",
+   "JetBrains Mono"
+  ]
+ },
+ {
   "nombre": "reescribe",
   "ruta": "reescribe/",
   "titulo": "Reescribe",
@@ -277,6 +368,18 @@
    "Courier Prime",
    "Caveat",
    "JetBrains Mono"
+  ]
+ },
+ {
+  "nombre": "senal",
+  "ruta": "senal/",
+  "titulo": "Señal",
+  "idea": "Un relieve de líneas que no para de moverse: empieza siendo ruido, y en cada paso se levanta hasta dibujar lo que se cuenta y acaba en calma.",
+  "origen": "Nuevo",
+  "cuando": "Para abrir o cerrar un evento, para charlas de datos, observabilidad o sonido, y para quien habla más de lo que escribe. No para slides con mucho texto ni para un proyector flojo: son líneas finas sobre fondo oscuro.",
+  "fuentes": [
+   "Red Hat Display",
+   "Red Hat Mono"
   ]
  },
  {
@@ -299,6 +402,20 @@
   "cuando": "Para una charla técnica que cuenta un recorrido o un flujo: de dónde sale algo, por dónde pasa y adónde llega. No para una charla de mucho texto o de fotos, ni para una sala con mucha luz.",
   "fuentes": [
    "Outfit",
+   "JetBrains Mono"
+  ]
+ },
+ {
+  "nombre": "vidriera",
+  "ruta": "vidriera/",
+  "titulo": "Vidriera",
+  "idea": "Una nave gótica en tres dimensiones: avanzar es caminar hacia el altar, y cada clic deja entrar la luz por una vidriera más.",
+  "tresd": "Una vidriera pertenece a un edificio. Con la nave alrededor, pasar de slide es dar unos pasos, y la luz de color tiene un suelo donde caer.",
+  "origen": "Nuevo",
+  "cuando": "Para una charla con pocas ideas y mucho peso, en una sala a oscuras y con un proyector que dé buen color. No para una sala con luz ni para código largo: el texto vive dentro de una ventana.",
+  "fuentes": [
+   "Grenze Gotisch",
+   "Grenze",
    "JetBrains Mono"
   ]
  }

@@ -1,0 +1,12 @@
+{
+  "titulo": "Vidriera",
+  "idea": "Una nave gótica en tres dimensiones: avanzar es caminar hacia el altar, y cada clic deja entrar la luz por una vidriera más.",
+  "tresd": "Una vidriera pertenece a un edificio. Con la nave alrededor, pasar de slide es dar unos pasos, y la luz de color tiene un suelo donde caer.",
+  "origen": "Nuevo",
+  "cuando": "Para una charla con pocas ideas y mucho peso, en una sala a oscuras y con un proyector que dé buen color. No para una sala con luz ni para código largo: el texto vive dentro de una ventana.",
+  "fuentes": [
+    "Grenze Gotisch",
+    "Grenze",
+    "JetBrains Mono"
+  ]
+}

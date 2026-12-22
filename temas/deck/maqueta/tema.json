@@ -1,0 +1,11 @@
+{
+  "titulo": "Maqueta",
+  "idea": "La charla se construye con bloques: cada slide es una maqueta en tres dimensiones que gira despacio, y cada clic deja caer la pieza que faltaba.",
+  "tresd": "Los bloques son volumen: dibujados en plano se intuyen, y al girar se ve qué se apoya en qué. La maqueta se puede girar arrastrando.",
+  "origen": "Nuevo",
+  "cuando": "Para charlas de arquitectura, plataforma o producto en las que algo se monta por partes, y para un público mezclado: se entiende sin leer. No para textos largos ni para un tono grave.",
+  "fuentes": [
+    "Lexend",
+    "JetBrains Mono"
+  ]
+}

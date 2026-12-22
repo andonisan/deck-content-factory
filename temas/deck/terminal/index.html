@@ -35,7 +35,8 @@ h2{position:absolute;left:calc(3*var(--c));top:calc(2*var(--r));margin:0;font-si
 
 /* Lo que llega con un clic se imprime de arriba abajo, fila a fila. */
 [data-at]{visibility:hidden}
-[data-at].visto{visibility:visible;animation:imprime .5s steps(8,jump-none) both}
+/* «inherit» y no «visible»: un «visible» se vería también con la slide apagada, encima de las demás. */
+[data-at].visto{visibility:inherit;animation:imprime .5s steps(8,jump-none) both}
 @keyframes imprime{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -10% 0)}}
 
 /* Posición en la rejilla: --x, --y, --w, --h en celdas. */

@@ -1,0 +1,10 @@
+{
+  "titulo": "Panel",
+  "idea": "Un panel de salidas de paletas: las letras giran hasta componer la slide, y lo que llega con cada clic entra como un cambio de última hora.",
+  "origen": "Nuevo",
+  "cuando": "Para charlas de procesos, plazos, despliegues o viajes, y para quien quiere que cada clic suene a algo que cambia. No para textos largos, matices ni fotos: todo va en mayúsculas y por filas.",
+  "fuentes": [
+    "Barlow Condensed",
+    "JetBrains Mono"
+  ]
+}

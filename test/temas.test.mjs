@@ -41,6 +41,14 @@ for (const tema of temas) {
   });
 }
 
+test('lo que ya se ha visto se apaga con su slide', () => {
+  // Un `visibility:visible` en lo que lleva data-at gana al `hidden` de la slide y se queda pintado encima de las demás.
+  for (const tema of temas) {
+    const css = readFileSync(join(raiz, 'temas/deck', tema === 'base' ? '' : tema, 'index.html'), 'utf8');
+    for (const [regla] of css.matchAll(/^[^\n{]*\[data-at\][^\n{]*\.visto\s*\{[^}]*visibility:\s*visible/gm)) assert.match(regla, /\.s\.on\s/, `${tema}: ${regla}`);
+  }
+});
+
 test('un tema que no existe no crea nada y dice cuáles hay', () => {
   const carpeta = mkdtempSync(join(tmpdir(), 'factory-tema-'));
   try {

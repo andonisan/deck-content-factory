@@ -1,0 +1,11 @@
+{
+  "titulo": "Espacio",
+  "idea": "Slides en tres dimensiones de verdad: cada una es un escenario con volumen, y al avanzar la cámara vuela de una a la siguiente.",
+  "origen": "Nuevo",
+  "cuando": "Para una apertura o una charla corta que quiere impresionar, y para ideas que ganan con profundidad: capas, piezas, comparaciones. No para un equipo sin aceleración gráfica ni para quien se marea con facilidad: el vuelo ocupa toda la pantalla.",
+  "fuentes": [
+    "Red Hat Display",
+    "Red Hat Mono"
+  ],
+  "tresd": "Es el que nació así: la cámara vuela de una slide a la siguiente y cada idea es una pieza con volumen."
+}

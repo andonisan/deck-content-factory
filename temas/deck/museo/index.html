@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El guion manda · tema museo</title>
 <style>
-/* Tema «museo»: la charla es la visita a un museo. Cada slide es una sala (pared, zócalo y suelo);
+/* Tema «museo»: la charla es la visita a un museo. Cada slide es una sala en tres dimensiones (paredes y suelo);
    lo que se deja atrás se expone como una pieza, con su cartela, y lo que lo sustituye llega con
-   un sello de «RETIRADA» o como la pieza nueva. El movimiento es uno: se enciende la luz. */
+   un sello de «RETIRADA» o como la pieza nueva. Al avanzar, quien mira se gira hacia la sala siguiente. */
 @font-face{font-family:"Museo Serif";font-weight:400;src:url(../assets/dm-serif-display-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Outfit;font-weight:400;src:url(../assets/outfit-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Outfit;font-weight:900;src:url(../assets/outfit-latin-900-normal.woff2) format("woff2")}
@@ -24,27 +24,56 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--pared2);overflow:hidden}
 #escena{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;font-family:var(--f);color:var(--marfil);overflow:hidden;
-  background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 16% 84%,rgba(0,0,0,.35)),
-  linear-gradient(var(--pared) 0,var(--pared2) 928px,var(--zocalo) 928px 942px,var(--suelo) 942px)}
-.s{position:absolute;inset:0;visibility:hidden;opacity:0}
-.s.on{visibility:visible;opacity:1;animation:sala .6s ease both}
-@keyframes sala{from{opacity:0;filter:brightness(.3)}}
+  background:#0b0910;perspective:1700px;perspective-origin:50% 46%;animation:mira 16s ease-in-out infinite alternate}
+/* El punto de vista se mece despacio: lo que está en el plano de la pantalla, el texto, no se mueve. */
+@keyframes mira{from{perspective-origin:36% 43%}to{perspective-origin:64% 49%}}
+/* Cada slide es una sala alrededor de quien mira. Al avanzar se gira la cabeza de una a la siguiente. */
+.s{position:absolute;inset:0;visibility:hidden;transform-style:preserve-3d;transform-origin:960px 497px 1700px;transform:rotateY(-62deg);
+  transition:transform 1.1s cubic-bezier(.45,0,.15,1),visibility 0s 1.1s}
+.s.on{visibility:visible;transform:none;transition:transform 1.1s cubic-bezier(.45,0,.15,1)}
+.s:has(~.s.on){transform:rotateY(62deg)}
+/* La sala: pared al fondo, dos paredes que vienen hacia quien mira y el suelo de losas. La pone el script. */
+.cuarto,.cuarto i{position:absolute;transform-style:preserve-3d}
+.cuarto{inset:0}
+.cuarto .fondo{left:30px;top:-80px;width:1860px;height:1022px;transform:translateZ(-60px);background:linear-gradient(90deg,rgba(0,0,0,.4),transparent 18% 82%,rgba(0,0,0,.4)),linear-gradient(var(--pared) 0,var(--pared2) 100%);border-bottom:16px solid var(--zocalo)}
+.cuarto .lado{top:-80px;width:400px;height:1022px;transform-origin:0 0;background:linear-gradient(90deg,#100d18,#322a42);border-bottom:16px solid #4d4162}
+.cuarto .izq{left:30px;transform:translateZ(-60px) rotateY(-90deg)}
+.cuarto .der{left:1890px;transform:translateZ(-60px) rotateY(-90deg)}
+.cuarto .losas{left:-300px;top:942px;width:2520px;height:900px;transform-origin:0 0;transform:translateZ(-60px) rotateX(90deg);
+  background:radial-gradient(1000px 420px at 50% 0,rgba(255,236,190,.2),transparent),repeating-linear-gradient(90deg,#0009 0 5px,transparent 5px 210px),repeating-linear-gradient(#0009 0 5px,transparent 5px 150px),#241e2f}
+/* Las caras de los lados de una pieza con cuerpo: --d es su fondo. */
+.canto{position:absolute;pointer-events:none;background:linear-gradient(var(--sol),var(--sol)),var(--k,#5d4614)}
+.canto.l,.canto.r{top:0;width:var(--d);height:100%;transform-origin:0 50%;transform:rotateY(90deg)}
+.canto.l{left:0;--sol:rgba(255,240,205,.08)}.canto.r{left:100%;--sol:rgba(0,0,0,.25)}
+.canto.s{inset:22px -16px -22px 16px;transform:translateZ(calc(4px - var(--d)));background:rgba(0,0,0,.38)}   /* la sombra en la pared: una cara más, porque una sombra difusa que cruza el suelo parte la pieza en dos */
+.canto.t,.canto.b{left:0;width:100%;height:var(--d);transform-origin:50% 0;transform:rotateX(-90deg)}
+.canto.t{top:0;--sol:rgba(255,240,205,.22)}.canto.b{top:100%;--sol:rgba(0,0,0,.5)}
+.solido,.plano,:not(.s)[data-at]{transform-style:preserve-3d}
+.peana{transform:translateZ(170px)}
+.urna,.vitrina{transform:translateZ(140px)}.urna svg,.objetos svg{transform:translateZ(-60px)}.objetos,.uno,.postal,.bolsa,.lamina{transform:translateZ(90px)}.objetos .luzv{transform:translateZ(-140px)}.objetos em{transform:translateZ(82px)}
+.foco,.lampara{transform:translateZ(-40px)}
+.balda{transform:translateZ(130px)}.perdidos{transform:translateZ(171px)}.cordon{transform:translateY(-30px) translateZ(70px)}
+.s[data-ov=sangre] .cuarto{display:none}
+.folleto{transform:translateZ(30px)}
 .s>*,.s>div>.foco,.s>div>.lampara{position:absolute}
 
-/* El único movimiento: lo que llega con un clic se enciende, como bajo un foco. */
-:not(.s)[data-at]{opacity:0;filter:brightness(.15);transition:opacity .5s ease,filter .9s ease}
-:not(.s)[data-at].visto{opacity:1;filter:none}
+/* Lo que llega con un clic viene de la mano de quien monta la exposición: se cuelga en su sitio. */
+:not(.s)[data-at]{visibility:hidden;transform:translateZ(620px) translateY(60px) rotateX(-14deg);transition:transform .85s cubic-bezier(.2,.75,.25,1),visibility 0s .85s}
+.s.on :not(.s)[data-at].visto{visibility:visible;transition:transform .85s cubic-bezier(.2,.75,.25,1)}
+:not(.s)[data-at].visto{transform:none}
+.objetos[data-at].visto{transform:translateZ(90px)}.folleto.der[data-at].visto{transform:translateZ(30px)}
+@media (prefers-reduced-motion:reduce){#escena,.s,.s *{animation:none!important;transition:none!important}}
 
 /* ---------- lo común a todas las salas ---------- */
 .rotulo{left:110px;top:64px;margin:0;font:400 84px/1.05 var(--serif);color:var(--marfil);max-width:1700px}
 .foco{top:0;width:var(--w,900px);height:942px;translate:-50% 0;pointer-events:none;
   background:linear-gradient(var(--luz),transparent 96%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%)}
 .lampara{top:0;width:150px;height:28px;translate:-50% 0;background:#09080c;border-radius:0 0 16px 16px;border-bottom:6px solid var(--laton3)}
-.cartela{background:var(--marfil);color:var(--ct);padding:26px 34px 30px;box-shadow:0 10px 0 -4px #b9b19c,0 18px 30px rgba(0,0,0,.5)}
+.cartela{background:var(--marfil);color:var(--ct);padding:26px 34px 30px;box-shadow:none}
 .cartela b{display:block;font:900 42px/1.1 var(--f);margin-bottom:12px}
 .cartela span{display:block;font:400 32px/1.3 var(--f);color:var(--cg)}
 .cartela span+span{margin-top:6px}
-.oro{padding:22px;background:linear-gradient(135deg,var(--laton3),var(--laton2) 38%,var(--laton) 62%,var(--laton2));box-shadow:0 0 0 3px #5d4614,0 22px 44px rgba(0,0,0,.6)}
+.oro{padding:22px;background:linear-gradient(135deg,var(--laton3),var(--laton2) 38%,var(--laton) 62%,var(--laton2));box-shadow:0 0 0 3px #5d4614}
 .oro>.lienzo{width:100%;height:100%;background:#0e0c14;box-shadow:inset 0 0 0 3px #5d4614,inset 0 10px 30px rgba(0,0,0,.7);overflow:hidden;position:relative}
 .peana{background:linear-gradient(90deg,#4a405c,#2c2538 70%,#211c2b);box-shadow:0 -10px 0 #5a4f6e}
 #hud{position:absolute;left:110px;bottom:38px;font:400 28px var(--mono);color:var(--laton);display:flex;gap:18px;align-items:center}
@@ -55,7 +84,7 @@ html,body{margin:0;height:100%;background:var(--pared2);overflow:hidden}
 #notas h4{margin:0 0 8px;font:400 18px var(--mono);color:var(--laton2)}
 
 /* ---------- 1 · portada: el cartel de la exposición ---------- */
-.banderola{left:110px;top:0;width:1040px;height:850px;background:var(--marfil);color:var(--ct);padding:150px 70px 0;box-shadow:0 30px 50px rgba(0,0,0,.55)}
+.banderola{left:110px;top:0;width:1040px;height:850px;background:var(--marfil);color:var(--ct);padding:150px 70px 0;box-shadow:none}
 .banderola::before{content:"";position:absolute;left:-14px;right:-14px;top:0;height:26px;background:linear-gradient(var(--laton3),var(--laton2))}
 .banderola::after{content:"";position:absolute;left:0;right:0;bottom:-40px;height:40px;background:var(--marfil);clip-path:polygon(0 0,100% 0,100% 100%,50% 0,0 100%)}
 .banderola h1{font:400 232px/.9 var(--serif);margin:0;letter-spacing:-.01em}
@@ -80,8 +109,8 @@ html,body{margin:0;height:100%;background:var(--pared2);overflow:hidden}
 .s[data-ov="cambio"] .vieja .lienzo{transition:filter .8s ease}
 .s[data-ov="cambio"][data-at="2"] .vieja .lienzo{filter:grayscale(1) brightness(.5)}
 .sello{left:250px;top:330px;font:900 92px/1 var(--f);letter-spacing:.04em;color:var(--lacre);border:10px solid var(--lacre);padding:14px 30px 16px;background:rgba(20,17,28,.82);rotate:-9deg}
-.sello[data-at]{filter:none;scale:2.6;transition:opacity .12s ease-in,scale .28s cubic-bezier(.6,0,.9,.4)}
-.sello[data-at].visto{scale:1}
+.sello[data-at]{transform:translateZ(900px);transition:transform .3s cubic-bezier(.6,0,.9,.4),visibility 0s .3s}
+.s.on .sello[data-at].visto{transform:translateZ(24px);transition:transform .3s cubic-bezier(.6,0,.9,.4)}
 
 /* ---------- 6 · cifra: una pieza única en una sala vacía ---------- */
 .plinto{left:560px;top:690px;width:360px;height:238px}
@@ -90,7 +119,7 @@ html,body{margin:0;height:100%;background:var(--pared2);overflow:hidden}
 .unica{left:1080px;top:560px;width:640px}
 
 /* ---------- 8 · bucle: el recorrido de cuatro salas en el plano ---------- */
-.plano{left:110px;top:196px;width:1700px;height:700px;background:#cfc7b3;border:12px solid var(--ct);box-shadow:0 24px 44px rgba(0,0,0,.55);
+.plano{left:110px;top:196px;width:1700px;height:700px;background:#cfc7b3;border:12px solid var(--ct);box-shadow:none;
   background-image:repeating-linear-gradient(135deg,transparent 0 16px,rgba(23,22,28,.13) 16px 19px)}
 .plano .sala{position:absolute;width:838px;height:338px;padding:34px 44px;background:#fffaf0;color:var(--ct)}
 .plano .sala.a{left:0;top:0}.plano .sala.b{left:838px;top:0}.plano .sala.c{left:838px;top:338px}.plano .sala.d{left:0;top:338px}
@@ -108,7 +137,7 @@ html,body{margin:0;height:100%;background:var(--pared2);overflow:hidden}
 
 /* ---------- 10 · código: el manuscrito y el informe que lo comprueba ---------- */
 pre{margin:0;font:400 30px/1.5 var(--mono);white-space:pre-wrap}
-.hoja{left:110px;top:200px;width:820px;height:500px;background:var(--marfil);color:var(--ct);padding:40px 46px;box-shadow:0 0 0 14px #2a2233,0 0 0 17px #5a4f6e,0 26px 44px rgba(0,0,0,.6)}
+.hoja{left:110px;top:200px;width:820px;height:500px;background:var(--marfil);color:var(--ct);padding:40px 46px;box-shadow:0 0 0 14px #2a2233,0 0 0 17px #5a4f6e}
 .hoja .a{color:#8a2130}.hoja .c{color:#6b6577}
 .informe{left:990px;top:186px;width:820px;height:528px}
 .informe pre{padding:26px 34px;color:var(--marfil)}
@@ -117,7 +146,7 @@ pre{margin:0;font:400 30px/1.5 var(--mono);white-space:pre-wrap}
 
 /* ---------- 13 · frase: una placa grabada ---------- */
 .placa{left:210px;top:150px;width:1500px;height:520px;display:grid;place-items:center;text-align:center;padding:0 110px;
-  background:linear-gradient(160deg,#f3dc98,#c79f45 30%,#e2c06a 55%,#a9822e);box-shadow:inset 0 0 0 6px #8a6a22,inset 0 0 0 16px #dcb95f,inset 0 0 0 19px #8a6a22,0 26px 50px rgba(0,0,0,.6)}
+  background:linear-gradient(160deg,#f3dc98,#c79f45 30%,#e2c06a 55%,#a9822e);box-shadow:inset 0 0 0 6px #8a6a22,inset 0 0 0 16px #dcb95f,inset 0 0 0 19px #8a6a22}
 .placa blockquote{margin:0;font:400 138px/1.02 var(--serif);color:#3a2a08;text-shadow:0 2px 0 rgba(255,240,190,.75),0 -2px 1px rgba(60,40,0,.5)}
 .placa u{position:absolute;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0bf,#7a5c18);box-shadow:inset 0 0 0 2px #5d4614}
 .placa u::after{content:"";position:absolute;left:4px;right:4px;top:13px;height:4px;background:#4a370e;rotate:35deg}
@@ -125,7 +154,7 @@ pre{margin:0;font:400 30px/1.5 var(--mono);white-space:pre-wrap}
 .vispera span{font-size:36px;color:var(--ct)}
 
 /* ---------- 15 · vivo: la pieza que se mueve, tras un cordón ---------- */
-.marco{left:110px;top:196px;width:1200px;height:620px;background:linear-gradient(135deg,var(--laton3),var(--laton2) 38%,var(--laton) 62%,var(--laton2));box-shadow:0 0 0 3px #5d4614,0 22px 44px rgba(0,0,0,.6)}
+.marco{left:110px;top:196px;width:1200px;height:620px;background:linear-gradient(135deg,var(--laton3),var(--laton2) 38%,var(--laton) 62%,var(--laton2));box-shadow:0 0 0 3px #5d4614}
 .marco iframe{position:absolute;left:24px;top:24px;width:calc(100% - 48px);height:calc(100% - 48px);border:0;background:#14111c}
 .marco .planb{position:absolute;inset:24px;display:grid;place-items:center;text-align:center;padding:0 80px;background:#14111c;font:400 44px/1.25 var(--serif);color:var(--marfil)}
 .marco:not(.caido) .planb{display:none}
@@ -134,12 +163,12 @@ pre{margin:0;font:400 30px/1.5 var(--mono);white-space:pre-wrap}
 .cordon{left:-10px;top:756px;width:1420px;height:240px;pointer-events:none}
 
 /* ---------- 16 · cierre: la tienda y la salida ---------- */
-.balda{left:70px;top:700px;width:1190px;height:26px;background:linear-gradient(#6b5d82,#3a3149);box-shadow:0 14px 20px rgba(0,0,0,.5)}
+.balda{left:70px;top:700px;width:1190px;height:26px;background:linear-gradient(#6b5d82,#3a3149);box-shadow:none}
 .recuerdo{color:var(--ct);font:400 40px/1.12 var(--serif)}
-.postal{left:100px;top:440px;width:370px;height:250px;background:var(--marfil);padding:30px 34px;rotate:-4deg;box-shadow:0 10px 20px rgba(0,0,0,.5)}
+.postal{left:100px;top:440px;width:370px;height:250px;background:var(--marfil);padding:30px 34px;rotate:-4deg;box-shadow:none}
 .postal::after{content:"";position:absolute;right:22px;top:22px;width:64px;height:78px;border:4px dashed var(--laton2)}
 .postal q{quotes:none;display:block;margin-top:86px}
-.bolsa{left:520px;top:330px;width:330px;height:370px;background:#e8dfc8;padding:60px 28px 0;text-align:center;font-size:46px;box-shadow:0 10px 20px rgba(0,0,0,.5)}
+.bolsa{left:520px;top:330px;width:330px;height:370px;background:#e8dfc8;padding:60px 28px 0;text-align:center;font-size:46px;box-shadow:none}
 .bolsa::before{content:"";position:absolute;left:80px;top:-130px;width:170px;height:260px;border:14px solid #e8dfc8;border-bottom:0;border-radius:90px 90px 0 0;z-index:-1}
 .lamina{left:900px;top:350px;width:350px;height:350px;padding:16px}
 .lamina .lienzo{background:var(--marfil);display:grid;place-items:center;text-align:center;padding:0 16px;box-shadow:inset 0 0 0 3px #5d4614}
@@ -155,7 +184,7 @@ pre{margin:0;font:400 30px/1.5 var(--mono);white-space:pre-wrap}
 
 /* ---------- 2 · ponente: el retrato de quien guía la visita ---------- */
 .ovalo{left:230px;top:150px;width:480px;height:610px;padding:26px;border-radius:50%;
-  background:linear-gradient(135deg,var(--laton3),var(--laton2) 38%,var(--laton) 62%,var(--laton2));box-shadow:0 0 0 3px #5d4614,0 22px 44px rgba(0,0,0,.6)}
+  background:linear-gradient(135deg,var(--laton3),var(--laton2) 38%,var(--laton) 62%,var(--laton2));box-shadow:0 0 0 3px #5d4614}
 .retrato{position:relative;width:100%;height:100%;border-radius:50%;background:#0e0c14;box-shadow:0 0 0 3px #5d4614}
 .retrato::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 10px 40px rgba(0,0,0,.75)}
 .guia{left:860px;top:300px;width:900px;padding:40px 50px 46px}
@@ -179,7 +208,7 @@ pre{margin:0;font:400 30px/1.5 var(--mono);white-space:pre-wrap}
   background:linear-gradient(160deg,#f3dc98,#c79f45 30%,#e2c06a 55%,#a9822e);box-shadow:inset 0 0 0 3px #8a6a22}
 
 /* ---------- 7 · sección: el umbral de la sala siguiente ---------- */
-.s[data-ov="seccion"]::before{content:"";position:absolute;inset:0 0 138px;background:rgba(8,6,12,.45)}   /* la sala se queda a media luz */
+.s[data-ov="seccion"]::before{content:"";transform:translateZ(-50px);position:absolute;inset:0 0 138px;background:rgba(8,6,12,.45)}   /* la sala se queda a media luz */
 .parte{left:110px;top:226px;font:400 34px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--laton);border-top:6px solid var(--laton);padding-top:22px}
 .s[data-ov="seccion"] h1{left:104px;top:300px;margin:0;font:400 270px/1 var(--serif);
   background:linear-gradient(100deg,var(--laton3),var(--laton) 45%,var(--laton2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -187,7 +216,7 @@ pre{margin:0;font:400 30px/1.5 var(--mono);white-space:pre-wrap}
 .umbral{left:1230px;top:150px;width:640px;height:930px}
 
 /* ---------- 9 · columnas: el folleto de sala, abierto ---------- */
-.folleto{top:196px;width:850px;height:700px;padding:56px 64px 0;background:var(--marfil);color:var(--ct);box-shadow:0 24px 44px rgba(0,0,0,.55)}
+.folleto{top:196px;width:850px;height:700px;padding:56px 64px 0;background:var(--marfil);color:var(--ct);box-shadow:none}
 .folleto.izq{left:110px;background:linear-gradient(90deg,var(--marfil) 90%,#d9d1bb)}
 .folleto.der{left:960px;background:linear-gradient(90deg,#cfc7b3,#ebe4d2 9%,#ebe4d2)}
 .folleto svg{position:absolute;right:56px;top:48px;width:130px;height:130px}
@@ -204,7 +233,7 @@ pre.pasos .l{display:block;margin:0 -20px;padding:0 20px;transition:opacity .4s 
 .glosa{left:1200px;top:300px;width:610px;padding-top:34px}
 .glosa i{display:block;font:400 130px/.8 var(--serif);font-style:normal;color:var(--laton2);margin-bottom:22px}
 .cartela.glosa span{font-size:36px}
-.s[data-at="2"] .glosa[data-at="1"]{opacity:0}
+.s[data-at="2"] .glosa[data-at="1"]{visibility:hidden!important}
 
 /* ---------- 12 · figura: el original y sus reproducciones ---------- */
 .camino{left:110px;top:196px;width:1200px;height:700px}
@@ -214,13 +243,19 @@ pre.pasos .l{display:block;margin:0 -20px;padding:0 20px;transition:opacity .4s 
 .s[data-ov="sangre"] .foto{inset:0}
 .s[data-ov="sangre"] .foto::after{content:"";position:absolute;inset:0;border:28px solid;border-image:linear-gradient(135deg,var(--laton3),var(--laton2) 38%,var(--laton) 62%,var(--laton2)) 1;
   box-shadow:inset 0 0 0 3px #5d4614,inset 0 0 160px rgba(0,0,0,.7)}
-.s[data-ov="sangre"] .rotulo{left:110px;top:auto;bottom:124px;max-width:1500px;padding:34px 50px 40px;background:var(--marfil);box-shadow:0 10px 0 -4px #b9b19c,0 18px 30px rgba(0,0,0,.6)}
+.s[data-ov="sangre"] .rotulo{left:110px;top:auto;bottom:124px;max-width:1500px;padding:34px 50px 40px;background:var(--marfil);box-shadow:none}
 .s[data-ov="sangre"] .rotulo p{margin:0;font:400 92px/1.05 var(--serif);color:var(--ct)}
 
 @media (prefers-reduced-motion:reduce){
   .s.on{animation:none}
   :not(.s)[data-at],.sello[data-at],.s[data-ov="cambio"] .vieja .lienzo,pre.pasos .l{transition:none;scale:1}
 }
+/* El papel, con una luz que lo cruza. */
+.banderola,.cartela{background:linear-gradient(135deg,#fbf7ec,#ebe4d2)}
+.folleto.izq{background:linear-gradient(90deg,#fbf7ec,var(--marfil) 88%,#d9d1bb)}
+.folleto.der{background:linear-gradient(90deg,#cfc7b3,#ebe4d2 9%,#f7f1e2)}
+.plano .sala{background:linear-gradient(135deg,#fffcf4,#f6eedb)}
+.plano{background-color:transparent;background-image:repeating-linear-gradient(135deg,transparent 0 16px,rgba(23,22,28,.13) 16px 19px),linear-gradient(135deg,#d6cebb,#c6bda7)}
 </style>
 </head>
 <body>
@@ -489,6 +524,19 @@ Lo que dices en el segundo paso.</pre>
 const CHAPTERS = [{"long":"Apertura","min":0,"short":"Apertura"},{"long":"El problema","min":2,"short":"El problema"},{"long":"El bucle","min":3,"short":"El bucle"},{"long":"Cierre","min":1,"short":"Cierre"}];
 const STEPS = [{"ov":"portada","at":0,"t":"Portada","n":"<p>Portada. El título y de qué va: una charla se escribe en un sitio y se enseña en otro.</p>","ch":-1},{"ov":"ponente","at":0,"t":"Quién habla","n":"<p>Quién habla: un nombre, a qué se dedica y por qué le importa esto. Aquí va el tuyo, con tu foto.</p>","ch":-1},{"ov":"pregunta","at":0,"t":"¿Dónde está el texto?","n":"<p>Una pregunta a la sala. El texto de vuestra última charla, lo que ibais a decir en cada slide, ¿dónde está ahora? <b>[clic]</b></p>","ch":1},{"ov":"pregunta","at":1,"t":"¿Dónde está el texto? · En tres sitios","n":"<p>En las notas del deck, en un documento aparte y en vuestra cabeza. Y los tres dicen cosas distintas.</p>","ch":1},{"ov":"lista","at":0,"t":"Las señales","n":"<p>Tres señales de que el texto se ha perdido. La primera: la nota de la slide dice otra cosa que tú. <b>[clic]</b></p>","ch":1},{"ov":"lista","at":1,"t":"Las señales · Dos versiones","n":"<p>La segunda: hay dos versiones del deck y no sabes cuál es la buena. <b>[clic]</b></p>","ch":1},{"ov":"lista","at":2,"t":"Las señales · Lo ensayado","n":"<p>La tercera: lo mejor que dijiste en el ensayo no está escrito en ningún sitio.</p>","ch":1},{"ov":"cambio","at":0,"t":"Antes y después","n":"<p>Así se prepara casi siempre una charla. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":1,"t":"Antes y después · Lo de siempre","n":"<p>Se escribe en las notas de cada slide. Se ensaya, se cambia de palabra una frase, y la nota se queda vieja. Con dos versiones del deck, se queda vieja dos veces. <b>[clic]</b></p>","ch":1},{"ov":"cambio","at":2,"t":"Antes y después · La mejora","n":"<p>El texto vive en un guion, en un fichero. El deck solo dibuja. Una orden lleva el guion a las notas, y otra falla si el dibujo y el guion no cuentan los mismos pasos.</p>","ch":1},{"ov":"cifra","at":0,"t":"Una cifra","n":"<p>¿Cuántos sitios hay que tocar para cambiar una frase? <b>[clic]</b></p>","ch":1},{"ov":"cifra","at":1,"t":"Una cifra · Uno","n":"<p>Uno. El guion. Los decks que haya se ponen al día solos.</p>","ch":1},{"ov":"seccion","at":0,"t":"Segunda parte","n":"<p>Segunda parte. Hasta aquí, el problema. Desde aquí, cómo se trabaja: el bucle.</p>","ch":2},{"ov":"bucle","at":0,"t":"Cuatro pasos","n":"<p>El trabajo es un bucle de cuatro pasos. Primero, escribir: el guion, en Markdown. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":1,"t":"Cuatro pasos · Sincronizar","n":"<p>Segundo: sincronizar. El guion pasa a las notas de cada deck. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":2,"t":"Cuatro pasos · Revisar","n":"<p>Tercero: revisar. Se abre el deck con un panel encima y se puntúa cada slide, se tacha, se cambia, se comenta. <b>[clic]</b></p>","ch":2},{"ov":"bucle","at":3,"t":"Cuatro pasos · La ronda","n":"<p>Cuarto: la ronda. Todo lo anotado sale junto, como datos, y quien lo recibe lo aplica. Y se vuelve a empezar.</p>","ch":2},{"ov":"columnas","at":0,"t":"Qué va en cada sitio","n":"<p>Qué va en cada sitio. En el guion, lo que se dice: el texto, los clics y los minutos. <b>[clic]</b></p>","ch":2},{"ov":"columnas","at":1,"t":"Qué va en cada sitio · El deck","n":"<p>En el deck, lo que se ve: el dibujo, el orden y lo que aparece con cada clic.</p>","ch":2},{"ov":"codigo","at":0,"t":"Así se escribe","n":"<p>Esto es una slide en el guion: un título con su nombre, lo que se dice, y una línea en negrita por cada clic. <b>[clic]</b></p>","ch":2},{"ov":"codigo","at":1,"t":"Así se escribe · Y se comprueba","n":"<p>Y esto es lo que la comprueba. Si el guion dice tres pasos y el dibujo tiene dos, falla, y dice cuál.</p>","ch":2},{"ov":"pasos","at":0,"t":"Línea a línea","n":"<p>El mismo trozo de guion, ahora línea a línea. <b>[clic]</b></p>","ch":2},{"ov":"pasos","at":1,"t":"Línea a línea · El título","n":"<p>El título lleva el nombre de la slide. Ese nombre es lo que une el guion con el dibujo. <b>[clic]</b></p>","ch":2},{"ov":"pasos","at":2,"t":"Línea a línea · Los clics","n":"<p>Y cada línea en negrita es un clic: lo que hay debajo se dice cuando aparece.</p>","ch":2},{"ov":"figura","at":0,"t":"El camino del texto","n":"<p>El camino del texto, en un dibujo: del guion salen las notas de todos los decks. <b>[clic]</b></p>","ch":2},{"ov":"figura","at":1,"t":"El camino del texto · Nunca al revés","n":"<p>Y nunca al revés. Lo que se cambia en un deck no vuelve al guion: se cambia en el guion.</p>","ch":2},{"ov":"frase","at":0,"t":"La frase","n":"<p>La frase que más se oye la víspera de una charla: «luego lo cambio en las slides». Y no se cambia.</p>","ch":2},{"ov":"sangre","at":0,"t":"La sala","n":"<p>Una imagen que habla sola: la sala, vista desde donde hablas. Ellos no ven el guion. Lo oyen.</p>","ch":2},{"ov":"vivo","at":0,"t":"En vivo","n":"<p>Una slide puede llevar dentro algo vivo: una terminal, una página, una aplicación. <b>[clic]</b></p>","ch":2},{"ov":"vivo","at":1,"t":"En vivo · Con su plan B","n":"<p>Aquí hay una página de verdad, contando. Si lo de dentro no responde, la slide enseña su plan B y la charla sigue.</p>","ch":2},{"ov":"cierre","at":0,"t":"Para llevar","n":"<p>Tres cosas para llevar. El texto, en un sitio. El dibujo, en otro. Y una orden que comprueba que cuentan lo mismo. <b>[clic]</b></p>","ch":3},{"ov":"cierre","at":1,"t":"Para llevar · Gracias","n":"<p>Gracias. Preguntas.</p>","ch":3}];
 /*GUION:fin*/
+</script>
+<script>
+{
+// El relieve: a cada pieza se le ponen los lados. [selector, fondo, color de los lados]
+const RELIEVE = [['.oro,.marco', 60, 'linear-gradient(90deg,#8a6a22,#5d4614)'], ['.placa', 60, '#8a6a22'], ['.peana', 230, '#2f2740'], ['.balda', 190, '#4a405c'], ['.cartela', 40, '#b9b19c'], ['.hoja', 60, '#2a2233'],
+  ['.banderola', 40, '#cfc7b3'], ['.plano', 60, '#17161c'], ['.plano .muro', 34, '#2b2935'], ['.urna,.vitrina', 180, 'rgba(244,239,226,.1)'], ['.bolsa', 60, '#b5aa8c'], ['.barra', 60, '#5d4614']];
+for (const [que, d, k] of RELIEVE) for (const e of document.querySelectorAll(que)) {
+  e.classList.add('solido');
+  if (que === '.plano .muro') e.style.transform = `translateZ(${d}px)`;
+  e.insertAdjacentHTML('beforeend', [...(/oro|placa|hoja|banderola|plano$|cartela/.test(que) ? 's' : ''), 'l', 'r', 't', 'b'].map((c) => `<i class="canto ${c}" style="--d:${d}px;--k:${k}"></i>`).join(''));
+}
+for (const s of document.querySelectorAll('.s')) s.insertAdjacentHTML('afterbegin', '<div class="cuarto"><i class="fondo"></i><i class="lado izq"></i><i class="lado der"></i><i class="losas"></i></div>');
+}
 </script>
 <script src="../motor.js"></script>
 </body>
