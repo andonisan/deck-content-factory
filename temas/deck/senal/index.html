@@ -210,7 +210,7 @@ const PASO = {
   cierre: (a) => [ONDA(9), [0, a ? 800 : 560, 1920, a ? 240 : 420], a ? 70 : 110, 0],
 };
 let fin = PASO.portada(), alt = Float32Array.from(fin[0], (v) => v * fin[2]), caja = [...fin[1]], ruido = fin[3], ultimo = 0;
-addEventListener('paso', () => { const s = document.querySelector('.s.on'); fin = PASO[s.dataset.ov](+s.dataset.at); if (quieto) pinta(0, 1); });
+addEventListener('paso', () => { const s = document.querySelector('.s.on'); if (!s) return; fin = PASO[s.dataset.ov](+s.dataset.at); if (quieto) pinta(0, 1); });
 function pinta(ms, k) {
   const t = ms / 1000, [forma, sitio, alto, meta] = fin;
   ruido += (meta - ruido) * k;
