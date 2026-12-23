@@ -3,6 +3,7 @@
   "idea": "Papel pintado y tijera: cada slide es un mural de algas, hojas y soles recortados en color plano, y cada clic pega un papel más.",
   "origen": "Nuevo",
   "cuando": "Para charlas de ideas, producto o personas, con un público que no es técnico o a primera hora, en una sala con luz. No para tablas ni para una charla que pida gravedad.",
+  "codigo": {"vale": "bien", "por": "Mucho contraste y paneles grandes, sin nada encima del texto."},
   "fuentes": [
     "Bowlby One",
     "Figtree",

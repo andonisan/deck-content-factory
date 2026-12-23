@@ -3,6 +3,7 @@
   "idea": "Un relieve de líneas que no para de moverse: empieza siendo ruido, y en cada paso se levanta hasta dibujar lo que se cuenta y acaba en calma.",
   "origen": "Nuevo",
   "cuando": "Para abrir o cerrar un evento, para charlas de datos, observabilidad o sonido, y para quien habla más de lo que escribe. No para slides con mucho texto ni para un proyector flojo: son líneas finas sobre fondo oscuro.",
+  "codigo": {"vale": "bien", "por": "Fondo liso hasta el pie: termina el código por encima de la onda."},
   "fuentes": [
     "Red Hat Display",
     "Red Hat Mono"

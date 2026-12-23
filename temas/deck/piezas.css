@@ -1,0 +1,38 @@
+/* El aspecto de las piezas de piezas.js. Va antes del <style> del deck, que puede cambiar los colores:
+   .pz-codigo,.pz-terminal,.pz-traza,.pz-zoom{--pz-fondo:#…;--pz-tinta:#…}. De serie llevan su propio
+   panel oscuro, que se lee igual sobre un tema claro que sobre uno oscuro, y la letra --mono del tema.
+   La medida la pone la slide: la pieza ocupa el ancho que le dejen y el alto que se le dé. */
+.pz-codigo,.pz-terminal,.pz-traza,.pz-zoom{
+  --pz-fondo:#11141d;--pz-tinta:#eef1f8;--pz-tenue:#98a2b8;--pz-acento:#ffd166;--pz-mal:#ff8b80;--pz-bien:#5fe08f;
+  --pz-cla:#8fb8ff;--pz-cad:#a5e3a1;--pz-num:#ffc48a;--pz-com:#98a2b8;--pz-tip:#6fdcd6;--pz-fun:#dcb8ff;
+  position:relative;box-sizing:border-box;min-width:0;min-height:0;overflow:hidden;text-align:left;color:var(--pz-tinta);background:var(--pz-fondo);border-radius:16px;
+  font:400 34px/1.5 var(--mono,ui-monospace),ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;letter-spacing:0;text-transform:none;font-variant-ligatures:none}
+.pz-vista{height:100%;box-sizing:border-box;overflow:hidden}
+.pz-codigo>.pz-vista{padding:40px 48px;white-space:pre;position:relative}
+.pz-l{display:block;transition:opacity .3s}
+.con-foco .pz-l{opacity:.42}.con-foco .pz-l.si{opacity:1}
+.pz-cla{color:var(--pz-cla)}.pz-cad{color:var(--pz-cad)}.pz-num{color:var(--pz-num)}.pz-com{color:var(--pz-com)}.pz-tip{color:var(--pz-tip)}.pz-fun{color:var(--pz-fun)}
+.pz-bien{color:var(--pz-bien)}.pz-mal{color:var(--pz-mal)}
+.pz-terminal>.pz-vista{display:flex;flex-direction:column}
+.pz-barra{display:flex;flex:none;align-items:center;gap:10px;height:56px;padding:0 24px;border-bottom:1px solid color-mix(in srgb,var(--pz-tinta) 16%,transparent)}
+.pz-barra span{width:14px;height:14px;border-radius:50%;background:color-mix(in srgb,var(--pz-tinta) 28%,transparent)}
+.pz-barra em{margin-left:12px;font-style:normal;font-size:28px;line-height:1;color:var(--pz-tenue)}
+.pz-salida{flex:1;min-height:0;overflow:hidden;padding:26px 36px 32px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pz-signo{color:var(--pz-acento)}
+.pz-cursor{display:inline-block;width:.55em;height:1.05em;margin-left:.1em;vertical-align:-.16em;background:var(--pz-tinta);animation:pz-late 1.1s steps(1) infinite}
+@keyframes pz-late{50%{opacity:0}}
+.pz-zoom>.pz-vista{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.pz-zoom>.pz-vista>:is(img,svg,video){display:block;width:100%;height:100%}
+.pz-marca{position:absolute;border-radius:4px;box-shadow:0 0 0 9999px #0009;outline:3px solid var(--pz-acento);transition:all .9s cubic-bezier(.4,0,.2,1)}
+.pz-traza>.pz-vista{padding:24px 40px}
+.pz-traza{font-size:30px;line-height:1.2}
+.pz-span{display:grid;grid-template-columns:38% 1fr;align-items:center;height:70px;color:var(--pz-tinta);border-bottom:1px solid color-mix(in srgb,var(--pz-tinta) 12%,transparent)}
+.pz-span:last-child{border-bottom:0}
+.pz-nombre{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:20px}
+.pz-carril{position:relative;height:100%;overflow:hidden}
+.pz-tramo{position:absolute;top:17px;bottom:17px;border-radius:5px;background:var(--pz-cla);transition:left .8s,width .8s}
+.pz-span.pz-mal .pz-tramo{background:var(--pz-mal)}.pz-span.pz-bien .pz-tramo{background:var(--pz-bien)}
+.pz-dura{position:absolute;top:50%;transform:translateY(-50%);font-size:28px;white-space:nowrap;color:var(--pz-tenue)}
+.pz-dura.dentro{color:var(--pz-fondo)}
+.quieta,.quieta *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.pz-vista,.pz-vista *{transition:none!important;animation:none!important}}

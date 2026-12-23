@@ -4,6 +4,7 @@
   "tresd": "Un museo se recorre. Con paredes, suelo y piezas con relieve, pasar de slide es girarse hacia la sala de al lado, y cada marco pesa.",
   "origen": "Portado del deck «Museo» de una charla",
   "cuando": "Para una charla que repasa costumbres que se quieren jubilar, con humor y un «antes y después» en cada bloque. No encaja en una charla de muchos datos o de código largo: cada sala enseña una sola pieza.",
+  "codigo": {"vale": "corto", "por": "Una pieza en su marco y su cartela: un fragmento por slide."},
   "fuentes": [
     "DM Serif Display",
     "Outfit",

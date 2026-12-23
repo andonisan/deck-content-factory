@@ -29,6 +29,7 @@ node bin/factory.mjs steps <charla>           # las slides y los pasos que ve el
 node bin/factory.mjs new <carpeta> --name "…" # una charla nueva desde template/
 node bin/factory.mjs new <carpeta> --tema comic  # lo mismo, con el aspecto de un tema de temas/
 node bin/factory.mjs temas                    # los temas que hay, con su idea en una línea
+node bin/factory.mjs temas --codigo           # los que valen para enseñar código, y por qué
 ```
 
 El review abre el navegador solo, como Plannotator (`open` en macOS, `xdg-open` en Linux, `start` en Windows). No lo abre con `--no-open`, con `DECK_FACTORY_NO_OPEN=1` ni si está definida `CI`. El puerto de `--port` o de `reviewPort` es el preferido: si está ocupado (otro review, otra charla), usa el siguiente libre hasta 20 más allá y, si no, el que dé el sistema. La URL de verdad sale siempre por la salida de error; con `--wait`, stdout queda solo para la ronda.
@@ -77,6 +78,8 @@ node bin/factory.mjs new ../mi-charla --name "Mi charla" --tema metro
 ```
 
 La charla nueva lleva el deck del tema, sus fuentes y la charla de muestra entera, guion incluido, así que `check` pasa desde el primer momento. Las dieciséis slides de muestra son el patrón de cada tipo: para una slide tuya, copia la `<section>` del tipo que más se le parezca, cámbiale el `data-ov` y el contenido, y escribe su texto en el guion. Un tema da el aspecto y un ejemplo de cada tipo de slide; el dibujo de cada slide de tu charla sigue siendo trabajo de diseño, sobre todo en los temas que son un solo dibujo (metro, mapa, anillos, lazo).
+
+Para enseñar código, todos los temas traen cuatro piezas que se escriben en HTML: código que cambia de un clic a otro, una terminal grabada, un zoom sobre una captura o un vídeo y la traza de una petición. Los ejemplos están en `temas/deck/piezas.html` y cómo se usan, en `temas/README.md`.
 
 ## Una terminal en la slide
 

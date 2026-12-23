@@ -31,7 +31,7 @@ for (const tema of temas) {
         assert.doesNotMatch(texto.replaceAll('http://www.w3.org/', ''), /(?:src|href|url\()\s*=?\s*["']?https?:\/\//, `${fichero} carga algo de la red`);
         for (const [, fuente] of texto.matchAll(/assets\/([\w.-]+\.woff2)/g)) assert.ok(existsSync(join(deck, 'assets', fuente)), `falta la fuente ${fuente}`);
       }
-      for (const fichero of ['index.html', 'motor.js', 'vivo.html']) assert.ok(existsSync(join(deck, fichero)), `falta deck/${fichero}`);
+      for (const fichero of ['index.html', 'motor.js', 'piezas.js', 'piezas.css', 'vivo.html']) assert.ok(existsSync(join(deck, fichero)), `falta deck/${fichero}`);
       assert.equal(JSON.parse(readFileSync(join(charla, 'talk.json'), 'utf8')).tema, tema);
       const check = factory('check', charla);
       assert.equal(check.status, 0, check.stdout + check.stderr);

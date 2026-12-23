@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El guion manda · Periódico</title>
+<link rel="stylesheet" href="../piezas.css">
 <style>
 /* Periódico. La charla sale en portada: cada slide es una página de un diario de papel salmón, con sus titulares, su foto de trama y su última hora. */
 @font-face{font-family:"Playfair";font-weight:900;src:url(../assets/playfair-display-latin-900-normal.woff2) format("woff2")}
@@ -202,6 +203,7 @@ man.children[1].textContent = 'El Diario del Guion';
 addEventListener('paso', () => { man.children[0].textContent = document.querySelector('.s.on').dataset.sec; });
 }
 </script>
+<script src="../piezas.js"></script>
 <script src="../motor.js"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@
   "idea": "La charla sale en portada: cada slide es una página de un diario de papel salmón, con sus titulares, su foto de trama y su última hora.",
   "origen": "Nuevo",
   "cuando": "Para contar un caso, unos resultados o un cambio a negocio y a técnicos a la vez: el titular dice la idea y el resto la sostiene. No para una charla muy visual ni para un tono íntimo.",
+  "codigo": {"vale": "bien", "por": "El bloque ocupa la página entera, 72 caracteres, y el adorno no compite."},
   "fuentes": [
     "Playfair Display",
     "Newsreader",

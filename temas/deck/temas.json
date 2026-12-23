@@ -6,6 +6,10 @@
   "idea": "El de la plantilla: oscuro, una tipografía y nada más. Es la referencia de estructura de los demás.",
   "origen": "La plantilla de la factory",
   "cuando": "Para empezar una charla sin decidir todavía cómo se ve.",
+  "codigo": {
+   "vale": "bien",
+   "por": "Fondo liso y todo el ancho para el código."
+  },
   "fuentes": [
    "Outfit",
    "JetBrains Mono"
@@ -18,6 +22,10 @@
   "idea": "Un solo dibujo de anillos concéntricos con el guion en el centro y lo que se escapa fuera, en discontinuo; la cámara es el viewBox y cada slide se acerca o se aleja del centro.",
   "origen": "Portado de la propuesta «Anillos» de una charla",
   "cuando": "Para una charla que cuenta capas alrededor de una idea central (prácticas, comprobaciones, un proceso que crece hacia fuera), con pocas palabras por slide. No encaja con tablas, listas largas ni bloques de código de más de cuatro líneas: el texto va escrito sobre los anillos.",
+  "codigo": {
+   "vale": "no",
+   "por": "El texto va en curva y no hay sitio recto para un bloque."
+  },
   "fuentes": [
    "Syne",
    "JetBrains Mono"
@@ -30,6 +38,10 @@
   "idea": "La charla se juega como una aventura conversacional: cada slide es una sala dibujada a píxel, y cada clic es la orden que teclea quien juega y lo que el juego le contesta.",
   "origen": "Portado de la propuesta «Aventura» de una charla",
   "cuando": "Para charlas que enseñan un recorrido o una herramienta paso a paso, ante un público técnico con ganas de jugar. No para una sala que espera sobriedad, ni para slides con mucho dato o con texto largo.",
+  "codigo": {
+   "vale": "corto",
+   "por": "El código va en una nota de media pantalla."
+  },
   "fuentes": [
    "Pixelify Sans",
    "VT323",
@@ -44,6 +56,10 @@
   "tresd": "Repartir, levantar y dar la vuelta son gestos en tres dimensiones: en plano, una carta tapada es un dibujo; aquí está tumbada en la mesa y se levanta al hacer clic.",
   "origen": "Nuevo",
   "cuando": "Para charlas con un puñado de ideas del mismo peso, comparaciones y procesos de tres o cuatro pasos, ante cualquier público. No para un hilo continuo sin piezas sueltas, ni para tablas.",
+  "codigo": {
+   "vale": "corto",
+   "por": "Cabe en una carta: hasta unas ocho líneas."
+  },
   "fuentes": [
    "Abril Fatface",
    "Alegreya Sans",
@@ -57,6 +73,10 @@
   "idea": "Un grafo vivo detrás de todas las slides: empieza hecho un ovillo de barro y la charla lo desenreda paso a paso, hasta dejarlo limpio en el cierre.",
   "origen": "Portado del deck antiguo «Bola de barro» de una charla",
   "cuando": "Para charlas de arquitectura, deuda técnica, refactorización u orden en el código, que cuentan cómo se pasa del lío a la estructura. No encaja con slides muy densas o con tablas: el grafo necesita sitio y quita protagonismo al texto largo.",
+  "codigo": {
+   "vale": "corto",
+   "por": "32 caracteres por línea y sin panel que separe el código del fondo."
+  },
   "fuentes": [
    "Bricolage Grotesque",
    "JetBrains Mono"
@@ -69,6 +89,10 @@
   "idea": "Cada slide es un cartel tipográfico de la misma campaña: letra enorme que sangra por los bordes, una retícula de doce columnas y tres tintas planas que se sobreimprimen como en serigrafía.",
   "origen": "Nuevo",
   "cuando": "Para una charla de ideas rotundas y pocas palabras por slide, en una sala grande. No para una charla con tablas, mucho código o capturas: aquí no cabe nada que no sea letra.",
+  "codigo": {
+   "vale": "no",
+   "por": "El título ocupa el lateral entero y compite con el código."
+  },
   "fuentes": [
    "Big Shoulders Display",
    "Barlow",
@@ -82,6 +106,10 @@
   "idea": "Cada slide es una página de tebeo, y lo que aún no ha pasado está dibujado a lápiz hasta que su clic lo entinta.",
   "origen": "Portado del deck «Cómic» de una charla",
   "cuando": "Para charlas que cuentan una historia con un antes y un después, con humor y ante un público que viene a pasarlo bien. No para una sala que espera sobriedad, ni para slides con mucho dato o mucho código.",
+  "codigo": {
+   "vale": "corto",
+   "por": "36 caracteres por línea: una idea por viñeta."
+  },
   "fuentes": [
    "Bangers",
    "Comic Neue",
@@ -95,6 +123,10 @@
   "idea": "La charla es un concurso de la tele jugado con la sala: cada slide pregunta y la respuesta se destapa en un panel que gira, en un plató de focos y bombillas.",
   "origen": "Portado de la propuesta «Concurso» de una charla",
   "cuando": "Para charlas que se apoyan en preguntas a la sala y en revelar la respuesta, con un público con ganas de jugar. No para una charla densa de datos ni para un tono sobrio o institucional.",
+  "codigo": {
+   "vale": "corto",
+   "por": "Una tarjeta y una pista: para adivinar qué falla, no para leer un fichero."
+  },
   "fuentes": [
    "Anton",
    "Barlow",
@@ -108,6 +140,10 @@
   "idea": "Detrás de todas las slides hay un cielo de 120 estrellas que en cada paso se recolocan y trazan sus líneas para dibujar lo que se cuenta: una página, una interrogación, un «1», cuatro estrellas que se encienden, un anillo alrededor de lo vivo.",
   "origen": "Portado del deck antiguo «Constelación» de una charla",
   "cuando": "Para una charla con pocas ideas grandes y tiempo para mirarlas, de noche o en una sala a oscuras. No encaja en una charla de tablas o de mucho texto por slide: la figura necesita media pantalla libre.",
+  "codigo": {
+   "vale": "corto",
+   "por": "Letra fina y mucho aire: tres o cuatro líneas."
+  },
   "fuentes": [
    "Cormorant Garamond",
    "Outfit",
@@ -121,6 +157,10 @@
   "idea": "La charla es un hilo de mensajes: cada slide abre con una pregunta que llega, lo de siempre contesta y se tacha con su motivo, y la máquina contesta con una orden y su salida.",
   "origen": "Portado de la propuesta «Contesta» de una charla",
   "cuando": "Para charlas técnicas que oponen la costumbre a una herramienta que responde sola, ante un público que vive en chats y terminales. No para charlas de mucho dato, de una idea abstracta sin orden que la conteste, ni para una sala que espera solemnidad.",
+  "codigo": {
+   "vale": "corto",
+   "por": "El código va dentro de un mensaje: 30 caracteres por línea."
+  },
   "fuentes": [
    "Schibsted Grotesk",
    "JetBrains Mono"
@@ -133,6 +173,10 @@
   "idea": "La charla montada como un documental: formato panorámico entre bandas negras, cada slide un plano con su rótulo y su subtítulo, y cartelas en blanco sobre negro entre capítulos.",
   "origen": "Portado de la propuesta «Documental» de una charla",
   "cuando": "Para charlas que cuentan un caso o una historia con voz de narrador, con pocas palabras en pantalla y una sala a oscuras. No para slides densas, con tablas o mucho código, ni para una sala muy iluminada: el formato se come un cuarto de la altura.",
+  "codigo": {
+   "vale": "corto",
+   "por": "Media pantalla y poca luz: enseña una prueba, no un fichero."
+  },
   "fuentes": [
    "Instrument Serif",
    "Barlow",
@@ -146,6 +190,10 @@
   "idea": "La charla ocurre en el escritorio de un ordenador: empieza lleno de ventanas y se va ordenando hasta que queda una.",
   "origen": "Portado de la propuesta «Escritorio» de una charla",
   "cuando": "Para charlas sobre herramientas, flujo de trabajo u orden, ante gente que vive delante de una pantalla. No para un tema solemne ni para una charla con muchas fotos o gráficas: las ventanas compiten con ellas.",
+  "codigo": {
+   "vale": "bien",
+   "por": "Ventanas: el fichero y la terminal son lo que parecen."
+  },
   "fuentes": [
    "Bricolage Grotesque",
    "JetBrains Mono",
@@ -159,6 +207,10 @@
   "idea": "Slides en tres dimensiones de verdad: cada una es un escenario con volumen, y al avanzar la cámara vuela de una a la siguiente.",
   "origen": "Nuevo",
   "cuando": "Para una apertura o una charla corta que quiere impresionar, y para ideas que ganan con profundidad: capas, piezas, comparaciones. No para un equipo sin aceleración gráfica ni para quien se marea con facilidad: el vuelo ocupa toda la pantalla.",
+  "codigo": {
+   "vale": "no",
+   "por": "El panel se inclina con la perspectiva, y el código inclinado cansa."
+  },
   "fuentes": [
    "Red Hat Display",
    "Red Hat Mono"
@@ -172,6 +224,10 @@
   "idea": "Una costa grabada en madera por la que pasa un día entero: la charla empieza al amanecer y acaba de noche, con el faro encendido.",
   "origen": "Nuevo",
   "cuando": "Para una charla tranquila que cuenta un recorrido, una retrospectiva o un aprendizaje, y para cerrar un evento. No para una charla rápida de datos: pide silencio y pocas palabras.",
+  "codigo": {
+   "vale": "corto",
+   "por": "El paisaje rodea el panel: una slide de código suelta, no veinte."
+  },
   "fuentes": [
    "Shippori Mincho B1",
    "JetBrains Mono"
@@ -184,6 +240,10 @@
   "idea": "La charla es un fanzine fotocopiado: titulares de letras recortadas, hojas mecanografiadas pegadas con cinta, tachones de rotulador y una tinta rosa de risografía que se sale del registro.",
   "origen": "Nuevo",
   "cuando": "Para charlas con opinión, de comunidad o de taller, que quieren sonar hechas a mano y con ganas ante un público cómplice. No para una sala corporativa que espera sobriedad, ni para slides con tablas o mucho dato fino.",
+  "codigo": {
+   "vale": "corto",
+   "por": "La hoja va torcida: bien para un fragmento con una flecha."
+  },
   "fuentes": [
    "Anton",
    "DM Serif Display",
@@ -198,6 +258,10 @@
   "idea": "Una tarjeta de tarea no sale nunca de escena: cada slide le añade un evento a su historial y al final, cerrada, es el resumen de la charla.",
   "origen": "Portado de la propuesta «Issue» de una charla",
   "cuando": "Para charlas sobre un cambio concreto contado de principio a fin: un arreglo, una mejora, un flujo de trabajo. No para charlas largas con muchas slides (el historial no cabe) ni para las que necesitan todo el ancho en cada pantalla.",
+  "codigo": {
+   "vale": "corto",
+   "por": "La ficha de la izquierda se queda con un tercio del ancho."
+  },
   "fuentes": [
    "Bricolage Grotesque",
    "JetBrains Mono"
@@ -210,6 +274,10 @@
   "idea": "Una sola cinta en ∞ y una cámara: cada slide es un encuadre de la misma figura, y el contenido cuelga de la cinta.",
   "origen": "Portado del deck «Lazo» de una charla",
   "cuando": "Para una charla que cuenta un recorrido o un ciclo, con pocas palabras por slide. No encaja con slides densas, tablas o mucho código: la cinta se come sitio.",
+  "codigo": {
+   "vale": "corto",
+   "por": "La cinta deja poco sitio: 32 caracteres por línea."
+  },
   "fuentes": [
    "Unbounded",
    "Outfit",
@@ -223,6 +291,10 @@
   "idea": "La charla es una sola carta dibujada a tinta: cada slide es un lugar al que llega la ruta, y lo que aún no se ha visitado es tierra incógnita a trazo discontinuo que se cartografía al llegar.",
   "origen": "Portado de la propuesta «Mapa» de una charla",
   "cuando": "Para una charla que es un recorrido por un territorio que la sala no conoce: una introducción, un caso contado de principio a fin, una exploración. No para una charla de muchos datos y gráficas, ni para una con mucho código: la leyenda aguanta un trozo, no una pantalla entera.",
+  "codigo": {
+   "vale": "no",
+   "por": "El dibujo pasa por todas partes y tapa o rodea el bloque."
+  },
   "fuentes": [
    "IM Fell English SC",
    "IM Fell English",
@@ -238,6 +310,10 @@
   "tresd": "Los bloques son volumen: dibujados en plano se intuyen, y al girar se ve qué se apoya en qué. La maqueta se puede girar arrastrando.",
   "origen": "Nuevo",
   "cuando": "Para charlas de arquitectura, plataforma o producto en las que algo se monta por partes, y para un público mezclado: se entiende sin leer. No para textos largos ni para un tono grave.",
+  "codigo": {
+   "vale": "bien",
+   "por": "Paneles grandes y planos; las piezas se quedan debajo."
+  },
   "fuentes": [
    "Lexend",
    "JetBrains Mono"
@@ -250,6 +326,10 @@
   "idea": "La charla es la línea 1 de una red inventada: cada slide es una parada del plano, lo que aparece se traza o se enciende, y una tira al pie dice dónde estás y cuál es la próxima.",
   "origen": "Nuevo",
   "cuando": "Para charlas con un recorrido claro, de un punto a otro y con etapas: procesos, migraciones, tutoriales. No para una charla de ideas sueltas sin orden, ni cuando no quieres que la sala vea cuánto queda.",
+  "codigo": {
+   "vale": "bien",
+   "por": "Fondo claro y limpio; la línea del pie dice por dónde vas sin estorbar."
+  },
   "fuentes": [
    "Barlow",
    "Doto",
@@ -264,6 +344,10 @@
   "tresd": "Un museo se recorre. Con paredes, suelo y piezas con relieve, pasar de slide es girarse hacia la sala de al lado, y cada marco pesa.",
   "origen": "Portado del deck «Museo» de una charla",
   "cuando": "Para una charla que repasa costumbres que se quieren jubilar, con humor y un «antes y después» en cada bloque. No encaja en una charla de muchos datos o de código largo: cada sala enseña una sola pieza.",
+  "codigo": {
+   "vale": "corto",
+   "por": "Una pieza en su marco y su cartela: un fragmento por slide."
+  },
   "fuentes": [
    "DM Serif Display",
    "Outfit",
@@ -277,6 +361,10 @@
   "idea": "Un panel de salidas de paletas: las letras giran hasta componer la slide, y lo que llega con cada clic entra como un cambio de última hora.",
   "origen": "Nuevo",
   "cuando": "Para charlas de procesos, plazos, despliegues o viajes, y para quien quiere que cada clic suene a algo que cambia. No para textos largos, matices ni fotos: todo va en mayúsculas y por filas.",
+  "codigo": {
+   "vale": "corto",
+   "por": "Mayúsculas y casillas en los títulos; para código, usa las piezas."
+  },
   "fuentes": [
    "Barlow Condensed",
    "JetBrains Mono"
@@ -289,6 +377,10 @@
   "idea": "El escenario está cortado en dos mundos: con el clic, una raya barre la pantalla y la mejora (pantalla, monoespaciada) le quita su parte al papel de lo de siempre, que se apaga y dice por qué caduca.",
   "origen": "Portado de la propuesta «Partida» de una charla",
   "cuando": "Para charlas de oficio que contrastan una forma de trabajar con otra, slide a slide. No encaja con una charla sin un «antes» que señalar, ni con una de una sola idea larga: el barrido repetido cansa si no hay slides que lo rompan.",
+  "codigo": {
+   "vale": "corto",
+   "por": "La mitad de la pantalla es para la máquina: 31 caracteres por línea."
+  },
   "fuentes": [
    "Newsreader",
    "JetBrains Mono"
@@ -301,6 +393,10 @@
   "idea": "La charla sale en portada: cada slide es una página de un diario de papel salmón, con sus titulares, su foto de trama y su última hora.",
   "origen": "Nuevo",
   "cuando": "Para contar un caso, unos resultados o un cambio a negocio y a técnicos a la vez: el titular dice la idea y el resto la sostiene. No para una charla muy visual ni para un tono íntimo.",
+  "codigo": {
+   "vale": "bien",
+   "por": "El bloque ocupa la página entera, 72 caracteres, y el adorno no compite."
+  },
   "fuentes": [
    "Playfair Display",
    "Newsreader",
@@ -314,6 +410,10 @@
   "idea": "Toda la charla cabe en una sola pizarra de tiza: lo que llega con cada clic se traza a mano, y lo de la slide anterior sigue ahí, mal borrado.",
   "origen": "Nuevo",
   "cuando": "Para charlas que explican: un proceso, un esquema, una idea que se construye paso a paso ante un público que viene a entender. No para slides con mucha foto o mucho dato en tabla, ni para una sala que espera un acabado corporativo.",
+  "codigo": {
+   "vale": "corto",
+   "por": "Letra a mano, 25 caracteres por línea: para un esquema, no para un fichero."
+  },
   "fuentes": [
    "Kalam",
    "Architects Daughter"
@@ -326,6 +426,10 @@
   "idea": "La charla es un juego de planos: cada slide es una lámina con sus cotas, sus vistas y su cajetín, y lo que llega con un clic se delinea trazo a trazo.",
   "origen": "Nuevo",
   "cuando": "Para charlas de ingeniería, arquitectura de software o proceso, donde gusta la precisión y cada cosa lleva su medida. No para una charla emotiva o de producto, ni para slides con fotos o mucho texto corrido.",
+  "codigo": {
+   "vale": "bien",
+   "por": "Fondo blanco y cotas para señalar líneas. Deja libre el cajetín, abajo a la derecha."
+  },
   "fuentes": [
    "Jura",
    "Share Tech Mono",
@@ -339,6 +443,10 @@
   "idea": "No hay slides: la charla entera es una petición de cambios que la sala revisa a pantalla completa, commit a commit, con un diff a sangre por slide y comentarios de revisión en línea.",
   "origen": "Portado de la propuesta «PR» de una charla",
   "cuando": "Para charlas de ingeniería, revisión de código, procesos o calidad ante gente que revisa diffs a diario, sobre todo si se cuenta un antes y un después. No para un público no técnico, ni para una charla de historias, fotos o mucho texto corrido.",
+  "codigo": {
+   "vale": "bien",
+   "por": "Cada slide es un diff con su comentario al lado: sirve para contar un cambio."
+  },
   "fuentes": [
    "Bricolage Grotesque",
    "JetBrains Mono"
@@ -351,6 +459,10 @@
   "idea": "Papel pintado y tijera: cada slide es un mural de algas, hojas y soles recortados en color plano, y cada clic pega un papel más.",
   "origen": "Nuevo",
   "cuando": "Para charlas de ideas, producto o personas, con un público que no es técnico o a primera hora, en una sala con luz. No para tablas ni para una charla que pida gravedad.",
+  "codigo": {
+   "vale": "bien",
+   "por": "Mucho contraste y paneles grandes, sin nada encima del texto."
+  },
   "fuentes": [
    "Bowlby One",
    "Figtree",
@@ -364,6 +476,10 @@
   "idea": "Cada slide es una hoja mecanografiada y corregida a boli que, con el clic, pasa a ser una terminal donde lo mismo está en marcha.",
   "origen": "Portado del deck «Reescribe» de una charla",
   "cuando": "Para charlas de oficio en las que algo escrito (un guion, una especificación, una regla) acaba ejecutándose. No encaja con una charla sin código ni con una que sea sobre todo imágenes.",
+  "codigo": {
+   "vale": "bien",
+   "por": "Una hoja y una consola, sin adornos alrededor."
+  },
   "fuentes": [
    "Courier Prime",
    "Caveat",
@@ -377,6 +493,10 @@
   "idea": "Un relieve de líneas que no para de moverse: empieza siendo ruido, y en cada paso se levanta hasta dibujar lo que se cuenta y acaba en calma.",
   "origen": "Nuevo",
   "cuando": "Para abrir o cerrar un evento, para charlas de datos, observabilidad o sonido, y para quien habla más de lo que escribe. No para slides con mucho texto ni para un proyector flojo: son líneas finas sobre fondo oscuro.",
+  "codigo": {
+   "vale": "bien",
+   "por": "Fondo liso hasta el pie: termina el código por encima de la onda."
+  },
   "fuentes": [
    "Red Hat Display",
    "Red Hat Mono"
@@ -389,6 +509,10 @@
   "idea": "La charla es un programa de interfaz de texto a pantalla completa: pestañas, paneles con borde, una línea de órdenes con el cursor y una barra de atajos, todo en una rejilla de 100 por 27 caracteres.",
   "origen": "Nuevo",
   "cuando": "Para charlas de herramientas, línea de órdenes y oficio ante gente que vive en una terminal, sobre todo si hay código o una demo. No para un público no técnico, ni para una charla que necesite fotos, ilustración o calidez.",
+  "codigo": {
+   "vale": "bien",
+   "por": "El tema es un editor: 75 caracteres por línea y números de línea."
+  },
   "fuentes": [
    "JetBrains Mono"
   ]
@@ -400,6 +524,10 @@
   "idea": "Un circuito a oscuras: el contenido son nodos que se encienden, cables que se dibujan y un pulso que los recorre, con dos cursores, persona y agente, señalando lo mismo.",
   "origen": "Portado del deck «Viaje» de una charla",
   "cuando": "Para una charla técnica que cuenta un recorrido o un flujo: de dónde sale algo, por dónde pasa y adónde llega. No para una charla de mucho texto o de fotos, ni para una sala con mucha luz.",
+  "codigo": {
+   "vale": "bien",
+   "por": "Editor y terminal a la vez, sobre un fondo casi liso."
+  },
   "fuentes": [
    "Outfit",
    "JetBrains Mono"
@@ -413,6 +541,10 @@
   "tresd": "Una vidriera pertenece a un edificio. Con la nave alrededor, pasar de slide es dar unos pasos, y la luz de color tiene un suelo donde caer.",
   "origen": "Nuevo",
   "cuando": "Para una charla con pocas ideas y mucho peso, en una sala a oscuras y con un proyector que dé buen color. No para una sala con luz ni para código largo: el texto vive dentro de una ventana.",
+  "codigo": {
+   "vale": "no",
+   "por": "El marco de colores se lleva la mirada antes que el código."
+  },
   "fuentes": [
    "Grenze Gotisch",
    "Grenze",

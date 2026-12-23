@@ -11,7 +11,8 @@
 //   factory new <carpeta> [--name "Nombre"] [--tema <tema>]
 //                                                  una charla nueva desde template/; con --tema, con el
 //                                                  aspecto de uno de los temas de temas/ (factory temas)
-//   factory temas                                  los temas que hay, con su idea en una línea
+//   factory temas [--codigo]                       los temas que hay, con su idea en una línea; con --codigo,
+//                                                  los que valen para enseñar código, y por qué
 //
 // Cada charla dice lo suyo en talk.json (todo opcional):
 //   { "name": "…", "deck": "deck/index.html", "sync": "scripts/sync-deck.mjs",
@@ -29,7 +30,7 @@ const [cmd, target, ...rest] = process.argv.slice(2);
 
 const fail = (msg) => { console.error('✗ ' + msg); process.exit(1); };
 const usage = () => {
-  console.error(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 19).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+  console.error(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 20).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
   process.exit(2);
 };
 if (!cmd || (!target && cmd !== 'temas')) usage();
@@ -66,7 +67,7 @@ function vestir(charla, tema) {
   for (const { name: fichero } of ficheros) {
     if (!TEXTO.test(fichero)) { copyFileSync(join(carpeta, fichero), join(deck, fichero)); continue; }
     let texto = readFileSync(join(carpeta, fichero), 'utf8');
-    if (tema !== 'base') texto = texto.replaceAll('../assets/', 'assets/').replaceAll('../motor.js', 'motor.js').replaceAll('../vivo.html', 'vivo.html').replaceAll('../terminal.html', 'terminal.html');
+    if (tema !== 'base') texto = texto.replaceAll('../assets/', 'assets/').replaceAll('../motor.js', 'motor.js').replaceAll('../piezas.', 'piezas.').replaceAll('../vivo.html', 'vivo.html').replaceAll('../terminal.html', 'terminal.html');
     for (const [, fuente] of texto.matchAll(/assets\/([\w.-]+\.woff2)/g)) fuentes.add(fuente);
     writeFileSync(join(deck, fichero), texto);
   }
@@ -75,9 +76,7 @@ function vestir(charla, tema) {
   for (const f of readdirSync(join(deck, 'assets'))) if (f.endsWith('.woff2') && !fuentes.has(f)) rmSync(join(deck, 'assets', f));
   for (const fuente of fuentes) copyFileSync(join(origen, 'assets', fuente), join(deck, 'assets', fuente));
   copyFileSync(join(origen, 'assets', 'FUENTES.md'), join(deck, 'assets', 'FUENTES.md'));
-  copyFileSync(join(origen, 'vivo.html'), join(deck, 'vivo.html'));
-  copyFileSync(join(origen, 'terminal.html'), join(deck, 'terminal.html'));
-  copyFileSync(join(origen, 'motor.js'), join(deck, 'motor.js'));
+  for (const comun of ['vivo.html', 'terminal.html', 'motor.js', 'piezas.js', 'piezas.css']) copyFileSync(join(origen, comun), join(deck, comun));
   copyFileSync(join(HOME, 'temas', 'guion-slides.md'), join(charla, 'guion-slides.md'));
 }
 
@@ -101,9 +100,11 @@ switch (cmd) {
     break;
   }
   case 'temas': {
-    const ancho = Math.max(...temas().map((t) => t.nombre.length));
-    for (const t of temas()) console.log(`${t.nombre.padEnd(ancho)}  ${t.idea}`);
-    console.log(`\n${temas().length} temas. Para verlos: factory review ${join(HOME, 'temas')} y, en el navegador, /galeria.html`);
+    const codigo = process.argv.includes('--codigo');
+    const lista = codigo ? temas().filter((t) => t.codigo.vale === 'bien') : temas();
+    const ancho = Math.max(...lista.map((t) => t.nombre.length));
+    for (const t of lista) console.log(`${t.nombre.padEnd(ancho)}  ${codigo ? t.codigo.por : t.idea}`);
+    console.log(`\n${lista.length} temas${codigo ? ' que valen para enseñar código, de ' + temas().length : ''}. Para verlos: factory review ${join(HOME, 'temas')} y, en el navegador, /galeria.html`);
     break;
   }
   case 'new': {

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El guion manda · Baraja</title>
+<link rel="stylesheet" href="../piezas.css">
 <style>
 /* Baraja. Un deck es una baraja: las cartas salen del mazo y vuelan sobre una mesa en tres dimensiones, y cada clic levanta y da la vuelta a la siguiente. */
 @font-face{font-family:"Abril";font-weight:400;src:url(../assets/abril-fatface-latin-400-normal.woff2) format("woff2")}
@@ -246,6 +247,7 @@ document.querySelector('.sol').style.cssText = 'width:500px;height:500px';
 document.getElementById('mesa').innerHTML = [[960, 330, 0], [520, 420, 60], [1400, 420, -60], [700, 640, 20], [1220, 640, -20]].map(([x, y, g], i) => [-1, 0, 1].map((k) => `<g transform="translate(${x} ${y}) scale(1 .62) rotate(${g + k * 16}) translate(${k * 34} 0)"><rect x="-50" y="-78" width="100" height="156" rx="9" fill="${i === 0 ? '#fffdf5' : '#c9281e'}" stroke="#fffdf5" stroke-width="8"/>${i === 0 ? `<g transform="translate(-34 -34) scale(.57)">${PALO[['copa', 'oro', 'espada'][k + 1]][1]}</g>` : ''}</g>`).join('')).join('');
 }
 </script>
+<script src="../piezas.js"></script>
 <script src="../motor.js"></script>
 </body>
 </html>

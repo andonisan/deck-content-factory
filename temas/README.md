@@ -44,12 +44,43 @@ Las dieciséis slides son el patrón de cada tipo. Para una slide de tu charla, 
 
 Lo que un tema no da: el dibujo de cada slide de tu charla. En los temas hechos de piezas sueltas (cómic, museo, cartel, terminal) copiar y cambiar el texto suele bastar. En los que son un solo dibujo (metro, mapa, anillos, lazo, constelación, barro) una slide nueva pide dibujar su parte.
 
+## Una charla de código
+
+`node bin/factory.mjs temas --codigo` dice qué temas valen para enseñar código y por qué; en la galería es un filtro. Cada `tema.json` lo lleva en `codigo`: `bien` (cabe un bloque a todo el ancho y nada compite con él), `corto` (solo un fragmento) o `no`.
+
+Todos los temas cargan `piezas.js` y `piezas.css`, con cuatro piezas que se escriben en HTML, sin JS. `deck/piezas.html` tiene un ejemplo de cada una para copiar.
+
+| Pieza | Qué hace |
+| --- | --- |
+| `pz-codigo` | Código coloreado. Con un clic se enciende un trozo o el código se convierte en otro: las líneas que siguen, viajan |
+| `pz-terminal` | Una terminal grabada: teclea la orden y saca la respuesta. No ejecuta nada |
+| `pz-zoom` | Se acerca a un trozo de una captura o de un vídeo y oscurece el resto |
+| `pz-traza` | La cascada de spans de una petición |
+
+Cada pieza lleva dentro sus estados, uno por clic, en `<script type="text/plain" data-at="N">`: el texto va tal cual, sin escapar los `<`, y el `check` cuenta esos clics como los demás.
+
+```html
+<div class="pz-terminal" data-titulo="biblioteca">
+<script type="text/plain">$ node --test</script>
+<script type="text/plain" data-at="1" data-sigue>
+✔ presta un libro
+✖ no presta el cuarto
+</script>
+<script type="text/plain" data-at="2" data-foco="3"></script>
+</div>
+```
+
+- **La medida la pone la slide.** La pieza ocupa su sitio y la letra se cambia con `font-size` en la propia pieza (34 px de serie, nunca menos de 28). Si algo no cabe, lo dice la consola del navegador con la slide y el clic.
+- **Los colores son suyos**, un panel oscuro que se lee en cualquier tema. Se cambian con las variables `--pz-…` de `piezas.css`.
+- **Grabada o de verdad.** `pz-terminal` enseña lo que tú pegas, así que pega una salida real. Para lanzar la orden en directo está `terminal.html` (README de la factory).
+- **Una captura es una foto.** Antes de usarla en `pz-zoom`, mira que no lleve nombres, correos ni direcciones que no deban salir.
+
 ## Un tema nuevo
 
-1. Copia `deck/index.html` a `deck/<nombre>/index.html` y cambia el dibujo. Las rutas a lo común suben un nivel: `../motor.js`, `../assets/…`, `../vivo.html`.
+1. Copia `deck/index.html` a `deck/<nombre>/index.html` y cambia el dibujo. Las rutas a lo común suben un nivel: `../motor.js`, `../piezas.js`, `../piezas.css`, `../assets/…`, `../vivo.html`.
 2. Mantén el contrato del motor: `<div id="escena">` de 1920×1080, una `<section class="s" data-ov="…">` por slide, `data-at="N"` en lo que aparece con el clic N, `<aside id="notas">`, el bloque `GUION` y `motor.js` al final.
 3. Mismas slides y mismos pasos que la tabla. El contenido de cada slide es el de la charla de muestra, con las palabras que el tema necesite: un tema puede contarlo como un cómic o como un mapa, pero cuenta lo mismo.
-4. Escribe `deck/<nombre>/tema.json`: `titulo`, `idea` (una línea), `origen`, `cuando` (para qué charla encaja) y `fuentes`. Si el tema es en tres dimensiones, también `tresd`: por qué le sienta bien.
+4. Escribe `deck/<nombre>/tema.json`: `titulo`, `idea` (una línea), `origen`, `cuando` (para qué charla encaja), `codigo` (si vale para enseñar código: `vale` y `por`) y `fuentes`. Si el tema es en tres dimensiones, también `tresd`: por qué le sienta bien.
 5. `node temas/scripts/sync-deck.mjs deck/<nombre>/index.html`, `node bin/factory.mjs check temas` y `node temas/scripts/galeria.mjs`.
 
 ## Reglas de un tema

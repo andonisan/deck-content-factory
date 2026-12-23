@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El guion manda · Maqueta</title>
+<link rel="stylesheet" href="../piezas.css">
 <style>
 /* Maqueta. La charla se construye con bloques: cada slide es una maqueta en tres dimensiones que gira despacio, y cada clic deja caer la pieza que faltaba. */
 @font-face{font-family:"Lexend";font-weight:400;src:url(../assets/lexend-latin-400-normal.woff2) format("woff2")}
@@ -273,6 +274,7 @@ addEventListener('pointerup', () => { tira = null; });
 addEventListener('click', (e) => { if (arrastra) { e.stopImmediatePropagation(); e.preventDefault(); arrastra = false; } }, true);
 }
 </script>
+<script src="../piezas.js"></script>
 <script src="../motor.js"></script>
 </body>
 </html>

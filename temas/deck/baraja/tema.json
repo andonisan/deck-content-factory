@@ -4,6 +4,7 @@
   "tresd": "Repartir, levantar y dar la vuelta son gestos en tres dimensiones: en plano, una carta tapada es un dibujo; aquí está tumbada en la mesa y se levanta al hacer clic.",
   "origen": "Nuevo",
   "cuando": "Para charlas con un puñado de ideas del mismo peso, comparaciones y procesos de tres o cuatro pasos, ante cualquier público. No para un hilo continuo sin piezas sueltas, ni para tablas.",
+  "codigo": {"vale": "corto", "por": "Cabe en una carta: hasta unas ocho líneas."},
   "fuentes": [
     "Abril Fatface",
     "Alegreya Sans",

@@ -17,6 +17,7 @@ header p{margin:0 0 12px;color:var(--suave);max-width:70ch}
 .slides button{font:inherit;padding:6px 12px;border:1px solid var(--raya);background:transparent;color:var(--tinta);border-radius:999px;cursor:pointer}
 .slides button[aria-pressed="true"]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
 .slides button:focus-visible,a:focus-visible{outline:2px solid var(--marca);outline-offset:2px}
+.filtro{display:inline-flex;align-items:center;gap:8px;margin:12px 20px 0 0;cursor:pointer}
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:28px;padding:28px}
 article{min-width:0}
 .vista{position:relative;aspect-ratio:16/9;border:1px solid var(--raya);overflow:hidden;background:#000;display:block}
@@ -35,6 +36,8 @@ a{color:var(--marca)}
   <h1>Temas de la factory</h1>
   <p>La misma charla de muestra, dibujada de cada manera. Elige una slide para compararla en todos los temas; pincha un tema para abrirlo entero.</p>
   <div class="slides" id="slides" role="group" aria-label="Slide que se compara"></div>
+  <label class="filtro"><input type="checkbox" id="codigo"> Solo los que valen para enseñar código</label>
+  <a href="piezas.html">Ver las piezas: código que cambia, terminal, zoom y traza</a>
 </header>
 <main id="temas"></main>
 <script type="module">
@@ -44,15 +47,16 @@ const q = new URLSearchParams(location.search);
 let elegida = SLIDES.find(([ov]) => ov === q.get('slide')) ?? SLIDES[4];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const temas = await (await fetch('temas.json', { cache: 'no-store' })).json();
-const main = document.getElementById('temas'), barra = document.getElementById('slides');
+const main = document.getElementById('temas'), barra = document.getElementById('slides'), solo = document.getElementById('codigo');
+solo.checked = q.has('codigo');
 
 function pinta() {
   barra.innerHTML = SLIDES.map(([ov, nombre]) => `<button type="button" data-ov="${ov}" aria-pressed="${ov === elegida[0]}">${nombre}</button>`).join('');
-  main.innerHTML = temas.map((t) => `<article>
+  main.innerHTML = temas.filter((t) => !solo.checked || t.codigo.vale === 'bien').map((t) => `<article>
     <a class="vista" href="${t.ruta || './'}${t.ruta ? '' : 'index.html'}#s${elegida[2]}" title="Abrir ${esc(t.titulo)}"><iframe loading="lazy" tabindex="-1" src="${t.ruta}index.html#s${elegida[2]}" title="${esc(t.titulo)}: ${elegida[1]}"></iframe></a>
     <h2>${esc(t.titulo)}</h2>
     <p class="idea">${esc(t.idea)}</p>
-    <dl><dt>Cuándo</dt><dd>${esc(t.cuando)}</dd>${t.tresd ? `<dt>En 3D</dt><dd>${esc(t.tresd)}</dd>` : ''}<dt>Origen</dt><dd>${esc(t.origen)}</dd><dt>Fuentes</dt><dd>${esc(t.fuentes.join(', '))}</dd></dl>
+    <dl><dt>Cuándo</dt><dd>${esc(t.cuando)}</dd><dt>Código</dt><dd>${{ bien: 'Vale. ', corto: 'Solo fragmentos. ', no: 'No. ' }[t.codigo.vale]}${esc(t.codigo.por)}</dd>${t.tresd ? `<dt>En 3D</dt><dd>${esc(t.tresd)}</dd>` : ''}<dt>Origen</dt><dd>${esc(t.origen)}</dd><dt>Fuentes</dt><dd>${esc(t.fuentes.join(', '))}</dd></dl>
     <div class="abre"><a href="${t.ruta}index.html">Abrir el deck</a><code>factory review temas${t.ruta ? ` --deck deck/${t.ruta}index.html` : ''}</code></div>
   </article>`).join('');
   escala();
@@ -66,6 +70,7 @@ barra.addEventListener('click', (e) => {
   history.replaceState(null, '', '?slide=' + elegida[0]);
   pinta();
 });
+solo.addEventListener('change', pinta);
 addEventListener('resize', escala);
 pinta();
 </script>

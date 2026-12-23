@@ -3,6 +3,7 @@
   "idea": "Una costa grabada en madera por la que pasa un día entero: la charla empieza al amanecer y acaba de noche, con el faro encendido.",
   "origen": "Nuevo",
   "cuando": "Para una charla tranquila que cuenta un recorrido, una retrospectiva o un aprendizaje, y para cerrar un evento. No para una charla rápida de datos: pide silencio y pocas palabras.",
+  "codigo": {"vale": "corto", "por": "El paisaje rodea el panel: una slide de código suelta, no veinte."},
   "fuentes": [
     "Shippori Mincho B1",
     "JetBrains Mono"
